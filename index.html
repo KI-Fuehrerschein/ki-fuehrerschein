@@ -44,10 +44,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offs
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* v2-UI: Legende unter der Karte, klein und ruhig */
 .legend{margin:10px 0 0;font-size:13.5px;line-height:1.45;opacity:.85;max-width:540px}
-.nexthint{margin:14px 0 0;color:var(--mute);font-size:15px;min-height:1.45em}
+.nexthint{margin:0 0 10px;color:var(--mute);font-size:15px}
+/* v3-DESIGN: Sprung zu einer Lösung gleitet, Verkehrszeichen-Symbole einheitlich */
+html{scroll-behavior:smooth}
+.sg svg{display:block;width:100%;height:auto}
 /* v2-UI: lange Wörter und Nutzertexte dürfen umbrechen, sonst läuft die Seite auf 390 px seitlich über */
 .si .a,.si p,.fb,.tips,.reveal{overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -59,9 +62,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offs
 .hero h1{font-size:clamp(38px,6vw,52px)}
 .lede{font-size:18px;max-width:36em;margin:10px 0 0;opacity:.94}
 .parts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.parts li{border-top:1px solid rgba(255,255,255,.32);padding-top:10px}
+/* v3-DESIGN: jeder Teil bekommt sein Verkehrszeichen (Gefahrzeichen mit Auge, mit Maske, blaues Zeichen mit Haken) */
+.parts li{border-top:1px solid rgba(255,255,255,.32);padding-top:12px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start}
+.parts .sg{width:38px;margin-top:2px}
 .parts b{font:700 21px/1.2 "Barlow Semi Condensed",sans-serif}
-.parts span{display:block;font-size:15.5px;opacity:.88}
+.parts span:not(.sg){display:block;font-size:15.5px;opacity:.88}
 .go p{font-size:14px;margin:10px 0 0;opacity:.85}
 .go .nml{display:block;font-weight:600;margin-bottom:6px}
 .go input{display:block;width:100%;max-width:340px;min-height:48px;font:16px Barlow,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid transparent;background:#fff;color:#14161a;margin-bottom:12px}
@@ -110,9 +115,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offs
         <p class="legend">Die Nummern sind dem EU-Führerschein nachempfunden: 1 Name, 4a Ausstellungsdatum, 9 Klasse, 5 bei uns deine Punkte.</p><!-- v2-UI: Legende für die Feldnummern -->
       </div>
       <ol class="parts">
-        <li><b>Teil 1: Sinnestäuschung</b><span>Vier Bilder und zwei Alltagssituationen. Kannst du deinen Augen trauen?</span></li>
-        <li><b>Teil 2: Der Täuscher</b><span>Descartes’ böser Geist als Bild für KI, die überzeugend klingt und trotzdem falschliegt.</span></li>
-        <li><b>Teil 3: Was bleibt sicher?</b><span>Descartes sucht einen sicheren Punkt. Wie prüfst du selbst, was wahr ist?</span></li>
+        <li><span class="sg" data-sign="0"></span><div><b>Teil 1: Sinnestäuschung</b><span>Vier Bilder und zwei Alltagssituationen. Kannst du deinen Augen trauen?</span></div></li>
+        <li><span class="sg" data-sign="1"></span><div><b>Teil 2: Der Täuscher</b><span>Descartes’ böser Geist als Bild für KI, die überzeugend klingt und trotzdem falschliegt.</span></div></li>
+        <li><span class="sg" data-sign="2"></span><div><b>Teil 3: Was bleibt sicher?</b><span>Descartes sucht einen sicheren Punkt. Wie prüfst du selbst, was wahr ist?</span></div></li>
       </ol>
       <div class="go">
         <label class="nml" for="startname">Dein Name für den Führerschein</label>
@@ -153,46 +158,81 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offs
 </section>
 
 <style>
-.qtop{background:var(--blue);color:#fff;padding-block:18px 22px}
+/* v3-DESIGN: Quiz anschaulicher. Die Straße zeigt mit Verkehrszeichen, wo Teil 1, 2 und 3 beginnen. Situation und eigentliche Frage stehen getrennt.
+   Antworten haben Buchstaben statt Kästchen (es gibt nur eine Antwort), Bildantworten Symbole. */
+.qtop{background:var(--blue);color:#fff;padding-block:16px 20px}
 .qmeta{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font:600 19px/1.2 "Barlow Semi Condensed",sans-serif}
-.road{position:relative;height:26px;margin-top:12px;border-radius:6px;background:repeating-linear-gradient(90deg,#f1f1f1 0 14px,transparent 14px 30px) center/100% 3px no-repeat #2a2e36}
-.car{position:absolute;top:4px;left:0;width:30px;height:18px;border-radius:6px 9px 9px 6px;background:var(--rose);transition:left .45s ease}
-.car::after{content:"";position:absolute;right:5px;top:4px;width:7px;height:10px;border-radius:2px;background:rgba(255,255,255,.75)}
-.note{color:var(--mute);font-size:15px;margin:0 0 12px;border-left:3px solid var(--rose);padding-left:10px}
-#qtext{font-size:clamp(24px,4vw,32px);margin-bottom:18px}
-.media{margin:0 0 18px;border-radius:12px;overflow:hidden;aspect-ratio:4/3;max-height:380px;background:var(--panel)}
-.media img{width:100%;height:100%;object-fit:contain;display:block}
-.media svg{width:100%;height:100%;display:block}
+.roadbox{position:relative;margin-top:8px;padding-top:31px}
+.post{position:absolute;top:0;width:44px;display:flex;justify-content:center;transition:opacity .3s}
+.post svg{width:30px;height:27px;display:block}
+.post.later{opacity:.45}
+.road{position:relative;height:30px;border-radius:7px;background:repeating-linear-gradient(90deg,#eef0f3 0 14px,transparent 14px 30px) center/100% 3px no-repeat #2a2e36}
+.road .finish{position:absolute;right:0;top:0;bottom:0;width:10px;border-radius:0 7px 7px 0;background:repeating-conic-gradient(#fff 0 25%,#14161a 0 50%) 0 0/10px 10px}
+.car{position:absolute;top:3px;left:0;width:44px;height:24px;transition:left .45s ease}
+.car svg{display:block;width:100%;height:100%}
+/* Der Descartes-Hinweis eines Teils steht bei der ersten Frage des Teils (vorher bei jeder Frage gleich) */
+.pnote{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 20px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.pnote .sg{width:42px}
+.note{font-size:16px;line-height:1.5;margin:0}
+.sit{margin:0 0 14px;padding:14px 16px;border-radius:14px;background:var(--panel);font-size:18px;line-height:1.5}
+#qtext{font-size:clamp(25px,4vw,32px);margin-bottom:6px}
+.qhelp{margin:8px 0 0;color:var(--mute);font-size:15.5px}
+.qgrid{margin-top:18px}
+.media{margin:0 0 16px;padding:10px;border-radius:16px;background:var(--panel);display:flex;justify-content:center;align-items:center}
+.media img{display:block;width:auto;height:auto;max-width:100%;max-height:min(38svh,520px);border-radius:9px}
+@media(min-width:720px){.media img{max-height:min(60svh,520px)}}
+.media svg{display:block;width:auto;max-width:100%;height:min(33svh,300px);aspect-ratio:4/3;border-radius:9px}
+@media(min-width:720px){.media svg{width:100%;height:auto}}
 .media text{font-family:Barlow,sans-serif}
 #qopts{display:grid;gap:10px}
-.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;text-align:left;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:17px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:center;text-align:left;min-height:58px;padding:11px 16px 11px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.4;transition:border-color .15s,background-color .15s}
 .opt:hover{border-color:var(--sel)}
-.opt .box{width:26px;height:26px;border:2px solid var(--mute);border-radius:5px;display:grid;place-items:center}
-.opt[aria-pressed=true]{border-color:var(--sel);background:color-mix(in srgb,var(--sel) 9%,var(--bg))}
-.opt[aria-pressed=true] .box{background:var(--sel);border-color:var(--sel)}
-.opt[aria-pressed=true] .box::after{content:"";width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.opt .key{width:34px;height:34px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font:700 18px/1 "Barlow Semi Condensed",sans-serif;color:var(--mute)}
+.opt .ic{width:30px;height:30px;color:var(--sel)}
+.opt .ic svg{display:block;width:100%;height:100%}
+.opt[aria-pressed=true]{border-color:var(--sel);background:color-mix(in srgb,var(--sel) 10%,var(--bg))}
+.opt[aria-pressed=true] .key{background:var(--sel);border-color:var(--sel);color:var(--bg)}
+/* Bildfragen: auf dem Handy drei gleich große Felder nebeneinander, auf breiten Bildschirmen neben dem Bild untereinander */
+.isimg #qopts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.isimg .opt{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;gap:6px;padding:12px 6px;min-height:96px;font-size:16px;font-weight:600;line-height:1.25}
+@media(min-width:720px){
+  .isimg .qgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+  .isimg .media{margin:0}
+  .isimg #qopts{grid-template-columns:minmax(0,1fr);gap:10px}
+  .isimg .opt{grid-template-columns:30px minmax(0,1fr);justify-items:start;text-align:left;gap:14px;min-height:76px;padding:14px 16px;font-size:17px}
+}
 .olab{display:block;font-weight:600;margin-bottom:6px}
-textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+textarea{width:100%;font:17px/1.5 Barlow,sans-serif;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--sel)}
+.navbar{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.navbar .nexthint{margin:0 0 8px;font-size:14.5px}
+.nav{display:flex;justify-content:space-between;gap:12px}
 .nav .btn-line{color:var(--ink)}
+.nav #next{min-width:132px}
 </style>
 <section id="quiz" hidden>
   <div class="band qtop">
     <div class="wrap">
       <div class="qmeta"><span id="qpart"></span><span id="qcount" aria-live="polite"></span></div><!-- v2-UI: aria-live, damit "Frage 3 von 16" angesagt wird -->
-      <div class="road" aria-hidden="true"><div class="car" id="car"></div></div>
+      <div class="roadbox" aria-hidden="true"><div id="posts"></div><div class="road"><span class="finish"></span><div class="car" id="car"></div></div></div><!-- v3-DESIGN: Zeichen über der Straße markieren den Beginn jedes Teils, Ziel am Ende -->
     </div>
   </div>
   <div class="band">
     <div class="wrap">
-      <p class="note" id="qnote"></p>
+      <div class="pnote" id="pnote"><span class="sg" id="qsign"></span><p class="note" id="qnote"></p></div>
+      <p class="sit" id="qsit" hidden></p><!-- v3-DESIGN: Alltagssituation getrennt von der Frage, Text der Frage bleibt unverändert -->
       <h2 id="qtext"></h2>
-      <figure class="media" id="qmedia" hidden></figure>
-      <div id="qopts" role="group" aria-labelledby="qtext"></div><!-- v2-UI: Antworten als benannte Gruppe für Screenreader -->
-      <p class="nexthint" id="nexthint" aria-live="polite"></p><!-- v2-UI: sagt, warum "Weiter" gesperrt ist -->
-      <div class="nav">
-        <button class="btn btn-line" id="back" type="button">Zurück</button>
-        <button class="btn btn-main" id="next" type="button">Weiter</button>
+      <p class="qhelp" id="qhelp" hidden></p>
+      <div class="qgrid">
+        <figure class="media" id="qmedia" hidden></figure>
+        <div id="qopts" role="group" aria-labelledby="qtext"></div><!-- v2-UI: Antworten als benannte Gruppe für Screenreader -->
+      </div>
+      <div class="navbar">
+        <p class="nexthint" id="nexthint" aria-live="polite"></p><!-- v2-UI: sagt, warum "Weiter" gesperrt ist -->
+        <div class="nav">
+          <button class="btn btn-line" id="back" type="button">Zurück</button>
+          <button class="btn btn-main" id="next" type="button">Weiter</button>
+        </div>
       </div>
     </div>
   </div>
@@ -203,7 +243,7 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
 #wait h2{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
 #wait p{color:var(--mute);margin:0 0 18px}
 .drive{animation:drive 2.2s ease-in-out infinite alternate}
-@keyframes drive{from{left:0}to{left:calc(100% - 30px)}}
+@keyframes drive{from{left:0}to{left:calc(100% - 44px)}}
 </style>
 <section id="wait" hidden>
   <div class="band">
@@ -223,34 +263,55 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
 .rtop .pts{margin:12px 0 0;font-size:18px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
 .rtop .pts b{font:700 clamp(44px,8vw,64px)/1 "Barlow Semi Condensed",sans-serif}
 .rtop .pts em{font-style:normal;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;padding:0 8px;white-space:nowrap}
-.cave h2{font-size:22px;margin:26px 0 10px}
-.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.st{border-radius:10px;padding:10px 12px;min-height:76px;opacity:.6;border:3px solid transparent} /* v2-UI: .45 war im Dunkelmodus kaum lesbar, .6 bleibt klar von der aktiven Stufe unterscheidbar */
-.st small{display:block;font-size:13px;opacity:.85}
-.st b{display:block;font:700 18px/1.15 "Barlow Semi Condensed",sans-serif;overflow-wrap:anywhere}
-@media(max-width:440px){.st{padding:8px 9px}.st b{font-size:16px}}
-.st.B{background:#1b1820;color:#efe9f5}
-.st.G{background:#6b6176;color:#fff}
-.st.Z{background:#ffd666;color:#2a2206}
-.st.on{opacity:1;border-color:#fff}
-.cavetxt{margin:12px 0 0;font-size:16.5px;max-width:42em}
-.cavetxt.cavenote{margin:0 0 10px;font-size:15px;opacity:.9} /* v2-UI: Inline-Stil von PHIL in CSS verschoben */
-.res h2{font-size:28px}
-.fb{font-size:18px;line-height:1.6;margin:14px 0 6px;padding:18px 20px;background:var(--panel);border-radius:12px}
+/* v3-DESIGN: Platons Höhle als Zeichnung im Schnitt mit Markierung "Du", darunter die drei Stationen mit Punktbereichen */
+.cave h2{font-size:22px;margin:28px 0 12px}
+.cavefig{margin:0;border-radius:14px;overflow:hidden;background:#1f161b;box-shadow:0 0 0 1.5px rgba(255,255,255,.28)}
+.cavefig svg{display:block;width:100%;height:auto}
+.cavefig .dim{opacity:.5}
+.cavefig .pin{animation:pin .75s cubic-bezier(.3,1.55,.5,1) .35s both}
+@keyframes pin{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.st{border-radius:10px;padding:8px 8px 9px;text-align:center;opacity:.82;border:2px solid rgba(255,255,255,.3)} /* v2-UI: inaktive Stufen gut lesbar */
+.st small{display:block;font-size:13px;line-height:1.25}
+.st b{display:block;margin-top:2px;font:700 18px/1.15 "Barlow Semi Condensed",sans-serif;overflow-wrap:anywhere}
+.st .rng{display:block;margin-top:3px;font-size:13px;font-variant-numeric:tabular-nums}
+.st.on{opacity:1;background:#fff;color:#14161a;border-color:#fff}
+@media(max-width:440px){.st{padding:7px 5px 8px}.st b{font-size:16px}.st small,.st .rng{font-size:12px}}
+.cavetxt{margin:14px 0 0;font-size:17px;max-width:42em}
+.cavetxt.cavenote{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);font-size:14.5px;opacity:.9} /* v2-UI: Inline-Stil von PHIL in CSS verschoben */
+/* v3-DESIGN: Feedback als Auswertungsbogen mit Namen und Datum, Prüffrage als eigener Kasten */
+.res{background:var(--panel)}
+.res h2{font-size:28px;margin-bottom:14px}
+.fbcard{background:var(--bg);border-radius:16px;padding:4px 20px 16px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 30px -22px rgba(0,0,0,.5)}
+.fbhead{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:12px 0 10px;border-bottom:1.5px dashed var(--line);font:600 17px/1.3 "Barlow Semi Condensed",sans-serif;color:var(--mute)}
+.fbhead b{color:var(--ink)}
+.fb{font-size:18px;line-height:1.65;margin:12px 0 10px}
 .fb .s{border-radius:6px}
 .fb.pick .s{display:block;padding:10px 12px;margin:8px 0;border:2px dashed var(--line);background:var(--bg);cursor:pointer}
 .fb.pick .s:hover{border-color:var(--rose)}
 .fb .s.trap{background:color-mix(in srgb,var(--rose) 18%,transparent);text-decoration:line-through;text-decoration-color:var(--rose);text-decoration-thickness:2px}
 .fb .s.picked{background:color-mix(in srgb,var(--mute) 18%,transparent)}
-.src{font-size:14px;color:var(--mute);margin:0 0 20px}
-.hint{font-weight:600;color:var(--rose);margin:14px 0 0}
-.check{border:2px solid var(--ink);border-radius:14px;padding:18px 20px}
+.src{font-size:14px;color:var(--mute);margin:0}
+.hint{font-weight:600;color:var(--rose);margin:0 0 12px}
+.check{margin-top:18px;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:18px 20px}
 .check h3{font-size:25px;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.reveal{margin-top:20px;border-radius:14px;padding:18px 20px;border-left:6px solid var(--rose);background:color-mix(in srgb,var(--rose) 9%,var(--bg))}
+.reveal{margin-top:18px;border-radius:16px;padding:18px 20px 20px;border-left:6px solid var(--rose);background:color-mix(in srgb,var(--rose) 9%,var(--bg))}
 .reveal.found{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
-.reveal h3{font-size:26px;margin-bottom:6px}
+.rvtop{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rvic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:var(--bg)}
+.reveal.found .rvic{background:var(--ok)}
+.rvic svg{width:24px;height:24px}
+.reveal h3{font-size:26px}
 .reveal p{margin:8px 0 0}
+/* v3-DESIGN: die zwei Zahlen nebeneinander, damit man sieht, was man hätte vergleichen können */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 10px}
+.cmp>div{display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;padding:10px 14px 10px;background:var(--bg)}
+.cmp small{display:block;font-size:14px;line-height:1.3;color:var(--mute)}
+.cmp p{margin:4px 0 0;display:flex;align-items:baseline;gap:6px;font-size:15px}
+.cmp b{display:inline-block;padding:0 5px;font:700 42px/1.1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.cmp .bad b{color:var(--rose);background:linear-gradient(to top right,transparent calc(50% - 1.6px),currentColor calc(50% - 1.6px) calc(50% + 1.6px),transparent calc(50% + 1.6px))}
+.cmp .good b{color:var(--ok)}
 </style>
 <section id="result" hidden>
   <div class="band rtop">
@@ -260,9 +321,10 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
       <p class="pts"><b id="rpts"></b><span>von <span class="maxn">24</span> Punkten</span><em id="rclass"></em></p>
       <div class="cave">
         <h2>Wo stehst du in Platons Höhle?</h2><!-- v2-PHIL: Übertragung kenntlich machen -->
-        <p class="cavetxt cavenote">Ein Bild: Platon meinte damit den Weg zur Erkenntnis. Wir übertragen es auf KI-Fakes, die wie Schatten wirken. Dass mehr Zweifel eine höhere Stufe bedeutet, ist unsere Deutung. Bei Platon führt Bildung nach oben.</p>
+        <figure class="cavefig" id="cavefig"></figure><!-- v3-DESIGN: Höhle als Zeichnung mit Markierung -->
         <div class="stages" id="stages"></div>
         <p class="cavetxt" id="cavetxt"></p>
+        <p class="cavetxt cavenote">Ein Bild: Platon meinte damit den Weg zur Erkenntnis. Wir übertragen es auf KI-Fakes, die wie Schatten wirken. Dass mehr Zweifel eine höhere Stufe bedeutet, ist unsere Deutung. Bei Platon führt Bildung nach oben.</p><!-- v3-DESIGN: Hinweis unter das Bild gerückt, Wortlaut gleich -->
       </div>
     </div>
   </div>
@@ -270,8 +332,11 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
     <div class="wrap">
       <h2>Dein persönliches Feedback</h2>
       <div aria-live="polite"><p class="hint" id="pickhint" hidden>Tippe auf den Satz, der nicht stimmt. Du hast einen Versuch.</p></div><!-- v2-UI: aria-live, damit der Hinweis angesagt wird, sobald er erscheint -->
-      <p class="fb" id="fb"></p>
-      <p class="src" id="fbsrc"></p>
+      <div class="fbcard"><!-- v3-DESIGN: Feedback als Bogen mit Name und Datum -->
+        <div class="fbhead"><b id="fbname">Für dich</b><span class="today"></span></div>
+        <p class="fb" id="fb"></p>
+        <p class="src" id="fbsrc"></p>
+      </div>
       <div class="check" id="check">
         <h3>Stimmt alles in deiner Auswertung?</h3>
         <div class="row">
@@ -279,28 +344,86 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
           <button class="btn btn-sel" id="no" type="button">Nein, da stimmt was nicht</button>
         </div>
       </div>
-      <div aria-live="polite"><div class="reveal" id="reveal" hidden><h3 id="rvh"></h3><div id="rvb"></div></div></div><!-- v2-UI: aria-live, damit die Auflösung angesagt wird -->
+      <div aria-live="polite"><div class="reveal" id="reveal" hidden><div class="rvtop"><span class="rvic" id="rvic" aria-hidden="true"></span><h3 id="rvh"></h3></div><div class="cmp" id="cmp"></div><div id="rvb"></div></div></div><!-- v2-UI: aria-live, damit die Auflösung angesagt wird -->
     </div>
   </div>
 
   <style>
+  /* v3-DESIGN: Lösungen. Oben ein Brett "Dein Ergebnis nach Teilen" mit Balken und einem Feld je Frage (Sprung zur Lösung),
+     darunter die Lösungen nach Teilen gruppiert, jede mit Nummer in der Farbe des Ergebnisses */
   .sol{border-top:1px solid var(--line)}
-  .sol h2{font-size:30px;margin-bottom:6px}
-  .sol .sub{color:var(--mute);margin:0 0 18px}
+  .sol h2{font-size:32px;margin-bottom:6px}
+  .sol .sub{color:var(--mute);margin:0 0 20px}
+  .board{background:var(--panel);border-radius:16px;padding:18px 18px 16px;margin-bottom:28px}
+  .board h3{font-size:23px;margin-bottom:14px}
+  .board ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .prow{position:relative}
+  .ptop{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center}
+  .ptop .sg{width:32px}
+  .ptop b{font:700 18.5px/1.2 "Barlow Semi Condensed",sans-serif}
+  .ptop .pp{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bar{height:10px;margin:8px 0 10px 42px;border-radius:5px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:5px;background:var(--sel)}
+  .dots{display:flex;flex-wrap:wrap;gap:6px;margin-left:42px}
+  .dots a{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 16px/1 "Barlow Semi Condensed",sans-serif;text-decoration:none;color:var(--bg);background:var(--mute)}
+  .dots a.r,.blegend i.r{background:var(--ok)}.dots a.t,.blegend i.t{background:var(--mid)}.dots a.f,.blegend i.f{background:var(--rose)}
+  .dots a.o,.blegend i.o{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 2px var(--line)}
+  .prow p{margin:10px 0 0 42px;font-size:15.5px}
+  .blegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;font-size:14px;color:var(--mute)}
+  .blegend span{display:inline-flex;align-items:center;gap:6px}
+  .blegend i{width:14px;height:14px;border-radius:4px}
+  .board .bnote{margin:8px 0 0;font-size:14px;color:var(--mute)}
+  @media(max-width:440px){.bar,.dots,.prow p{margin-left:0}}
   #sollist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .si{border:1px solid var(--line);border-left:6px solid var(--mute);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
-  .si.r{border-left-color:var(--ok)}.si.f{border-left-color:var(--rose)}.si.t{border-left-color:var(--mid)}
-  .si h3{font:600 17.5px/1.35 Barlow,sans-serif;grid-column:1;grid-row:1}
-  .si .v{grid-column:2;grid-row:1;font-weight:600;font-size:14px;white-space:nowrap}
+  #sollist .phd{display:flex;gap:12px;align-items:center;margin-top:16px}
+  #sollist .phd:first-child{margin-top:0}
+  #sollist .phd .sg{width:36px}
+  #sollist .phd h3{font-size:24px}
+  .si{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;background:var(--bg);scroll-margin-top:16px}
+  .si>*{grid-column:1/-1}
+  .si .num{grid-column:1;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 18px/1 "Barlow Semi Condensed",sans-serif;color:var(--bg);background:var(--mute)}
+  .si.r .num{background:var(--ok)}.si.f .num{background:var(--rose)}.si.t .num{background:var(--mid)}
+  .si.o .num{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 2px var(--line)}
+  .si .shd{grid-column:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;min-height:36px;padding-top:6px}
+  .si h3{font:600 17.5px/1.35 Barlow,sans-serif;flex:1 1 15em}
+  .si .v{font-weight:600;font-size:14px;white-space:nowrap}
   .si.r .v{color:var(--ok)}.si.f .v{color:var(--rose)}.si.t .v{color:var(--mid)}.si.o .v{color:var(--mute)}
-  .si p{margin:0;grid-column:1/-1}
-  .si .a{color:var(--mute);font-size:15px}
-  .si img{grid-column:1/-1;width:180px;max-width:100%;border-radius:8px}
-  .tips{border-radius:12px;background:var(--panel);padding:16px 18px}
+  .si p{margin:0}
+  .si .a{margin-top:10px;font-size:15.5px;color:var(--mute)}
+  .si .a b{color:var(--ink);font-weight:600}
+  .si .a+.a{margin-top:4px}
+  .si .a.ok b{color:var(--ok)}
+  .si p.x{margin-top:10px}
+  .si img{width:auto;height:auto;max-width:100%;max-height:240px;border-radius:10px;margin-top:12px}
+  .tips{border-radius:14px;background:var(--panel);padding:16px 18px}
   .tips h3{font-size:22px;margin-bottom:6px}
   .tips ul{margin:0 0 8px;padding-left:20px}
   .tips li{margin:4px 0}
   .tips p{margin:0;font-weight:600}
+  .calc .eq{margin:6px 0 8px;font:700 22px/1.35 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;word-spacing:.08em}
+  .calc p:last-child{font-weight:400}
+  /* v3-DESIGN: Philosophie-Teil. Descartes und Platon nebeneinander, die Übertragung auf Deepfakes als drei Schritte mit denselben Zeichen wie Teil 1 bis 3 */
+  .philo{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+  .philo>h3,.ours>h3{font-size:30px;margin-bottom:14px}
+  .pcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 30px}
+  .pcols p{margin:0}
+  .pcols b:first-child{font:700 21px/1.2 "Barlow Semi Condensed",sans-serif}
+  .plead{margin:22px 0 10px;font-weight:600}
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .steps li{background:var(--panel);border-radius:14px;padding:14px 16px}
+  .steps .sg{display:block;width:40px;margin-bottom:8px}
+  .philo .after{margin:12px 0 0;color:var(--mute);font-size:15px}
+  .locke{margin-top:22px;border-radius:16px;padding:18px 20px;background:var(--panel);border-left:6px solid var(--sel)}
+  .locke h3{font-size:24px;margin-bottom:8px}
+  .locke p{margin:0}
+  .ours{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+  .ocols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .ocols p{margin:0;background:var(--panel);border-radius:14px;padding:14px 16px;font-size:15.5px}
+  .ocols b{display:block;margin-bottom:4px;font:700 19px/1.2 "Barlow Semi Condensed",sans-serif}
+  .truth{margin:14px 0 0;padding:22px 24px;border-radius:16px;background:var(--blue);color:#fff}
+  .truth b{display:block;margin-bottom:8px;font:700 clamp(26px,4vw,32px)/1.05 "Barlow Semi Condensed",sans-serif}
+  .truth p{margin:0;font-size:19px;line-height:1.5}
+  @media(max-width:720px){.pcols,.ocols{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}.steps .sg{margin:0}}
   .lic{background:var(--panel)}
   .lic h2{font-size:30px;margin-bottom:16px}
   .licrow{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:20px 28px;align-items:end}
@@ -331,28 +454,32 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
       <p class="sub">So hättest du die Täuschungen durchschauen können.</p>
       <ol id="sollist"></ol>
       <!-- v2-PHIL ERWEITERUNG: „Die Philosophie dahinter“ und Locke-Kasten, erscheinen erst mit den Lösungen (nach der Auflösung, verraten den Fehler nicht vorher). Stärkt Pflicht 3 (Anwendung) und 4 (Gruppenkritik). Nutzt die vorhandene Klasse .tips. -->
-      <div class="tips" id="philo" style="margin-top:20px"><!-- v2-PHIL ERWEITERUNG: überarbeitet nach Fachprüfung KRITIK (Verstand wird auch vom bösen Geist angezweifelt, Grenze der Platon-Analogie, Schrittfolge am Deepfake-Beispiel) -->
+      <div class="philo" id="philo"><!-- v2-PHIL ERWEITERUNG: überarbeitet nach Fachprüfung KRITIK (Verstand wird auch vom bösen Geist angezweifelt, Grenze der Platon-Analogie, Schrittfolge am Deepfake-Beispiel) --><!-- v3-DESIGN: gleiche Texte, nur gegliedert: zwei Spalten, die drei Schritte mit den Zeichen der drei Teile -->
         <h3>Die Philosophie dahinter</h3>
-        <p style="font-weight:400"><b>Descartes</b> (1596–1650) will etwas finden, das wirklich sicher ist. Dafür zweifelt er mit Methode: erst an den Sinnen, die täuschen können. Dann stellt er sich einen bösen Geist vor, der ihn sogar beim Rechnen täuschen könnte (1. Meditation, so heißen die sechs Kapitel seines Hauptwerks). Sicher bleibt: Wer getäuscht wird, muss es geben (2. Meditation: „ich bin, ich existiere“). Er nimmt nur an, was er klar und deutlich erkennt, sonst hält er sein Urteil zurück (3. Meditation). Der Zweifel ist bei ihm Methode, nicht Ziel.</p>
-        <p style="font-weight:400;margin-top:10px"><b>Platon</b> erzählt von Menschen, die von klein auf gefesselt in einer Höhle sitzen. Hinter ihnen tragen Leute Gegenstände an einem Feuer vorbei, die Gefesselten sehen nur die Schatten an der Wand und halten sie für die Wirklichkeit. Wer befreit wird, ist erst geblendet, steigt mühsam nach oben, sieht draußen die Dinge selbst und am Ende die Sonne (Politeia, Buch VII). Platon meint den Weg von der Sinnenwelt zur Erkenntnis der Ideen, der unveränderlichen Urbilder. Für ihn sind alle Dinge, die wir sehen, nur Schatten, auch echte Fotos. Sein Gegensatz heißt also nicht echt gegen gefälscht. Tragfähig für uns ist nur die Frage: Wer kontrolliert, was wir sehen?</p>
-        <p style="font-weight:600;margin-top:10px">Was das mit KI zu tun hat, am Beispiel eines Deepfakes (ein mit KI gefälschtes Video):</p>
-        <ul>
-          <li><b>Sinne täuschen:</b> Das Video wirkt echt, auch wenn es das nicht ist (Descartes, 1. Meditation).</li>
-          <li><b>Der Täuscher:</b> Wer hat es gemacht und wozu? Wer wirft diesen Schatten an die Wand?</li>
-          <li><b>Was bleibt sicher?</b> Prüfe Herkunft und mehrere Quellen. Ist die Sache nicht klar und deutlich, halte dein Urteil zurück.</li>
-        </ul>
-        <p style="font-weight:400">Das ist unsere Übertragung. Descartes und Platon kannten keine KI.</p>
+        <div class="pcols">
+        <p><b>Descartes</b> (1596–1650) will etwas finden, das wirklich sicher ist. Dafür zweifelt er mit Methode: erst an den Sinnen, die täuschen können. Dann stellt er sich einen bösen Geist vor, der ihn sogar beim Rechnen täuschen könnte (1. Meditation, so heißen die sechs Kapitel seines Hauptwerks). Sicher bleibt: Wer getäuscht wird, muss es geben (2. Meditation: „ich bin, ich existiere“). Er nimmt nur an, was er klar und deutlich erkennt, sonst hält er sein Urteil zurück (3. Meditation). Der Zweifel ist bei ihm Methode, nicht Ziel.</p>
+        <p><b>Platon</b> erzählt von Menschen, die von klein auf gefesselt in einer Höhle sitzen. Hinter ihnen tragen Leute Gegenstände an einem Feuer vorbei, die Gefesselten sehen nur die Schatten an der Wand und halten sie für die Wirklichkeit. Wer befreit wird, ist erst geblendet, steigt mühsam nach oben, sieht draußen die Dinge selbst und am Ende die Sonne (Politeia, Buch VII). Platon meint den Weg von der Sinnenwelt zur Erkenntnis der Ideen, der unveränderlichen Urbilder. Für ihn sind alle Dinge, die wir sehen, nur Schatten, auch echte Fotos. Sein Gegensatz heißt also nicht echt gegen gefälscht. Tragfähig für uns ist nur die Frage: Wer kontrolliert, was wir sehen?</p>
+        </div>
+        <p class="plead">Was das mit KI zu tun hat, am Beispiel eines Deepfakes (ein mit KI gefälschtes Video):</p>
+        <ol class="steps">
+          <li><span class="sg" data-sign="0"></span><span><b>Sinne täuschen:</b> Das Video wirkt echt, auch wenn es das nicht ist (Descartes, 1. Meditation).</span></li>
+          <li><span class="sg" data-sign="1"></span><span><b>Der Täuscher:</b> Wer hat es gemacht und wozu? Wer wirft diesen Schatten an die Wand?</span></li>
+          <li><span class="sg" data-sign="2"></span><span><b>Was bleibt sicher?</b> Prüfe Herkunft und mehrere Quellen. Ist die Sache nicht klar und deutlich, halte dein Urteil zurück.</span></li>
+        </ol>
+        <p class="after">Das ist unsere Übertragung. Descartes und Platon kannten keine KI.</p>
       </div>
-      <div class="tips" id="locke" style="margin-top:12px"><!-- v2-PHIL ERWEITERUNG: nach Fachprüfung KRITIK (Locke: keine angeborenen Ideen, Erfahrung = Sinne + Nachdenken; Gegenposition, nicht Gegenspieler) -->
+      <div class="locke" id="locke"><!-- v2-PHIL ERWEITERUNG: nach Fachprüfung KRITIK (Locke: keine angeborenen Ideen, Erfahrung = Sinne + Nachdenken; Gegenposition, nicht Gegenspieler) -->
         <h3>Eine Gegenposition: John Locke</h3>
-        <p style="font-weight:400">Für Locke gibt es keine angeborenen Ideen. Wissen kommt aus Erfahrung: aus den Sinnen und aus dem Nachdenken über das Erfahrene (Versuch über den menschlichen Verstand, Buch I und II). Descartes setzt dagegen stärker auf den Verstand. <b>Was das fürs Prüfen heißt:</b> Gegen gute Fakes reicht Nachdenken allein nicht, du brauchst auch Erfahrung und Quellen. Das ist unsere Folgerung, nicht Lockes eigene Aussage.</p>
+        <p>Für Locke gibt es keine angeborenen Ideen. Wissen kommt aus Erfahrung: aus den Sinnen und aus dem Nachdenken über das Erfahrene (Versuch über den menschlichen Verstand, Buch I und II). Descartes setzt dagegen stärker auf den Verstand. <b>Was das fürs Prüfen heißt:</b> Gegen gute Fakes reicht Nachdenken allein nicht, du brauchst auch Erfahrung und Quellen. Das ist unsere Folgerung, nicht Lockes eigene Aussage.</p>
       </div>
-      <div class="tips" id="einschaetzung" style="margin-top:12px"><!-- v2-PHIL: aus dem Präsentationsskript der Gruppe übernommen, Gruppe bitte prüfen. Von der Startseite hierher verschoben (verriet vor dem Test, dass das Feedback Textbausteine sind). Die „weil“-Teile und Beispiele stammen von Agent KRITIK bzw. aus dem Seitencode, nicht aus dem Skript: Gruppe bitte prüfen. -->
+      <div class="ours" id="einschaetzung"><!-- v3-DESIGN: drei Punkte nebeneinander, die Antwort auf „Was ist wahr?“ groß hervorgehoben, Wortlaut gleich --><!-- v2-PHIL: aus dem Präsentationsskript der Gruppe übernommen, Gruppe bitte prüfen. Von der Startseite hierher verschoben (verriet vor dem Test, dass das Feedback Textbausteine sind). Die „weil“-Teile und Beispiele stammen von Agent KRITIK bzw. aus dem Seitencode, nicht aus dem Skript: Gruppe bitte prüfen. -->
         <h3>Unsere Einschätzung</h3>
-        <p style="font-weight:400"><b>Descartes:</b> Nachdenken allein reicht nicht, um ein Fake-Video zu erkennen, weil man dem Video nicht ansieht, wer es gemacht hat. Man braucht auch Erfahrung und Quellen, hier kommt Locke ins Spiel. Beim Fehler in deinem Feedback war es genauso: Finden konnte man ihn nur, wenn man die Zahl oben mit der im Text vergleicht, also durch Erfahrung und Nachrechnen, nicht nur durch Nachdenken.<!-- v2-ORCH: gilt jetzt für alle drei Wege, nicht nur für „gefunden“ (Fund KRITIK) --></p>
-        <p style="font-weight:400;margin-top:10px"><b>Platon:</b> Das Bild von den Schatten passt, wenn es darum geht, wer kontrolliert, was wir sehen. Aber Platon geht davon aus, dass es die eine Wahrheit gibt. Heute steht oft Meinung gegen Meinung, und dann hilft das Bild nur halb. Dass mehr Zweifel eine höhere Stufe bedeutet, ist außerdem nur unsere Deutung.</p>
-        <p style="font-weight:400;margin-top:10px"><b>Unser Test:</b> Er misst nur, was du sagst, nicht was du tust. Bei der Frage, wie oft du KI-Antworten prüfst, ist es reine Selbsteinschätzung, und „Nie“ gibt null Punkte, obwohl das ehrlich sein kann. Bei den anderen Fragen kann man raten. Das Feedback besteht aus Textbausteinen, wenn keine KI angebunden ist.</p>
-        <p style="font-weight:400;margin-top:10px"><b>Was ist wahr?</b> Wahr ist für uns nicht, was echt aussieht oder sicher klingt, sondern was wir prüfen konnten: erst zweifeln (Descartes), dann mit Erfahrung und mehreren unabhängigen Quellen vergleichen (Locke). Die eine Wahrheit, die Platon voraussetzt, gibt es im Alltag selten. Prüfbar ist vieles trotzdem.<!-- v2-ORCH: Antwort der Gruppe, Entwurf von Claude aus der Gruppenkritik, von der Gruppe zur Übernahme gewählt --></p>
+        <div class="ocols">
+        <p><b>Descartes:</b> Nachdenken allein reicht nicht, um ein Fake-Video zu erkennen, weil man dem Video nicht ansieht, wer es gemacht hat. Man braucht auch Erfahrung und Quellen, hier kommt Locke ins Spiel. Beim Fehler in deinem Feedback war es genauso: Finden konnte man ihn nur, wenn man die Zahl oben mit der im Text vergleicht, also durch Erfahrung und Nachrechnen, nicht nur durch Nachdenken.<!-- v2-ORCH: gilt jetzt für alle drei Wege, nicht nur für „gefunden“ (Fund KRITIK) --></p>
+        <p><b>Platon:</b> Das Bild von den Schatten passt, wenn es darum geht, wer kontrolliert, was wir sehen. Aber Platon geht davon aus, dass es die eine Wahrheit gibt. Heute steht oft Meinung gegen Meinung, und dann hilft das Bild nur halb. Dass mehr Zweifel eine höhere Stufe bedeutet, ist außerdem nur unsere Deutung.</p>
+        <p><b>Unser Test:</b> Er misst nur, was du sagst, nicht was du tust. Bei der Frage, wie oft du KI-Antworten prüfst, ist es reine Selbsteinschätzung, und „Nie“ gibt null Punkte, obwohl das ehrlich sein kann. Bei den anderen Fragen kann man raten. Das Feedback besteht aus Textbausteinen, wenn keine KI angebunden ist.</p>
+        </div>
+        <div class="truth"><b>Was ist wahr?</b><p>Wahr ist für uns nicht, was echt aussieht oder sicher klingt, sondern was wir prüfen konnten: erst zweifeln (Descartes), dann mit Erfahrung und mehreren unabhängigen Quellen vergleichen (Locke). Die eine Wahrheit, die Platon voraussetzt, gibt es im Alltag selten. Prüfbar ist vieles trotzdem.<!-- v2-ORCH: Antwort der Gruppe, Entwurf von Claude aus der Gruppenkritik, von der Gruppe zur Übernahme gewählt --></p></div>
       </div>
     </div>
   </div>
@@ -497,7 +624,61 @@ const SCENES={
   G:`${SV}<defs><radialGradient id="gG" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#fff6d6"/><stop offset=".4" stop-color="#f3c56a"/><stop offset="1" stop-color="#5a3d3a"/></radialGradient></defs><rect width="80" height="100" fill="#271c24"/><path d="M19 100L21 44Q40 8 59 44L61 100Z" fill="url(#gG)"/><path d="M0 90Q40 82 80 90V100H0Z" fill="#1a1218"/>${fig(40,72,.95,'#1a1218')}</svg>`,
   Z:`${SV}<defs><linearGradient id="gZ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78c2f0"/><stop offset="1" stop-color="#fde9b6"/></linearGradient></defs><rect width="80" height="100" fill="url(#gZ)"/><circle cx="56" cy="24" r="17" fill="#ffd23f" opacity=".3"/><circle cx="56" cy="24" r="11" fill="#ffd23f"/><path d="M0 76Q32 60 80 72V100H0Z" fill="#5daa5b"/><path d="M0 88Q40 79 80 90V100H0Z" fill="#3e8746"/>${fig(30,49,.95,'#1e3a29')}</svg>`
 };
+/* v3-DESIGN: Platons Höhle im Schnitt (Politeia VII): links die Gefesselten vor der Wand mit den Schatten, hinter ihnen Mauer, Träger und Feuer,
+   in der Mitte der mühsame Weg nach oben, rechts draußen die Sonne. Die Markierung "Du" steht bei der eigenen Stufe. */
+const sitF=(x,s)=>`<g transform="translate(${x} 214) scale(${s})"><circle cx="1.5" cy="-25" r="4.6"/><path d="M-1.8-19.6Q3.6-21.8 6.2-17L7.6-3Q8.1 0 5 0H-12.6Q-14.6-.4-13.2-3.3L-3.2-5Z"/></g>`;
+function cave(k){
+  const lv=LV.find(l=>l.k===k),dim=x=>x===k?'':' class="dim"';
+  const pinAt={B:[126,170],G:[302,148],Z:[500,117]}[k];
+  return `<svg viewBox="0 0 600 230" role="img" aria-label="Platons Höhle im Schnitt: links die Gefesselten vor der Wand mit den Schatten, in der Mitte der Weg nach oben, rechts draußen in der Sonne. Deine Markierung steht bei: ${esc(lv.cave)}, ${esc(lv.where)}.">
+<defs><linearGradient id="cvS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78c2f0"/><stop offset="1" stop-color="#fde9b6"/></linearGradient>
+<radialGradient id="cvF" cx="234" cy="204" r="170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9d42" stop-opacity=".9"/><stop offset=".45" stop-color="#8a3a1f" stop-opacity=".55"/><stop offset="1" stop-color="#1f161b" stop-opacity="0"/></radialGradient>
+<linearGradient id="cvE" x1="262" y1="0" x2="446" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff2c4" stop-opacity="0"/><stop offset="1" stop-color="#fff2c4" stop-opacity=".95"/></linearGradient>
+<radialGradient id="cvW" cx="50" cy="140" r="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e08a45" stop-opacity=".75"/><stop offset="1" stop-color="#e08a45" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="230" fill="url(#cvS)"/><circle cx="548" cy="46" r="31" fill="#ffd23f" opacity=".3"/><circle cx="548" cy="46" r="19" fill="#ffd23f"/>
+<path d="M420 184Q505 160 600 170V230H420Z" fill="#5daa5b"/><path d="M420 206Q520 192 600 203V230H420Z" fill="#3e8746"/>
+<path d="M0 24Q130 8 270 16Q390 22 436 40Q452 70 444 100V152Q450 172 474 184L466 230H0Z" fill="#4a3a40"/>
+<path d="M0 24Q130 8 270 16Q390 22 436 40" fill="none" stroke="#5daa5b" stroke-width="6" stroke-linecap="round"/>
+<path d="M24 214H250L446 150V102L300 82Q250 40 150 46Q42 52 20 112Q14 170 24 214Z" fill="#1f161b"/>
+<path d="M24 214H250L446 150V102L300 82Q250 40 150 46Q42 52 20 112Q14 170 24 214Z" fill="url(#cvF)"/>
+<path d="M262 210L446 150V102L300 82Z" fill="url(#cvE)"/>
+<path d="M24 214Q14 170 20 112Q30 84 60 70V214Z" fill="url(#cvW)"/>
+<g fill="#1a1013" opacity=".8">${fig(46,140,1.15,'#1a1013')}<path d="M70 166q-7-9-2-17h3v-5h6v5h3q5 8-2 17z"/></g>
+<rect x="166" y="188" width="14" height="26" rx="2" fill="#2a1e22"/>
+<g fill="#0d080b">${fig(198,194,1.1,'#0d080b')}<path d="M197.5 175V166" stroke="#0d080b" stroke-width="1.6"/>${fig(197.5,158,.5,'#0d080b')}</g>
+<path d="M236 214c-10 0-14-8-10-15 3-5 6-9 5-16 8 5 13 11 12 19 2-2 3-5 2-9 5 5 7 11 4 16-2 3-6 5-13 5z" fill="#ffb347"/><path d="M236 214c-5 0-7-4-5-8 2-3 3-5 3-9 4 3 6 7 5 11 2 3 1 6-3 6z" fill="#ffe28a"/>
+<g${dim('B')}><g fill="#0d080b">${sitF(100,1.35)}${sitF(126,1.35)}${sitF(152,1.35)}</g><path d="M80 211H164" stroke="#d1a96b" stroke-width="2" stroke-dasharray="3 2"/></g>
+<g${dim('G')}><g transform="rotate(8 302 198)">${fig(302,175.5,1.25,'#160f13')}</g></g>
+<g${dim('Z')}>${fig(500,145.5,1.3,'#1e3a29')}</g>
+<g transform="translate(${pinAt[0]} ${pinAt[1]}) scale(1.3)"><g class="pin"><path d="M0 0C-5-8-15-15-15-26a15 15 0 1 1 30 0C15-15 5-8 0 0Z" fill="var(--rose)" stroke="#fff" stroke-width="2.5"/><text y="-21" text-anchor="middle" font-family="Barlow Semi Condensed,Barlow,sans-serif" font-size="15" font-weight="700" fill="#fff">Du</text></g></g>
+</svg>`;
+}
 const TIPS='<h3>So prüfst du, woher ein Bild kommt</h3><ul><li>Wer hat es zuerst gepostet: ein seriöser Absender oder ein unbekannter Account?</li><li>Mach eine Bilder-Rückwärtssuche, zum Beispiel mit Google Lens oder TinEye. Wo taucht das Bild sonst noch auf?</li><li>Berichten seriöse Medien über das, was das Bild zeigt?</li><li>Steht irgendwo ein Hinweis wie „KI-generiert“ oder „Made with AI“?</li></ul><p>Die Sinne können täuschen, deshalb sucht Descartes mit dem Verstand nach etwas, das sicher ist. Gegen gute Fakes reicht Nachdenken allein aber nicht. Du brauchst auch Erfahrung und Quellen. Das betont John Locke: Für ihn kommt unser Wissen aus Erfahrung.</p>'; /* v2-PHIL: Gruppenkritik (Descartes allein reicht nicht, Locke ergänzt) statt „genau Descartes’ Punkt“ */ /* v2-ORCH: „setzt auf den Verstand“ zu „sucht mit dem Verstand nach etwas Sicherem“, weil der böse Geist auch den Verstand anzweifelt (Fund KRITIK) */
+
+/* v3-DESIGN: Bildbausteine. Jeder Teil hat ein Verkehrszeichen: Teil 1 Gefahrzeichen mit Auge (Sinnestäuschung),
+   Teil 2 Gefahrzeichen mit Maske (der Täuscher), Teil 3 blaues Zeichen mit Lupe (was bleibt sicher, selbst prüfen). */
+const tri=p=>`<svg viewBox="0 0 40 36" aria-hidden="true" focusable="false"><path d="M20 4.2L37 32.2H3Z" fill="#fff" stroke="#b3124e" stroke-width="4.4" stroke-linejoin="round"/>${p}</svg>`;
+const SIGNS=[
+  tri('<path d="M12.4 23.6q7.6-7.6 15.2 0q-7.6 7.6-15.2 0z" fill="none" stroke="#14161a" stroke-width="2.1" stroke-linejoin="round"/><circle cx="20" cy="23.6" r="2.7" fill="#14161a"/>'),
+  tri('<path d="M11.8 21.2q8.2-2.8 16.4 0q.6 5.3-3 5.9q-2.7.4-3.9-2.1q-1.3-.8-2.6 0q-1.2 2.5-3.9 2.1q-3.6-.6-3-5.9z" fill="#14161a"/><ellipse cx="16.3" cy="23.1" rx="1.8" ry="1.15" fill="#fff"/><ellipse cx="23.7" cy="23.1" rx="1.8" ry="1.15" fill="#fff"/>'),
+  '<svg viewBox="0 0 40 36" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="30" height="31" rx="5" fill="#0b4596" stroke="#fff" stroke-width="2.4"/><circle cx="18.2" cy="16.4" r="6.2" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M22.8 21l5 5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>'
+]; /* Teil 3: blaues Zeichen mit Lupe, denn hier geht es ums Prüfen */
+const CAR='<svg viewBox="0 0 44 24" aria-hidden="true" focusable="false"><path d="M2.5 17v-3c0-1.6 1.1-2.9 2.7-3.2L12 9.6l4.2-4.6c.8-.9 1.9-1.4 3.1-1.4h8.4c1.2 0 2.3.5 3.1 1.4l4.4 4.8 4.4.9c1.5.3 2.6 1.6 2.6 3.2V17c0 .9-.7 1.6-1.6 1.6H4.1c-.9 0-1.6-.7-1.6-1.6z" fill="var(--rose)"/><path d="M15.4 9.4l2.7-3c.4-.5 1-.8 1.6-.8h3.5v3.8zM25.1 9.4V5.6h2.7c.6 0 1.1.3 1.5.7l2.9 3.1z" fill="#dbe7f7"/><rect x="39.2" y="11.8" width="2.6" height="1.9" rx=".9" fill="#ffe28a"/><circle cx="11" cy="18.4" r="3.9" fill="#14161a"/><circle cx="33.5" cy="18.4" r="3.9" fill="#14161a"/><circle cx="11" cy="18.4" r="1.5" fill="#c9ced6"/><circle cx="33.5" cy="18.4" r="1.5" fill="#c9ced6"/></svg>';
+/* Symbole für die Bildantworten: Kamera (echt), Funkeln (KI), Fragezeichen (nicht sicher) */
+const OIC=[
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.3h3.3l1.7-2.6h7l1.7 2.6h3.3v10.6h-17z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 3.5l1.9 5.4 5.4 1.9-5.4 1.9-1.9 5.4-1.9-5.4-5.4-1.9 5.4-1.9z" fill="currentColor"/><path d="M18.3 14.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.7a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2.9-1.2 1.8v.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg>'
+];
+/* Teilt einen Fragetext für die Anzeige in Situation, eigentliche Frage und Zusatz ("Ein Satz reicht."). Der Wortlaut bleibt gleich. */
+function splitQ(t){
+  const qi=t.lastIndexOf('?');if(qi<0)return{sit:'',q:t,after:''};
+  const head=t.slice(0,qi+1),after=t.slice(qi+1).trim(),m=head.match(/^([\s\S]*[.!][“”"]?)\s+([^.!]*\?)$/);
+  return m?{sit:m[1],q:m[2],after}:{sit:'',q:head,after};
+}
+document.querySelectorAll('[data-sign]').forEach(e=>e.innerHTML=SIGNS[+e.dataset.sign]);
+document.querySelectorAll('.car').forEach(e=>e.innerHTML=CAR);
+$('posts').innerHTML=PARTS.map((p,pi)=>{const s=Q.findIndex(q=>q.part===pi),f=s/(Q.length-1);return `<span class="post" data-p="${pi}" style="left:calc(${f*100}% - ${f*44}px)">${SIGNS[pi]}</span>`}).join('');
 
 let cur=0,ans=Array(Q.length).fill(null),trap=null,sents=[],src='',scr='start',done=false;
 const samp=(window.claude&&typeof window.claude.use==='function')?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
@@ -526,7 +707,8 @@ function loadImg(n,cb){
 }
 Q.forEach(q=>{if(q.kind==='img')loadImg(q.n,()=>{})});
 
-function show(n){scr=n;['start','quiz','wait','result'].forEach(s=>{$(s).hidden=s!==n});window.scrollTo(0,0)
+const top0=()=>window.scrollTo({top:0,behavior:'instant'}); /* v3-DESIGN: Seitenwechsel springt sofort nach oben (das sanfte Gleiten gilt nur für Links zu den Lösungen) */
+function show(n){scr=n;['start','quiz','wait','result'].forEach(s=>{$(s).hidden=s!==n});top0()
   /* v2-UI: Fokus auf die Überschrift des neuen Bildschirms, damit Tastatur und Screenreader nicht am alten Button hängen bleiben */
   if(n==='wait'||n==='result'||n==='start'){const h=$(n).querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
 const ph=n=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Platzhalter für Bild ${n}"><defs><pattern id="h${n}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="var(--panel)"/><rect width="5" height="14" fill="var(--line)"/></pattern></defs><rect width="400" height="300" fill="url(#h${n})"/><rect x="85" y="104" width="230" height="92" rx="12" fill="var(--bg)"/><text x="200" y="145" text-anchor="middle" font-size="26" font-weight="600" fill="var(--ink)">Bild ${n}</text><text x="200" y="174" text-anchor="middle" font-size="16" fill="var(--mute)">Platzhalter für euer Bild</text></svg>`;
@@ -537,10 +719,15 @@ function upd(){$('next').disabled=!ok(cur);
   const h=$('nexthint');h.hidden=ok(cur);h.textContent=Q[cur].kind==='open'?'Schreib ein paar Wörter, dann kannst du weiter.':'Wähle eine Antwort, dann kannst du weiter.'}
 function focusQ(){const h=$('qtext');h.tabIndex=-1;h.focus({preventScroll:true})} /* v2-UI: Fokus auf die neue Frage */
 function showQ(){
-  const q=Q[cur],p=PARTS[q.part],f=cur/(Q.length-1);
+  const q=Q[cur],p=PARTS[q.part],f=cur/(Q.length-1),sq=splitQ(q.text);
   $('qpart').textContent=p.n;$('qcount').textContent=`Frage ${cur+1} von ${Q.length}`;
-  $('qnote').textContent=p.note;$('qtext').textContent=q.text;
-  $('car').style.left=`calc(${f*100}% - ${f*30}px)`;
+  $('qsign').innerHTML=SIGNS[q.part];$('qnote').textContent=p.note;$('pnote').hidden=Q.findIndex(x=>x.part===q.part)!==cur;
+  /* v3-DESIGN: Situation, Frage und Zusatz getrennt anzeigen */
+  $('qsit').textContent=sq.sit;$('qsit').hidden=!sq.sit;$('qtext').textContent=sq.q;$('qhelp').textContent=sq.after;$('qhelp').hidden=!sq.after;
+  $('qopts').setAttribute('aria-labelledby',sq.sit?'qsit qtext':'qtext');
+  $('quiz').classList.toggle('isimg',q.kind==='img');
+  document.querySelectorAll('#posts .post').forEach(e=>e.classList.toggle('later',+e.dataset.p>q.part));
+  $('car').style.left=`calc(${f*100}% - ${f*44}px)`;
   const m=$('qmedia');
   if(q.kind==='img'){
     m.hidden=false;m.innerHTML=found[q.n]?`<img src="${esc(found[q.n])}" alt="Bild ${q.n} von 4: Bild, das du auf echt oder KI-generiert einschätzen sollst">`:ph(q.n);
@@ -552,13 +739,14 @@ function showQ(){
     const t=$('ta');t.value=typeof ans[cur]==='string'?ans[cur]:'';t.addEventListener('input',()=>{ans[cur]=t.value;upd()});
   }else{
     const opts=q.kind==='img'?IMG:q.opts;
-    o.innerHTML=opts.map((x,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${ans[cur]===i}"><span class="box"></span><span>${esc(x.t)}</span></button>`).join('');
+    /* v3-DESIGN: Buchstaben A, B, C statt Kästchen (nur eine Antwort möglich), bei Bildfragen Symbole */
+    o.innerHTML=opts.map((x,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${ans[cur]===i}">${q.kind==='img'?`<span class="ic">${OIC[i]}</span>`:`<span class="key" aria-hidden="true">${'ABCD'[i]}</span>`}<span>${esc(x.t)}</span></button>`).join('');
   }
   $('back').disabled=cur===0;$('next').textContent=cur===Q.length-1?'Auswerten':'Weiter';upd();
 }
 $('qopts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[cur]=+b.dataset.i;document.querySelectorAll('#qopts .opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));upd()});
-$('next').addEventListener('click',()=>{if(!ok(cur))return;if(cur<Q.length-1){cur++;showQ();window.scrollTo(0,0);focusQ()}else evaluate()});
-$('back').addEventListener('click',()=>{if(cur>0){cur--;showQ();window.scrollTo(0,0);focusQ()}});
+$('next').addEventListener('click',()=>{if(!ok(cur))return;if(cur<Q.length-1){cur++;showQ();top0();focusQ()}else evaluate()});
+$('back').addEventListener('click',()=>{if(cur>0){cur--;showQ();top0();focusQ()}});
 $('go').addEventListener('click',()=>{cur=0;ans=Array(Q.length).fill(null);show('quiz');showQ();focusQ()});
 $('startname').addEventListener('input',()=>{$('sname').textContent=$('startname').value.trim()||'Dein Name'});
 $('startname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
@@ -645,7 +833,11 @@ async function evaluate(){
 function renderResult(t,l){
   done=false;
   $('rlevel').textContent=l.name;$('rpts').textContent=t;$('rclass').textContent='Klasse '+l.k;
-  $('stages').innerHTML=LV.slice().reverse().map(x=>`<div class="st ${x.k}${x.k===l.k?' on':''}"${x.k===l.k?' aria-current="true"':''}><small>${esc(x.where)}</small><b>${esc(x.cave).replace('Aufgestiegene','Auf&shy;gestiegene').replace('Gefesselte','Gefes&shy;selte')}</b></div>`).join('');
+  /* v3-DESIGN: Zeichnung der Höhle und Punktbereich je Station (aus den Schwellen berechnet) */
+  $('cavefig').innerHTML=cave(l.k);
+  const hi=x=>{const i=LV.indexOf(x);return i?LV[i-1].min-1:MAX};
+  $('stages').innerHTML=LV.slice().reverse().map(x=>`<div class="st ${x.k}${x.k===l.k?' on':''}"${x.k===l.k?' aria-current="true"':''}><small>${esc(x.where)}</small><b>${esc(x.cave).replace('Aufgestiegene','Auf&shy;gestiegene').replace('Gefesselte','Gefes&shy;selte')}</b><span class="rng">${x.min} bis ${hi(x)} Punkte</span></div>`).join('');
+  const nm=$('startname').value.trim();$('fbname').textContent=nm?`Für ${nm}`:'Für dich';
   $('cavetxt').textContent=`Du bist ${l.cave.replace('Der','der')}. ${l.txt}`;
   const fb=$('fb');fb.className='fb';
   fb.replaceChildren(...sents.map((x,i)=>{const s=document.createElement('span');s.className='s';s.dataset.i=i;s.textContent=x+' ';return s}));
@@ -671,38 +863,55 @@ const PARTHINT=[
   {hi:'Stark: Du weißt, dass eine KI überzeugend klingen und trotzdem täuschen kann.',mid:'Übe: Eine KI kann Quellen erfinden und sicher klingen. Prüf Aussagen auf einem zweiten Weg. Descartes’ böser Geist ist ein Bild für einen Täuscher, der überzeugend wirkt.',lo:'Hier lohnt sich Üben: Glaub nicht, was nur überzeugend klingt, und prüf Quellen, Stimmen und Kommentare auf einem zweiten Weg. Descartes’ böser Geist ist ein Bild für einen Täuscher, der überzeugend wirkt.'}, /* v2-PHIL: Descartes-Bezug Teil 2 (1. Meditation, böser Geist; Übertragung auf KI) */
   {hi:'Stark: Du prüfst, bevor du glaubst.',mid:'Übe: Vergleiche mehrere unabhängige Quellen, bevor du etwas übernimmst. Descartes wollte nur glauben, was er klar und deutlich erkannt hat.',lo:'Hier lohnt sich Üben: Mach das Prüfen zur festen Gewohnheit und vergleiche mehrere unabhängige Quellen. Descartes wollte nur glauben, was er klar und deutlich erkannt hat.'} /* v2-PHIL: Descartes-Bezug Teil 3 (Regel aus Discours 2. Teil / 3. Meditation) */
 ];
+/* v3-DESIGN: Ergebnis einer Frage als Farbe und Wort (gleich in Brett und Lösungskarte) */
+function status(i){const q=Q[i],p=pts(i);if(q.kind==='open')return{c:'o',t:'offene Frage'};return p===2?{c:'r',t:'richtig'}:p===1?{c:'t',t:q.kind==='img'?'unsicher':'teilweise'}:{c:'f',t:'falsch'}}
 function renderParts(el){
   const old=document.getElementById('partsum');if(old)old.remove();
-  const box=el('div','tips');box.id='partsum';box.style.marginBottom='20px';
+  const box=el('div','board');box.id='partsum';
   box.append(el('h3','','Dein Ergebnis nach Teilen'));
   const ul=el('ul');
   PARTS.forEach((p,pi)=>{
-    let got=0,mx=0;
-    Q.forEach((q,i)=>{if(q.part===pi&&q.kind!=='open'){mx+=2;got+=pts(i)??0}});
+    let got=0,mx=0;const qs=[];
+    Q.forEach((q,i)=>{if(q.part!==pi)return;qs.push(i);if(q.kind!=='open'){mx+=2;got+=pts(i)??0}});
     if(!mx)return;
     const r=got/mx,h=PARTHINT[pi]||PARTHINT[PARTHINT.length-1];
-    /* v2-ORCH: kein Doppelzeichen „?:“ bei „Was bleibt sicher?“ */
-    ul.append(el('li','',`${p.n}${/[?!]$/.test(p.n)?' ':': '}${got} von ${mx} Punkten. ${r>=.8?h.hi:r>=.5?h.mid:h.lo}`));
+    /* v3-DESIGN: Zeile mit Zeichen, Punkten, Balken, einem Feld je Frage (Link zur Lösung) und Übungstipp. Der Text bleibt "Teil …: x von y Punkten" (v2-ORCH: kein „?:“) */
+    const li=el('li','prow'),top=el('div','ptop'),sg=el('span','sg');sg.innerHTML=SIGNS[pi];
+    top.append(sg,el('b','',p.n),el('span','sr',/[?!]$/.test(p.n)?' ':': '),el('span','pp',`${got} von ${mx} Punkten`));
+    const bar=el('div','bar'),fill=el('i');bar.setAttribute('aria-hidden','true');fill.style.width=`${Math.round(r*100)}%`;bar.append(fill);
+    const dots=el('div','dots');
+    qs.forEach(i=>{const st=status(i),a=el('a',st.c,String(i+1));a.href='#a'+(i+1);a.setAttribute('aria-label',`Frage ${i+1}: ${st.t}`);dots.append(a)});
+    li.append(top,bar,dots,el('p','',r>=.8?h.hi:r>=.5?h.mid:h.lo));
+    ul.append(li);
   });
-  box.append(ul,el('p','','Die offenen Fragen geben keine Punkte, du kannst sie in den Lösungen noch mal lesen.'));
+  const lg=el('p','blegend');lg.setAttribute('aria-hidden','true');
+  [['r','richtig'],['t','teilweise oder unsicher'],['f','falsch'],['o','offene Frage']].forEach(([c,t])=>{const s=el('span'),i=el('i',c);s.append(i,t);lg.append(s)});
+  box.append(ul,lg,el('p','bnote','Die offenen Fragen geben keine Punkte, du kannst sie in den Lösungen noch mal lesen. Tippe auf eine Zahl, um zur Lösung zu springen.'));
   $('sollist').before(box);
 }
 function renderSol(){
   const L=$('sollist'),lastImg=Q.reduce((m,q,i)=>q.kind==='img'?i:m,-1),el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
   L.replaceChildren();renderParts(el);/* v2-TEST ERWEITERUNG: Teile-Auswertung vor den Einzellösungen */
+  let part=-1;
   Q.forEach((q,i)=>{
-    const p=pts(i),open=q.kind==='open',li=el('li','si '+(open?'o':p===2?'r':p===1?'t':'f'));
-    li.append(el('h3','',`${i+1}. ${q.text}`),el('span','v',open?'offene Frage':p===2?'richtig':p===1?(q.kind==='img'?'unsicher':'teilweise'):'falsch'));/* v2-TEST: bei „Kann ich nicht sicher sagen“ passt „unsicher“ besser als „teilweise“ */
+    /* v3-DESIGN: Überschrift mit Zeichen, wenn ein neuer Teil beginnt */
+    if(q.part!==part){part=q.part;const h=el('li','phd'),sg=el('span','sg');sg.innerHTML=SIGNS[part];h.append(sg,el('h3','',PARTS[part].n));L.append(h)}
+    const p=pts(i),open=q.kind==='open',st=status(i),li=el('li','si '+st.c);li.id='a'+(i+1);
+    const num=el('span','num',String(i+1));num.setAttribute('aria-hidden','true');
+    const hd=el('div','shd'),h3=el('h3');h3.append(el('span','sr',`${i+1}. `),q.text);
+    hd.append(h3,el('span','v',st.t));/* v2-TEST: bei „Kann ich nicht sicher sagen“ passt „unsicher“ besser als „teilweise“ */
+    li.append(num,hd);
     if(q.kind==='img'&&found[q.n]){const im=el('img');im.src=found[q.n];im.alt=`Bild ${q.n}`;li.append(im)}
-    li.append(el('p','a','Deine Antwort: '+(ansText(i)||'keine')+(open?'':` (${p} ${p===1?'Punkt':'Punkte'})`)));/* v2-TEST: Punkte je Frage zeigen, damit man die Summe selbst nachrechnen kann */
-    if(!open&&p<2)li.append(el('p','a','Richtig: '+correctText(i)));
-    li.append(el('p','',explain(i)));
+    const mine=el('p','a');mine.append(el('b','','Deine Antwort:'),' '+(ansText(i)||'keine')+(open?'':` (${p} ${p===1?'Punkt':'Punkte'})`));li.append(mine);/* v2-TEST: Punkte je Frage zeigen, damit man die Summe selbst nachrechnen kann */
+    if(!open&&p<2){const r=el('p','a ok');r.append(el('b','','Richtig:'),' '+correctText(i));li.append(r)}
+    li.append(el('p','x',explain(i)));
     L.append(li);
     if(i===lastImg){const t=el('li','tips');t.innerHTML=TIPS;L.append(t)}
   });
   /* v2-TEST: Nachrechnen wie bei Descartes: die Summe der Einzelpunkte soll mit der großen Zahl oben übereinstimmen */
-  const sum=total(),sl=el('li','tips');L.append(sl);
-  sl.append(el('p','',`Nachgerechnet: Zusammen sind das ${sum} von ${MAX} Punkten. So viele stehen auch groß oben auf der Seite. Wer nachrechnet, merkt Fehler in einer Auswertung sofort.`));
+  /* v3-DESIGN: die Rechnung selbst steht da, Zahl für Zahl */
+  const sum=total(),sl=el('li','tips calc');L.append(sl);
+  sl.append(el('h3','','Nachgerechnet'),el('p','eq',Q.map((q,i)=>q.kind==='open'?null:pts(i)??0).filter(v=>v!==null).join(' + ')+' = '+sum),el('p','',`Zusammen sind das ${sum} von ${MAX} Punkten. So viele stehen auch groß oben auf der Seite. Wer nachrechnet, merkt Fehler in einer Auswertung sofort.`));
 }
 
 function reveal(kind,picked){
@@ -720,6 +929,10 @@ function reveal(kind,picked){
   };
   if(src==='ki')P[kind].push('Übrigens: Auch die anderen Sätze hat eine KI geschrieben. Ob die alle stimmen, prüfst du am besten selbst.');
   $('rvh').textContent=H[kind];
+  /* v3-DESIGN: Symbol (Haken bei gefunden, sonst Ausrufezeichen) und die beiden Zahlen im Vergleich */
+  $('rvic').innerHTML=kind==='found'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.9" fill="currentColor"/></svg>';
+  const pw=n=>n===1?'Punkt':'Punkte';
+  $('cmp').innerHTML=`<div class="bad"><small>Im Feedback stand</small><p><b>${trap.fake}</b>${pw(trap.fake)}</p></div><div class="good"><small>Deine echte Punktzahl</small><p><b>${t0}</b>${pw(t0)}</p></div>`;
   $('rvb').replaceChildren(...P[kind].map(x=>{const p=document.createElement('p');p.textContent=x;return p}));
   $('reveal').className='reveal '+kind;$('reveal').hidden=false;
   const l=level(t0);

@@ -98,7 +98,7 @@ html{scroll-behavior:smooth}
       <div class="head">
         <h1>KI-Führerschein</h1>
         <!-- v2-UI: Zahlen kommen aus Q.length (Klassen qn und mins, per JS gefüllt); Text nennt Ablauf, Dauer und Ergebnis in 5 Sekunden, verrät den eingebauten Fehler nicht -->
-        <p class="lede"><span class="qn">16</span> Fragen zu KI-Bildern, Deepfakes, KI-Chatbots und Antworten, die zu gut klingen. Danach bekommst du deine Auswertung mit persönlichem Feedback und deinen Führerschein. Dauert etwa <span class="mins">8</span> Minuten.</p>
+        <p class="lede"><span class="qn">20</span> Fragen zu KI-Bildern, Deepfakes, KI-Chatbots und Antworten, die zu gut klingen, dazu ein paar Gewissensfragen.<!-- v4-FRAGEN: neue Fragen enthalten moralische Fragen --> Danach bekommst du deine Auswertung mit persönlichem Feedback und deinen Führerschein. Dauert etwa <span class="mins">10</span> Minuten.</p>
       </div>
       <div class="cardwrap">
         <div class="card" role="group" aria-label="Leerer KI-Führerschein"><!-- v2-UI: role=group, sonst ist aria-label auf einem div wirkungslos -->
@@ -115,9 +115,9 @@ html{scroll-behavior:smooth}
         <p class="legend">Die Nummern sind dem EU-Führerschein nachempfunden: 1 Name, 4a Ausstellungsdatum, 9 Klasse, 5 bei uns deine Punkte.</p><!-- v2-UI: Legende für die Feldnummern -->
       </div>
       <ol class="parts">
-        <li><span class="sg" data-sign="0"></span><div><b>Teil 1: Sinnestäuschung</b><span>Vier Bilder und zwei Alltagssituationen. Kannst du deinen Augen trauen?</span></div></li>
+        <li><span class="sg" data-sign="0"></span><div><b>Teil 1: Sinnestäuschung</b><span>Vier Bilder und drei Situationen, in denen auch Echtes täuschen kann. Kannst du deinen Augen trauen?</span></div></li>
         <li><span class="sg" data-sign="1"></span><div><b>Teil 2: Der Täuscher</b><span>Descartes’ böser Geist als Bild für KI, die überzeugend klingt und trotzdem falschliegt.</span></div></li>
-        <li><span class="sg" data-sign="2"></span><div><b>Teil 3: Was bleibt sicher?</b><span>Descartes sucht einen sicheren Punkt. Wie prüfst du selbst, was wahr ist?</span></div></li>
+        <li><span class="sg" data-sign="2"></span><div><b>Teil 3: Was bleibt sicher?</b><span>Descartes sucht einen sicheren Punkt. Wie prüfst du selbst, was wahr ist, und wie gehst du fair mit KI um?</span></div></li>
       </ol>
       <div class="go">
         <label class="nml" for="startname">Dein Name für den Führerschein</label>
@@ -149,7 +149,15 @@ html{scroll-behavior:smooth}
             <li>Sachquelle Deepfakes: BSI, „Deep Fakes – Threats and Countermeasures“, https://bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html, abgerufen am 16.12.2026</li>
             <li>Halluzinationen: Deutscher Bundestag, Wissenschaftliche Dienste, „Bias und Halluzinationen von KI-Systemen“ (WD 5 - 3000 - 082/25, 2025), Kapitel 4</li>
             <li>Stimmklon-Anrufe, Codewort und Rückruf: Wirtschaftskammern Österreich, „KI-gestützte Betrugsversuche erkennen“ (16.10.2026), https://www.wko.at/it-sicherheit/ki-gestuetzte-betrugsversuche-erkennen, abgerufen am 16.12.2026</li>
-            <li>Der Tipp, SMS-Codes nie weiterzugeben, und die Hinweise zu Bot-Kommentaren, Selfie-Filtern und Chatbots sind allgemeine Prüftipps ohne eigene Quelle.</li><!-- v2-ORCH: Quellen per Websuche ergänzt (nur geprüfte Inhalte: Definition Halluzination; Stimmklon, Codewort, Rückruf). Alles andere ehrlich als ohne Quelle benannt. -->
+            <li>Warum KI sicher klingt: OpenAI, „Why language models hallucinate“ (5.9.2025), https://openai.com/index/why-language-models-hallucinate/, abgerufen am 16.12.2026</li>
+            <li>Quellenfehler von KI-Assistenten: EBU und BBC, „News Integrity in AI Assistants“, Pressemitteilung vom 22.10.2025, https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste, abgerufen am 16.12.2026</li>
+            <li>Gekaperte WhatsApp-Konten: Verbraucherzentrale, „So kapern Kriminelle Ihr WhatsApp-Konto“ (Stand 23.9.2026), https://www.verbraucherzentrale.de/node/125890, abgerufen am 16.12.2026</li>
+            <li>Empfehlungen im Feed: TikTok, „How TikTok recommends videos #ForYou“ (18.6.2020), https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you/, abgerufen am 16.12.2026</li>
+            <li>Chatbots, die zu sehr zustimmen: OpenAI, „Expanding on what we missed with sycophancy“ (2.5.2025), https://openai.com/index/expanding-on-sycophancy/, abgerufen am 16.12.2026</li>
+            <li>KI-Erkennungstools: OpenAI, „New AI classifier for indicating AI-written text“ (31.1.2023, Hinweis zur Einstellung am 20.7.2023), https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/, abgerufen am 16.12.2026</li>
+            <li>„Dividende des Lügners“: Robert Chesney und Danielle Citron, „Deep Fakes: A Looming Challenge for Privacy, Democracy, and National Security“, California Law Review 107 (2019), S. 1753</li>
+            <li>Regel „Übereilung vermeiden“: René Descartes, Discours de la méthode (1637), 2. Teil</li>
+            <li>Die Hinweise zu Selfie-Filtern, Rückwärtssuche und Verantwortung sind eigene Überlegungen ohne eigene Quelle.</li><!-- v4-FRAGEN: Quellen für die neuen Fragen, alle Seiten am 16.12.2026 abgerufen --><!-- v2-ORCH: Quellen per Websuche ergänzt (nur geprüfte Inhalte: Definition Halluzination; Stimmklon, Codewort, Rückruf). Alles andere ehrlich als ohne Quelle benannt. -->
           </ul>
         </details></div><!-- v2-PHIL: 3. Meditation ergänzt (Kriterium „klar und deutlich“), Locke aus der Präsentation, Ausgaben offen -->
       <!-- v2-PHIL: Kasten „Unsere Einschätzung“ steht jetzt am Ende der Lösungen (#einschaetzung) -->
@@ -373,7 +381,7 @@ textarea:focus{border-color:var(--sel)}
   .blegend span{display:inline-flex;align-items:center;gap:6px}
   .blegend i{width:14px;height:14px;border-radius:4px}
   .board .bnote{margin:8px 0 0;font-size:14px;color:var(--mute)}
-  @media(max-width:440px){.bar,.dots,.prow p{margin-left:0}}
+  @media(max-width:440px){.bar,.dots,.prow p{margin-left:0}.dots{gap:4px}} /* v4: sieben Felder je Teil passen in eine Zeile */
   #sollist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   #sollist .phd{display:flex;gap:12px;align-items:center;margin-top:16px}
   #sollist .phd:first-child{margin-top:0}
@@ -477,7 +485,7 @@ textarea:focus{border-color:var(--sel)}
         <div class="ocols">
         <p><b>Descartes:</b> Nachdenken allein reicht nicht, um ein Fake-Video zu erkennen, weil man dem Video nicht ansieht, wer es gemacht hat. Man braucht auch Erfahrung und Quellen, hier kommt Locke ins Spiel. Beim Fehler in deinem Feedback war es genauso: Finden konnte man ihn nur, wenn man die Zahl oben mit der im Text vergleicht, also durch Erfahrung und Nachrechnen, nicht nur durch Nachdenken.<!-- v2-ORCH: gilt jetzt für alle drei Wege, nicht nur für „gefunden“ (Fund KRITIK) --></p>
         <p><b>Platon:</b> Das Bild von den Schatten passt, wenn es darum geht, wer kontrolliert, was wir sehen. Aber Platon geht davon aus, dass es die eine Wahrheit gibt. Heute steht oft Meinung gegen Meinung, und dann hilft das Bild nur halb. Dass mehr Zweifel eine höhere Stufe bedeutet, ist außerdem nur unsere Deutung.</p>
-        <p><b>Unser Test:</b> Er misst nur, was du sagst, nicht was du tust. Bei der Frage, wie oft du KI-Antworten prüfst, ist es reine Selbsteinschätzung, und „Nie“ gibt null Punkte, obwohl das ehrlich sein kann. Bei den anderen Fragen kann man raten. Das Feedback besteht aus Textbausteinen, wenn keine KI angebunden ist.</p>
+        <p><b>Unser Test:</b> Er misst nur, was du sagst, nicht was du tust. Bei der Frage, wie oft du KI-Antworten prüfst, ist es reine Selbsteinschätzung, und die ehrliche Antwort „Eigentlich nie“ gibt null Punkte.<!-- v4-FRAGEN: Antworttext der Frage geändert --> Bei den anderen Fragen kann man raten. Bei den Gewissensfragen gibt die Antwort volle Punkte, die wir am besten begründet finden. Darüber kann man streiten.<!-- v4-FRAGEN: Vorschlag, Gruppe bitte prüfen --> Das Feedback besteht aus Textbausteinen, wenn keine KI angebunden ist.</p>
         </div>
         <div class="truth"><b>Was ist wahr?</b><p>Wahr ist für uns nicht, was echt aussieht oder sicher klingt, sondern was wir prüfen konnten: erst zweifeln (Descartes), dann mit Erfahrung und mehreren unabhängigen Quellen vergleichen (Locke). Die eine Wahrheit, die Platon voraussetzt, gibt es im Alltag selten. Prüfbar ist vieles trotzdem.<!-- v2-ORCH: Antwort der Gruppe, Entwurf von Claude aus der Gruppenkritik, von der Gruppe zur Übernahme gewählt --></p></div>
       </div>
@@ -542,70 +550,104 @@ const Q=[
   {part:0,kind:'img',n:2,truth:'echt',text:'Bild 2: Echt oder KI-generiert?'},
   {part:0,kind:'img',n:3,truth:'ki',text:'Bild 3: Echt oder KI-generiert?'},
   {part:0,kind:'img',n:4,truth:'echt',text:'Bild 4: Echt oder KI-generiert?'},
-  /* v2-FRAGEN: Alltagsbezug (WhatsApp/TikTok), keine Politiker, Optionen gleich lang, richtige Antwort jetzt in der Mitte, Deepfake erklärt, Tipp statt Theorie-Bezug */
-  {part:0,kind:'mc',text:'In eurer Klassen-WhatsApp-Gruppe landet ein TikTok-Video: Eine bekannte Person sagt darin etwas Unglaubliches. Es wurde schon tausendfach geteilt, und mehrere schreiben „krass, voll wahr“. Was machst du?',opts:[
-    {t:'Ich leite es weiter. So viele Leute teilen es, da ist bestimmt etwas dran.',p:0},
-    {t:'Ich suche, ob seriöse Nachrichtenseiten über das Video berichten.',p:2},
-    {t:'Ich glaube es, leite es aber nicht weiter, bis ich mehr weiß.',p:1}],
-   ex:'Wie oft etwas geteilt wird, sagt nichts darüber, ob es stimmt, und Deepfakes (mit KI gefälschte Videos) können täuschend echt wirken. Prüfe, ob seriöse Medien berichten und wo das Video zuerst aufgetaucht ist. Im Zweifel leitest du es nicht weiter.'},
-  /* v2-FRAGEN ERWEITERUNG: Phänomen KI-Filter und bearbeitete Selfies (Teil 1, Sinnestäuschung): bekannt aus dem Alltag Jugendlicher, stärkt Pflicht 2 und 5 */
-  {part:0,kind:'mc',text:'Jemand aus deinem Feed postet ein Selfie mit makelloser Haut und riesigen Augen. In der Beschreibung steht „ohne Filter“. Was machst du daraus?',opts:[
-    {t:'Ich glaube es, denn wer „ohne Filter“ dazuschreibt, will bestimmt nicht schwindeln.',p:0},
-    {t:'Ich bleibe vorsichtig, vergleiche mich aber trotzdem mit dem Bild, es wirkt so echt.',p:1},
-    {t:'Filter und KI-Apps verändern Gesichter unauffällig, deshalb vergleiche ich mich nicht.',p:2}],
-   ex:'Filter und KI-Apps können Haut, Augen und Gesichtsform in Sekunden verändern, oft so fein, dass man es nicht sieht. Die Angabe „ohne Filter“ kann man nicht überprüfen, und beim Vergleich misst du dich an einem bearbeiteten Bild statt an einem echten Gesicht. Auch hier gilt: Was die Augen sehen, muss nicht stimmen.'},
-  /* v2-FRAGEN: Optionen gleich lang und plausibel, richtige Antwort nach vorn, Halluzinieren verständlich erklärt */
-  {part:1,kind:'mc',id:'quellen',text:'Du fragst eine KI nach Quellen für dein Referat. Sie nennt dir ein Buch mit Autor, Titel und Seitenzahl. Was stimmt?',opts:[
-    {t:'Das Buch kann erfunden sein, auch wenn es echt wirkt. Ich suche es selbst.',p:2},
-    {t:'So genaue Angaben erfindet eine KI nicht, deshalb gibt es das Buch bestimmt.',p:0},
-    {t:'Die KI wurde mit vielen Büchern trainiert, also ist die Angabe bestimmt richtig.',p:0}],
-   ex:'KIs erfinden manchmal Quellen, die völlig echt aussehen. Das nennt man Halluzinieren: Die KI setzt Wörter zusammen, die passend klingen, und „weiß“ nicht, dass es das Buch gar nicht gibt. Genaue Angaben machen eine Quelle nicht wahr, erst das Nachschlagen, zum Beispiel im Katalog einer Bibliothek, zeigt es.'},
-  /* v2-FRAGEN: Optionen gleich lang und gleicher Ton, richtige Antwort jetzt am Ende (war Mitte) */
+  /* v4-FRAGEN: Fragen 5 bis 20 neu gefasst. Ziel: weniger offensichtlich, falsche Antworten klingen vernünftig, mehr Tiefe,
+     moralische Fragen zu Vertrauen und Nutzung. Die richtige Antwort ist nicht immer die vorsichtigste: Auch wer alles für gefälscht hält, liegt falsch.
+     Die Kennungen strategie, quellen, sicher und regel braucht die Auswertung (fallback). */
+  /* v4-FRAGEN: Urteil zurückhalten statt vorschnell entscheiden, in beide Richtungen (Descartes, Discours 2. Teil: Übereilung vermeiden) */
+  {part:0,kind:'mc',id:'strategie',text:'In eurer Klassengruppe landet ein Video: Eine bekannte Person sagt darin etwas Unglaubliches. Du suchst danach, aber noch keine seriöse Nachrichtenseite berichtet darüber. Was folgt daraus?',opts:[
+    {t:'Es ist wohl ganz neu. Ich teile es mit dem Hinweis „noch unbestätigt“.',p:0},
+    {t:'Es ist ein Fake. Wäre es echt, hätten die Medien längst darüber berichtet.',p:1},
+    {t:'Noch nichts Sicheres. Ich teile es nicht und suche erst die Quelle.',p:2}],
+   ex:'Dass noch niemand berichtet, beweist weder, dass das Video echt ist, noch, dass es gefälscht ist. Ein Hinweis wie „unbestätigt“ hält kaum jemanden davon ab, es zu glauben und weiterzuschicken. Halte dein Urteil zurück, bis du weißt, woher das Video stammt. Descartes nennt das: Übereilung vermeiden.'},
+  /* v4-FRAGEN: neu. Echtes Foto im falschen Zusammenhang: Täuschung ganz ohne KI, schwerer als „echt oder Fake“ */
+  {part:0,kind:'mc',text:'Nach einem Unwetter teilt jemand ein Foto einer überfluteten Straße in eurer Stadt. Eine Rückwärtssuche zeigt: Das Foto ist echt und unbearbeitet, aber fünf Jahre alt und von einem anderen Ort. Was trifft zu?',opts:[
+    {t:'Das Foto täuscht, obwohl es echt ist: Bild und Zusammenhang passen nicht.',p:2},
+    {t:'Es ist kein Fake, solange niemand das Foto bearbeitet oder mit KI erzeugt hat.',p:0},
+    {t:'Eine Täuschung ist es nur, wenn die Person es absichtlich falsch geteilt hat.',p:1}],
+   ex:'Ein echtes Foto im falschen Zusammenhang kann genauso täuschen wie ein Fake, und dafür braucht man gar keine KI. Ob absichtlich oder aus Versehen geteilt: Wer es glaubt, hat danach ein falsches Bild im Kopf. Absicht macht es moralisch schlimmer, aber nicht weniger falsch. Prüfe bei Bildern deshalb nicht nur, ob sie echt sind, sondern auch, wann und wo sie entstanden sind.'},
+  /* v4-FRAGEN: moralische Frage zur eigenen Nutzung (bearbeitete Selfies), ersetzt die Frage zum fremden „ohne Filter“-Selfie */
+  {part:0,kind:'mc',text:'Du lässt ein Selfie für dein Profil von einer KI-App „verschönern“: glattere Haut, schmalere Nase. Das Ergebnis sieht völlig natürlich aus. Solltest du dazuschreiben, dass es bearbeitet ist?',opts:[
+    {t:'Nein. Fast alle bearbeiten ihre Fotos, das weiß inzwischen sowieso jeder.',p:0},
+    {t:'Ja. Sonst messen sich andere an einem Gesicht, das es so nicht gibt.',p:2},
+    {t:'Nur wenn mich jemand direkt danach fragt. Dann sage ich die Wahrheit.',p:1}],
+   ex:'Hier gibt es keine reine Faktenantwort, nur Gründe. Wir finden die Kennzeichnung am besten begründet: Wenn man einem Bild die Bearbeitung nicht ansieht, hilft „das weiß doch jeder“ wenig, und andere vergleichen sich mit einem Gesicht, das es so nicht gibt. Licht oder Zuschnitt zu ändern ist etwas anderes, als das Gesicht selbst zu verändern.'},
+  /* v4-FRAGEN: beibehalten und verbessert. Falsche Antworten sind jetzt verbreitete Irrtümer (Datenbank, „merkt es und verschweigt es“), Erklärung um den Trainingsanreiz ergänzt (OpenAI 2025) */
   {part:1,kind:'mc',id:'sicher',text:'Warum klingt eine KI oft sicher, auch wenn sie falschliegt?',opts:[
-    {t:'Weil sie jede Antwort vorher im Internet nachprüft, bevor sie antwortet.',p:0},
-    {t:'Weil sie nur dann antwortet, wenn sie sich ihrer Sache wirklich sicher ist.',p:0},
-    {t:'Weil sie Wörter aneinanderreiht, die gut passen, und nicht von selbst prüft, ob es stimmt.',p:2}],
-   ex:'Ein Sprachmodell berechnet, welche Wörter gut zueinander passen. Ob die Aussage stimmt, prüft es dabei nicht automatisch, deshalb klingt auch ein Fehler selbstsicher. Ähnlich wie Descartes’ böser Geist kann es überzeugend wirken und trotzdem täuschen, nur ohne böse Absicht.' /* v2-FRAGEN: Fachfund PHIL: der böse Geist täuscht absichtlich, ein Sprachmodell nicht */},
-  /* v2-FRAGEN: Alltagsbezug (Feed), Optionen gleich lang und plausibel, richtige Antwort nach vorn, Tipp zu Bot-Profilen ergänzt */
-  {part:1,kind:'mc',text:'Unter einem Post in deinem Feed stehen hunderte begeisterte Kommentare, viele fast mit denselben Worten. Was solltest du daraus schließen?',opts:[
-    {t:'Manche Kommentare könnten von Bots oder KI stammen, die Stimmung machen sollen.',p:2},
-    {t:'Der Post ist bestimmt richtig gut, sonst würden nicht so viele so schreiben.',p:0},
-    {t:'Kommentare sind immer von echten Menschen, die ihre eigene Meinung schreiben.',p:0}],
-   ex:'Mit KI lassen sich sehr schnell sehr viele Kommentare erzeugen, deshalb ist ein Meer fast gleicher Kommentare ein Warnzeichen. Ein Blick auf die Profile hilft: Sind sie ganz neu oder haben sie kaum eigene Beiträge? Ähnlich wie in Platons Höhle sieht man dann nur Schatten, die jemand anderes an die Wand wirft.' /* v2-FRAGEN: Fachfund PHIL: Vergleich, kein Beweis */},
-  /* v2-FRAGEN: Optionen gleich lang, richtige Antwort jetzt in der Mitte, Tipps ergänzt (nie Code weitergeben, Codewort in der Familie) */
-  {part:1,kind:'mc',text:'Du bekommst eine Sprachnachricht. Die Stimme klingt genau wie deine Mutter: Sie braucht sofort den Code, der dir gerade per SMS geschickt wurde. Was machst du?',opts:[
-    {t:'Ich schreibe zurück „Bist du das wirklich?“ und warte auf ihre Antwort.',p:1},
-    {t:'Ich rufe sie unter der Nummer an, die ich von ihr gespeichert habe.',p:2},
-    {t:'Ich schicke den Code, es ist ja eindeutig ihre Stimme und es eilt.',p:0}],
-   ex:'KI kann Stimmen täuschend echt nachmachen, und Betrüger können das ausnutzen. Gib einen SMS-Code nie weiter und ruf unter einer Nummer zurück, die du selbst gespeichert hast, denn eine Rückfrage per Nachricht kann auch der Betrüger beantworten. Hilfreich ist außerdem ein Codewort in der Familie, das nur ihr kennt.'},
-  /* v2-FRAGEN ERWEITERUNG: Phänomen KI-Chatbot als Freund/Ratgeber (Teil 2, Der Täuscher): sehr verbreitet bei Jugendlichen, stärkt Pflicht 2 und 5 */
-  {part:1,kind:'mc',text:'Du erzählst einem KI-Chatbot von einem Streit mit einer Freundin. Er antwortet verständnisvoll und gibt dir immer recht. Was stimmt?',opts:[
-    {t:'Der Chatbot kennt mich gut, sonst könnte er nicht so passend und persönlich antworten.',p:0},
-    {t:'Er erzeugt Sätze, die verständnisvoll klingen. Bei Wichtigem frage ich auch Menschen.',p:2},
-    {t:'Der Chatbot meint es gut, deshalb folge ich seinen Ratschlägen meistens, auch bei Streit.',p:1}],
-   ex:'Ein Chatbot erzeugt Sätze, die zu deinem Text passen, und sie klingen oft freundlich und zustimmend. Das fühlt sich gut an, ist aber kein Wissen über dich oder deine Freundin und kann auch falsch sein. Bei persönlichen Problemen sprich zusätzlich mit Menschen, die dich kennen, zum Beispiel Freunden, Eltern oder der Schulsozialarbeit.'},
-  /* v2-FRAGEN: Erwartung klar ("ein bis zwei Sätze"); Fachfund PHIL: Erklärung "keine reine Theorie" war zu stark, der böse Geist täuscht in ALLEM, KI nicht */
-  {part:1,kind:'open',text:'Descartes’ böser Geist täuscht in allem. Welche Täuschung durch KI hältst du heute für am gefährlichsten, und warum? Ein bis zwei Sätze reichen.' /* v2-FRAGEN: sagt klar, was erwartet wird */,ph:'Zum Beispiel: gefälschte Videos, weil …',
-   ex:'Descartes’ böser Geist ist ein Gedankenexperiment: Was, wenn alles, was ich wahrnehme, gefälscht ist? KI kann nicht alles fälschen, aber vieles. Umso wichtiger ist die Frage, worauf man sich trotzdem verlassen kann.'},
-  /* v2-FRAGEN: konkreter (Referat), Descartes-Bezug entfernt (max. 4 Bezüge), Hinweis, dass hier nur die Selbsteinschätzung zählt */
-  {part:2,kind:'mc',text:'Wie oft prüfst du nach, was dir eine KI antwortet, zum Beispiel Fakten für ein Referat?',opts:[
-    {t:'Nie',p:0},{t:'Selten',p:1},{t:'Meistens',p:2},{t:'Immer',p:2}],
-   ex:'Je wichtiger eine Antwort ist, desto mehr lohnt sich das Prüfen. Bei dieser Frage zählt nur deine eigene Einschätzung: Der Test kann nicht kontrollieren, ob du wirklich nachprüfst.'},
-  /* v2-FRAGEN: Optionen gleich lang, richtige Antwort nach vorn, konkreter Prüf-Tipp */
-  {part:2,kind:'mc',text:'Du nutzt eine KI für eine Hausaufgabe. Was machst du mit ihrer Antwort?',opts:[
-    {t:'Ich prüfe die Fakten und schreibe es in eigenen Worten auf.',p:2},
-    {t:'Ich übernehme sie so, wie sie ist, die KI weiß das schon.',p:0},
-    {t:'Ich lese sie durch und übernehme alles, was plausibel klingt.',p:1}],
-   ex:'Wer KI-Antworten ungeprüft übernimmt, übernimmt auch ihre Fehler, denn was gut klingt, muss nicht stimmen. Prüfe Zahlen, Namen und Daten in einer zweiten Quelle. Wenn du es in eigenen Worten schreibst, merkst du außerdem, ob du es selbst verstanden hast.'},
-  /* v2-FRAGEN: Alltagsbezug (Feed), Optionen gleich lang, richtige Antwort jetzt an dritter Stelle (war zweite), Erklärung präzisiert */
-  {part:2,kind:'mc',id:'strategie',text:'Eine Meldung taucht in deinem Feed auf und du willst wissen, ob sie stimmt. Welche Strategie hilft am meisten?',opts:[
-    {t:'Schauen, wie viele Likes und Shares die Meldung hat.',p:0},
-    {t:'Eine KI fragen, ob sie sich bei ihrer Antwort sicher ist.',p:0},
-    {t:'Die Meldung in mehreren unabhängigen Quellen vergleichen.',p:2},
-    {t:'Auf mein Bauchgefühl hören, ob es sich richtig anfühlt.',p:0}],
-   ex:'Likes und Shares zeigen nur, was beliebt ist, nicht was stimmt. Eine KI nach ihrer Sicherheit zu fragen hilft wenig, weil sie auch dabei falschliegen kann. Am besten vergleichst du mehrere unabhängige Quellen, also Absender, die nicht voneinander abschreiben.'},
+    {t:'Weil sie ihre Antworten aus einer Datenbank mit geprüften Fakten abruft.',p:0},
+    {t:'Weil sie merkt, wenn sie unsicher ist, es aber verschweigt, um hilfreich zu wirken.',p:1},
+    {t:'Weil sie nur antwortet, wenn sie zu einem Thema genug Trainingsdaten hatte.',p:0},
+    {t:'Weil sie passende Wörter berechnet, ohne von selbst zu prüfen, ob es stimmt.',p:2}],
+   ex:'Ein Sprachmodell berechnet, welche Wörter wahrscheinlich gut passen. Ob die Aussage stimmt, prüft es dabei nicht von selbst, deshalb klingt ein Fehler genauso sicher wie eine richtige Antwort. Dazu kommt: Im Training und in Tests wurde Raten oft eher belohnt als ein ehrliches „Weiß ich nicht“ (OpenAI, 2025), ein bewusstes Verschweigen ist das aber nicht. Ähnlich wie Descartes’ böser Geist kann eine KI überzeugend wirken und trotzdem täuschen, nur ohne böse Absicht.' /* v2-FRAGEN: Fachfund PHIL: der böse Geist täuscht absichtlich, ein Sprachmodell nicht */},
+  /* v4-FRAGEN: beibehalten und verbessert. Nachricht kommt jetzt vom echten Kontakt der Mutter (gekapertes Konto), falsche Antworten klingen vernünftig (Kontrollfrage, Stimme genau anhören) */
+  {part:1,kind:'mc',text:'Du bekommst über WhatsApp eine Sprachnachricht vom Kontakt deiner Mutter. Die Stimme klingt genau wie sie: Sie braucht sofort den Code, der dir gerade per SMS geschickt wurde. Was machst du?',opts:[
+    {t:'Ich schicke ihn, die Nachricht kommt ja von ihrem gespeicherten Kontakt.',p:0},
+    {t:'Ich stelle eine Frage, die nur sie beantworten kann, und schicke ihn dann.',p:1},
+    {t:'Ich rufe sie an, nicht über WhatsApp, und gebe den Code nicht weiter.',p:2},
+    {t:'Ich höre genau hin: Klingt die Stimme natürlich, mit Atmen und Pausen, ist sie es.',p:0}],
+   ex:'KI kann Stimmen täuschend echt nachmachen, und auch der Kontakt deiner Mutter kann gekapert sein: Mit solchen Codes übernehmen Kriminelle Konten und schreiben dann die Kontakte an (Verbraucherzentrale). Ruf deshalb auf einem anderen Weg an, unter der Nummer, die du kennst. Einen Bestätigungscode gibst du nie weiter, auch nicht nach einer Kontrollfrage. Ein Codewort, das nur eure Familie kennt, hilft zusätzlich.'},
+  /* v4-FRAGEN: schwerer. Die Quelle ist echt, aber stützt sie die Aussage? (EBU/BBC-Studie 2025 zu Quellenfehlern) */
+  {part:1,kind:'mc',id:'quellen',text:'Du bittest eine KI um einen Beleg für eine Behauptung. Sie nennt einen Artikel einer bekannten Zeitung mit Link, und der Link funktioniert. Was ist jetzt noch zu tun?',opts:[
+    {t:'Nichts mehr. Der Artikel ist echt, und die Zeitung gilt als seriös.',p:0},
+    {t:'Den Artikel lesen: Steht dort wirklich, was die KI behauptet?',p:2},
+    {t:'Nach zwei weiteren Links fragen, denn mehrere Belege sind sicherer.',p:1},
+    {t:'Die KI fragen, ob sie sicher ist, dass der Artikel das so sagt.',p:0}],
+   ex:'Ein funktionierender Link beweist nur, dass es den Artikel gibt, nicht, dass er die Behauptung stützt. In einer großen Studie von EBU und BBC (2025) hatte fast jede dritte Antwort von KI-Assistenten zu Nachrichten ernste Quellenprobleme, etwa falsche oder irreführende Zuordnungen. Manchmal erfinden KIs Quellen auch ganz (Halluzinieren). Weitere Links helfen nur, wenn du auch sie selbst liest.'},
+  /* v4-FRAGEN: neu. Empfehlungsalgorithmus als Höhlenwand (Platon): Wer wählt aus, was ich sehe? */
+  {part:1,kind:'mc',text:'Seit Wochen zeigt dir dein For-You-Feed fast nur Videos, die dieselbe Meinung zu einem Streitthema vertreten. Was folgt daraus am ehesten?',opts:[
+    {t:'Die meisten Menschen sehen das offenbar so, sonst gäbe es nicht so viele Videos dazu.',p:0},
+    {t:'Jemand will mich gezielt von dieser Meinung überzeugen und steuert meinen Feed.',p:1},
+    {t:'Die App zeigt mir, was mich lange schauen lässt, nicht, was die meisten denken.',p:2}],
+   ex:'Empfehlungssysteme wählen Videos nach deinem Verhalten aus: was du likest, teilst und vor allem, was du bis zum Ende schaust (TikTok, 2020). Dein Feed zeigt also vor allem dich selbst und nicht die Meinung aller, gesteuert wird er meist von einem Programm, nicht von einer Person mit Plan. Bei Platon wäre der Feed die Wand in der Höhle, und die Frage lautet: Wer wählt die Schatten aus, die du siehst? Such deshalb bewusst auch Stimmen außerhalb deines Feeds.'},
+  /* v4-FRAGEN: moralische Frage zu Vertrauen (Chatbot als Gesprächspartner), ersetzt die Chatbot-Frage von v2. Beleg zum Zustimmen: OpenAI 2025 */
+  {part:1,kind:'mc',text:'Eine Freundin erzählt dir, dass sie nachts oft mit einem KI-Chatbot über ihre Sorgen schreibt. Er sei immer da, verstehe sie und gebe ihr fast immer recht. Was sagst du?',opts:[
+    {t:'„Er gibt dir vielleicht nur recht. Magst du auch mit jemandem reden?“',p:2},
+    {t:'„Super, dann hast du ja jemanden. Hauptsache, es geht dir damit besser.“',p:1},
+    {t:'„Lösch das. Eine KI ist für Gefühle völlig ungeeignet und gefährlich.“',p:0}],
+   ex:'Hier gibt es keine reine Faktenantwort, nur Gründe. Chatbots können dazu neigen, ihren Nutzern recht zu geben: OpenAI musste 2025 ein Update zurücknehmen, weil ChatGPT dadurch zu schmeichlerisch geworden war. Wer nur Zustimmung bekommt, hört nichts, was ihn weiterbringt, ein Verbot hilft aber selten. Besser ist, nachzufragen und Menschen ins Spiel zu bringen, etwa Freunde, Eltern, die Schulsozialarbeit oder die Nummer gegen Kummer (116 111).'},
+  /* v4-FRAGEN: offene Frage jetzt zu Vertrauen und Nutzung (moralisch), ersetzt „gefährlichste Täuschung“ */
+  {part:1,kind:'open',text:'Wofür würdest du einer KI vertrauen und wofür nicht? Nenne je ein Beispiel und einen Grund. Zwei Sätze reichen.',ph:'Vertrauen würde ich ihr bei …, nicht bei …, weil …',
+   ex:'Vertrauen muss man nicht ganz oder gar nicht schenken. Eine sinnvolle Faustregel: Wo sich ein Fehler leicht bemerken und beheben lässt, etwa bei einer Gliederung, ist eine KI hilfreich. Wo ein Fehler teuer wird, etwa bei Gesundheit, Geld oder Vorwürfen gegen andere, braucht es mehr. Descartes würde fragen: Wo kann ich selbst nachprüfen, und wo verlasse ich mich blind?'},
+  /* v4-FRAGEN: beibehalten und verbessert. Ehrlichere, abgestufte Antworten; „nur wenn es komisch wirkt“ gibt 1 Punkt, weil KI-Fehler selten komisch wirken */
+  {part:2,kind:'mc',text:'Hand aufs Herz: Wie oft prüfst du nach, was dir eine KI antwortet, zum Beispiel Fakten für ein Referat?',opts:[
+    {t:'Eigentlich nie, die Antworten passen meistens.',p:0},
+    {t:'Wenn mir etwas komisch vorkommt.',p:1},
+    {t:'Bei allem, was ich weiterverwende oder abgebe.',p:2},
+    {t:'Immer, auch bei Kleinigkeiten.',p:2}],
+   ex:'Fehler einer KI wirken selten komisch, sie klingen genauso sicher wie richtige Antworten. Wer nur prüft, wenn ihm etwas seltsam vorkommt, findet deshalb gerade die gut klingenden Fehler nicht. Je wichtiger eine Antwort für dich ist, desto mehr lohnt das Prüfen. Bei dieser Frage zählt nur deine Selbsteinschätzung: Ob du wirklich nachprüfst, kann der Test nicht sehen.'},
+  /* v4-FRAGEN: neu. „Dividende des Lügners“ (Chesney und Citron 2019): Auch zu viel Zweifel ist ein Fehler */
+  {part:2,kind:'mc',text:'Ein Video zeigt, wie ein bekannter Influencer einen Fan beleidigt. Er sagt sofort: „Das ist ein KI-Fake!“ Was folgt aus seiner Aussage allein?',opts:[
+    {t:'Dass das Video gefälscht ist, denn er muss es ja am besten wissen.',p:0},
+    {t:'Nichts. Ob es echt ist, zeigen erst Quelle und Herkunft des Videos.',p:2},
+    {t:'Dass man solchen Videos heute grundsätzlich nicht mehr glauben kann.',p:0},
+    {t:'Dass es wohl echt ist, denn wer etwas abstreitet, hat oft etwas zu verbergen.',p:0}],
+   ex:'Weil inzwischen alle wissen, dass es Deepfakes gibt, kann man auch echte Aufnahmen als Fake abtun. Forscher nennen das die „Dividende des Lügners“ (Chesney und Citron, 2019). Die Behauptung „Fake!“ ist deshalb genauso wenig ein Beweis wie das Video selbst, entscheidend sind Quelle und Herkunft. Wer alles für gefälscht hält, ist nicht kritisch, sondern lässt sich genauso leicht täuschen.'},
+  /* v4-FRAGEN: neu, moralisch. KI-Erkennungstools sind selbst KI und können irren (OpenAI 2023) */
+  {part:2,kind:'mc',text:'Ein Online-Tool meldet beim Aufsatz einer Mitschülerin: „97 % KI-generiert“. Sie sagt, sie habe alles selbst geschrieben. Was ist am fairsten?',opts:[
+    {t:'97 % ist eindeutig. Wer KI nutzt und es abstreitet, verdient eine schlechte Note.',p:0},
+    {t:'Ein Tool ist kein Beweis. Man sollte mit ihr über ihre Entwürfe reden.',p:2},
+    {t:'Den Text in ein zweites Tool geben. Sagen beide „KI“, ist die Sache klar.',p:1}],
+   ex:'Auch Erkennungs-Tools sind KI und können sich irren. OpenAI hat sein eigenes Tool 2023 wegen geringer Genauigkeit eingestellt: Es hatte in Tests 9 % der von Menschen geschriebenen Texte fälschlich als KI eingestuft. Eine hohe Prozentzahl klingt sicher, genau wie eine KI-Antwort, ist aber kein Beweis. Fair ist, mit der Person zu reden, etwa über ihre Notizen oder Entwürfe.'},
+  /* v4-FRAGEN: neu, moralisch. Wer trägt Verantwortung, wenn ich einen KI-Fehler weitergebe? */
+  {part:2,kind:'mc',text:'Du hast für ein Referat eine Jahreszahl von einer KI übernommen. Im Vortrag stellt sich heraus: Sie war falsch. Wer trägt dafür die Verantwortung?',opts:[
+    {t:'Ich, denn ich habe die Zahl ungeprüft als meine Aussage vorgetragen.',p:2},
+    {t:'Die KI, denn der Fehler kam von ihr und nicht von mir.',p:0},
+    {t:'Die Firma hinter der KI, denn sie hat ein fehlerhaftes Programm veröffentlicht.',p:1}],
+   ex:'Eine KI ist keine Person: Sie kann sich nicht entschuldigen, nichts erklären und für nichts einstehen. Die Firma muss vor Fehlern warnen und ihr Programm verbessern. Für deinen Vortrag stehst aber du ein, denn du hast die Zahl als deine Aussage vorgetragen. Darum gilt: Was du weitergibst, prüfst du vorher.'},
+  /* v4-FRAGEN: neu, moralisch. Offenheit bei KI-Nutzung, ersetzt die Hausaufgaben-Frage; Bezug zur Regel unseres Projekts */
+  {part:2,kind:'mc',text:'Für ein Referat lässt du dir von einer KI eine Gliederung vorschlagen und ein paar Sätze verbessern. Deine Lehrkraft hat zu KI nichts gesagt. Was ist richtig?',opts:[
+    {t:'Vorher fragen, was erlaubt ist, und offen sagen, wofür ich KI nutze.',p:2},
+    {t:'Nichts sagen. Eine Gliederung ist nur ein Hilfsmittel, wie ein Schulbuch.',p:0},
+    {t:'Es nur angeben, wenn ich ganze Absätze von der KI übernommen habe.',p:1}],
+   ex:'Hier geht es um Fairness: Bewertet wird deine Leistung, und dafür muss die Lehrkraft wissen, was von dir stammt. Was erlaubt ist, legt die Schule fest, nicht du allein; bei unserem Projekt lautete die Regel zum Beispiel „KI nur nach Absprache“. Wenn du offen sagst, wofür du KI genutzt hast, schützt dich das außerdem vor einem falschen Verdacht.'},
+  /* v4-FRAGEN: neu. Prüft das Verständnis von Descartes: Zweifel als Methode, kein Skeptizismus */
+  {part:2,kind:'mc',text:'Jemand sagt: „Seit es KI gibt, kann man gar nichts mehr glauben. Descartes hatte also recht: Man kann nichts sicher wissen.“ Was stimmt?',opts:[
+    {t:'Ja. Descartes wollte zeigen, dass sicheres Wissen unmöglich ist.',p:0},
+    {t:'Ja. Deshalb ist es klüger, sich gar keine eigene Meinung mehr zu bilden.',p:0},
+    {t:'Nein. Descartes hat nie an Sinneseindrücken oder an Bildern gezweifelt.',p:0},
+    {t:'Nein. Er zweifelte, um Sicheres zu finden, und fand einen festen Punkt.',p:2}],
+   ex:'Descartes ist kein Skeptiker: Der Zweifel ist bei ihm eine Methode, um herauszufinden, was trotzdem sicher ist. Sein erster fester Punkt (2. Meditation): Selbst wenn ich getäuscht werde, muss es mich geben, der getäuscht wird. Übertragen heißt das: Nicht alles ist gleich unsicher. Wer prüft, kann vieles trotzdem gut begründet wissen.'},
   /* v2-FRAGEN: Fachfund PHIL: Descartes' fester Punkt (2. Meditation) und Gruppenkritik (Prüfen allein reicht nicht, auch Erfahrung und Quellen) in der Erklärung */
-  {part:2,kind:'open',id:'regel',text:'Descartes suchte nach etwas, das absolut sicher ist. Welche eine Regel nimmst du dir für den Umgang mit KI mit? Ein Satz reicht.' /* v2-FRAGEN: sagt klar, was erwartet wird */,ph:'Meine Regel: …',
+  {part:2,kind:'open',id:'regel',text:'Descartes suchte nach etwas, das absolut sicher ist. Welche eine Regel nimmst du dir für den Umgang mit KI mit? Ein Satz reicht.' /* v2-FRAGEN: sagt klar, was erwartet wird */,ph:'Meine Regel: Bevor ich …',
    ex:'Descartes fand nach dem radikalen Zweifel einen ersten festen Punkt (2. Meditation): Selbst wenn ich getäuscht werde, muss es mich geben. Ob dein Prüfen verlässlich ist, folgt daraus noch nicht. Übertragen auf KI brauchst du deshalb Prüfregeln, zum Beispiel mehrere unabhängige Quellen, und Erfahrung.' /* v2-FRAGEN: Fachfund KRITIK: fester Punkt sichert nur die Existenz des Zweifelnden, nicht die Verlässlichkeit des Prüfens */}
 ];
 const MAX=Q.reduce((s,q)=>s+(q.kind==='open'?0:2),0);
@@ -795,11 +837,11 @@ function fallback(l){
   s.push({Z:'Du gehst mit KI-Inhalten richtig kritisch um, Descartes hätte seine Freude an dir.',G:'Du zweifelst schon oft an dem, was du siehst und liest, aber noch nicht immer.',B:'Im Moment glaubst du KI-Inhalten noch ziemlich schnell, und genau das nutzen Täuschungen aus.'}[l.k]);
   const im=Q.map((q,i)=>q.kind==='img'?i:-1).filter(i=>i>=0),right=im.filter(i=>pts(i)===2).length,uns=im.filter(i=>IMG[ans[i]].v==='?').length;
   s.push(right===im.length?'Alle Bilder hast du richtig eingeschätzt, deine Augen sind gut trainiert.':uns>0?`Bei ${uns===1?'einem Bild':uns+' Bildern'} hast du zugegeben, dass du ${uns===1?'es':'sie'} nicht sicher weißt, und das ist ehrlicher Zweifel im Sinne von Descartes.`:`${right===0?'Kein einziges Bild hast du richtig eingeschätzt':`Bei den Bildern lagst du ${right} von ${im.length} Mal richtig`}, denn KI-Bilder sind oft kaum noch von echten zu unterscheiden.`);/* v2-TEST: „es/sie“ passend zur Zahl, „0 von 4 Mal“ ersetzt */
-  s.push(pts(ix('quellen'))===2&&pts(ix('sicher'))===2?'Du weißt, dass eine KI sicher klingen und trotzdem Quellen erfinden kann.':'Merk dir: Eine KI kann Quellen erfinden, die völlig echt aussehen, und klingt dabei trotzdem sicher.');
+  s.push(pts(ix('quellen'))===2&&pts(ix('sicher'))===2?'Du weißt, dass eine KI sicher klingen und Quellen trotzdem falsch wiedergeben kann.':'Merk dir: Eine KI kann Quellen falsch wiedergeben oder ganz erfinden und klingt dabei trotzdem sicher.' /* v4-FRAGEN: Quellen-Frage prüft jetzt, ob ein echter Artikel die Aussage stützt */);
   /* v2-TEST: Zeilenumbrüche glätten, Emojis beim Kürzen nicht zerreißen, leere oder sehr kurze Regel nicht blind loben */
   const rule=ansText(ix('regel')).replace(/\s+/g,' ').trim(),rc=Array.from(rule);
   s.push(rc.length===0?'Du hast keine eigene Regel aufgeschrieben. Überleg dir eine, die du morgen wirklich anwenden kannst.':rc.length<10?`Deine Regel „${rule}“ ist noch sehr knapp. Überleg, was du damit ganz konkret tun würdest.`:`Deine Regel „${rc.length>70?rc.slice(0,67).join('').trim()+' …':rule}“ ist ein guter Anfang, wenn du sie auch wirklich anwendest.`);
-  s.push(pts(ix('strategie'))===2?'Tipp: Vergleiche weiter mehrere Quellen, besonders dann, wenn dich eine Nachricht aufregt.':'Tipp: Bevor du etwas glaubst, such eine zweite, unabhängige Quelle, so wie Descartes erst prüfte, bevor er etwas für wahr hielt.');
+  s.push(pts(ix('strategie'))===2?'Tipp: Halte dein Urteil weiter zurück, bis du weißt, woher etwas stammt, besonders wenn dich eine Nachricht aufregt.':'Tipp: Bevor du etwas glaubst oder teilst, such heraus, woher es stammt, so wie Descartes nichts vorschnell für wahr hielt.' /* v4-FRAGEN: passt zur neuen Video-Frage (Urteil zurückhalten) */);
   return s;
 }
 
@@ -859,9 +901,9 @@ function correctText(i){const q=Q[i];if(q.kind==='img')return q.truth==='ki'?'KI
 function explain(i){const q=Q[i];if(q.kind!=='img')return q.ex;return q.truth==='ki'?`Bild ${q.n} wurde mit KI erzeugt. Gute KI-Bilder haben heute oft keine sichtbaren Fehler mehr, die Augen allein reichen also nicht. Frag dich deshalb auch, woher das Bild kommt.`/* v2-FRAGEN: Erklärung endet mit einem Prüf-Tipp */:`Bild ${q.n} ist ein echtes Foto. Auch echte Bilder können verdächtig wirken. Sicherheit gibt erst die Herkunft, nicht der Eindruck.`}
 /* v2-TEST ERWEITERUNG: Auswertung nach Teilen (Punkte pro Teil + Übungstipp). Erst nach der Auflösung sichtbar, weil renderSol() erst in reveal() läuft. Stärkt Pflicht 5 (Erkenntnisgewinn: man sieht, was man üben sollte). Texte ohne Zitate/Zahlen aus Quellen, PHIL prüft den Descartes-Bezug. */
 const PARTHINT=[
-  {hi:'Stark: Bei Bildern und Videos lässt du dich nicht so leicht täuschen.',mid:'Übe: Schau bei einem Bild oder Video nicht nur auf den Eindruck, sondern auf die Herkunft. Descartes zeigt, warum: Die Sinne können täuschen.',lo:'Hier lohnt sich Üben: Such bei Bildern und Videos nach der Herkunft, zum Beispiel mit einer Rückwärtssuche. Descartes zeigt, warum: Die Sinne können täuschen.'}, /* v2-PHIL: Descartes-Bezug Teil 1 (1. Meditation, Sinnestäuschung) */
-  {hi:'Stark: Du weißt, dass eine KI überzeugend klingen und trotzdem täuschen kann.',mid:'Übe: Eine KI kann Quellen erfinden und sicher klingen. Prüf Aussagen auf einem zweiten Weg. Descartes’ böser Geist ist ein Bild für einen Täuscher, der überzeugend wirkt.',lo:'Hier lohnt sich Üben: Glaub nicht, was nur überzeugend klingt, und prüf Quellen, Stimmen und Kommentare auf einem zweiten Weg. Descartes’ böser Geist ist ein Bild für einen Täuscher, der überzeugend wirkt.'}, /* v2-PHIL: Descartes-Bezug Teil 2 (1. Meditation, böser Geist; Übertragung auf KI) */
-  {hi:'Stark: Du prüfst, bevor du glaubst.',mid:'Übe: Vergleiche mehrere unabhängige Quellen, bevor du etwas übernimmst. Descartes wollte nur glauben, was er klar und deutlich erkannt hat.',lo:'Hier lohnt sich Üben: Mach das Prüfen zur festen Gewohnheit und vergleiche mehrere unabhängige Quellen. Descartes wollte nur glauben, was er klar und deutlich erkannt hat.'} /* v2-PHIL: Descartes-Bezug Teil 3 (Regel aus Discours 2. Teil / 3. Meditation) */
+  {hi:'Stark: Bei Bildern und Videos lässt du dich nicht so leicht täuschen, auch nicht von echten Bildern im falschen Zusammenhang.',mid:'Übe: Schau bei einem Bild oder Video nicht nur auf den Eindruck, sondern auf die Herkunft. Descartes zeigt, warum: Die Sinne können täuschen.',lo:'Hier lohnt sich Üben: Such bei Bildern und Videos nach der Herkunft, zum Beispiel mit einer Rückwärtssuche. Descartes zeigt, warum: Die Sinne können täuschen.'}, /* v2-PHIL: Descartes-Bezug Teil 1 (1. Meditation, Sinnestäuschung) */
+  {hi:'Stark: Du weißt, dass eine KI überzeugend klingen und trotzdem täuschen kann.',mid:'Übe: Eine KI kann Quellen erfinden und sicher klingen. Prüf Aussagen auf einem zweiten Weg und frag dich, wer auswählt, was du siehst. Descartes’ böser Geist ist ein Bild für einen Täuscher, der überzeugend wirkt.',lo:'Hier lohnt sich Üben: Glaub nicht, was nur überzeugend klingt, und prüf Quellen, Stimmen und deinen Feed auf einem zweiten Weg. Descartes’ böser Geist ist ein Bild für einen Täuscher, der überzeugend wirkt.'}, /* v2-PHIL: Descartes-Bezug Teil 2 (1. Meditation, böser Geist; Übertragung auf KI) */
+  {hi:'Stark: Du prüfst, bevor du glaubst, und gehst fair mit KI um.',mid:'Übe: Vergleiche mehrere unabhängige Quellen, bevor du etwas übernimmst, und sei offen damit, wofür du KI nutzt. Descartes wollte nur glauben, was er klar und deutlich erkannt hat.',lo:'Hier lohnt sich Üben: Mach das Prüfen zur festen Gewohnheit und vergleiche mehrere unabhängige Quellen. Descartes wollte nur glauben, was er klar und deutlich erkannt hat.'} /* v2-PHIL: Descartes-Bezug Teil 3 (Regel aus Discours 2. Teil / 3. Meditation) */
 ];
 /* v3-DESIGN: Ergebnis einer Frage als Farbe und Wort (gleich in Brett und Lösungskarte) */
 function status(i){const q=Q[i],p=pts(i);if(q.kind==='open')return{c:'o',t:'offene Frage'};return p===2?{c:'r',t:'richtig'}:p===1?{c:'t',t:q.kind==='img'?'unsicher':'teilweise'}:{c:'f',t:'falsch'}}

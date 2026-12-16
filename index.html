@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI-Führerschein</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- v2-UI: Schriften lokal statt Google Fonts (Datenschutz: keine IP-Adresse an Google). Dateien liegen in fonts/, Lizenz SIL OFL 1.1 -->
+<style>
+/* v2-UI: lokale Schriften (latin), font-display:swap damit der Text sofort lesbar ist */
+@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+</style>
 <style>
 /* VOICE everyday learning tool for a philosophy class, friendly and exact
    IDEA a theory driving test that ends with a printed licence card
@@ -31,6 +37,16 @@ button{font:inherit;cursor:pointer}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn:focus-visible,.opt:focus-visible,.s:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 [hidden]{display:none!important}
+/* v2-UI: Fokus-Rahmen auch für Links/Summary; Überschriften, die per Skript Fokus bekommen, brauchen keinen Rahmen */
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+/* v2-UI: nur für Screenreader sichtbarer Text (Feldnamen auf der Karte) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* v2-UI: Legende unter der Karte, klein und ruhig */
+.legend{margin:10px 0 0;font-size:13.5px;line-height:1.45;opacity:.85;max-width:540px}
+.nexthint{margin:14px 0 0;color:var(--mute);font-size:15px;min-height:1.45em}
+/* v2-UI: lange Wörter und Nutzertexte dürfen umbrechen, sonst läuft die Seite auf 390 px seitlich über */
+.si .a,.si p,.fb,.tips,.reveal{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -76,44 +92,62 @@ button{font:inherit;cursor:pointer}
     <div class="wrap wide hgrid">
       <div class="head">
         <h1>KI-Führerschein</h1>
-        <p class="lede">14 Fragen zu KI-Bildern, Deepfakes und Antworten, die zu gut klingen. Danach bekommst du ein persönliches Feedback und deinen Führerschein.</p>
+        <!-- v2-UI: Zahlen kommen aus Q.length (Klassen qn und mins, per JS gefüllt); Text nennt Ablauf, Dauer und Ergebnis in 5 Sekunden, verrät den eingebauten Fehler nicht -->
+        <p class="lede"><span class="qn">16</span> Fragen zu KI-Bildern, Deepfakes, KI-Chatbots und Antworten, die zu gut klingen. Danach bekommst du deine Auswertung mit persönlichem Feedback und deinen Führerschein. Dauert etwa <span class="mins">8</span> Minuten.</p>
       </div>
       <div class="cardwrap">
-        <div class="card" aria-label="Leerer KI-Führerschein">
+        <div class="card" role="group" aria-label="Leerer KI-Führerschein"><!-- v2-UI: role=group, sonst ist aria-label auf einem div wirkungslos -->
           <div class="hd"><b>KI-Führerschein</b><span>Republik der Zweifler</span></div>
           <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 50Q50 10 94 50Q50 90 6 50Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="17" fill="currentColor"/><circle cx="50" cy="50" r="7" fill="var(--pink)"/><circle cx="57" cy="43" r="3.5" fill="var(--pink)"/></svg></div>
-          <dl>
-            <dt>1.</dt><dd id="sname">Dein Name</dd>
-            <dt>4a.</dt><dd class="today"></dd>
-            <dt>9.</dt><dd class="klrow"><span class="kl">?</span><span>noch offen</span></dd>
-            <dt>5.</dt><dd>0 von <span class="maxn">24</span> Punkten</dd>
+          <dl><!-- v2-UI: Feldnummern bekommen für Screenreader einen Namen (.sr), sichtbar erklärt die Legende darunter -->
+            <dt>1.<span class="sr"> Name</span></dt><dd id="sname">Dein Name</dd>
+            <dt>4a.<span class="sr"> Ausstellungsdatum</span></dt><dd class="today"></dd>
+            <dt>9.<span class="sr"> Klasse</span></dt><dd class="klrow"><span class="kl">?</span><span>noch offen</span></dd>
+            <dt>5.<span class="sr"> Punkte</span></dt><dd>0 von <span class="maxn">24</span> Punkten</dd>
           </dl>
           <div class="ft"><span>Zweifel-Check: noch offen</span></div>
         </div>
+        <p class="legend">Die Nummern sind dem EU-Führerschein nachempfunden: 1 Name, 4a Ausstellungsdatum, 9 Klasse, 5 bei uns deine Punkte.</p><!-- v2-UI: Legende für die Feldnummern -->
       </div>
       <ol class="parts">
-        <li><b>Teil 1: Sinnestäuschung</b><span>Vier Bilder und ein Video. Kannst du deinen Augen trauen?</span></li>
-        <li><b>Teil 2: Der Täuscher</b><span>KI, die überzeugend klingt und trotzdem falschliegt.</span></li>
-        <li><b>Teil 3: Was bleibt sicher?</b><span>Wie du selbst prüfst, was wahr ist.</span></li>
+        <li><b>Teil 1: Sinnestäuschung</b><span>Vier Bilder und zwei Alltagssituationen. Kannst du deinen Augen trauen?</span></li>
+        <li><b>Teil 2: Der Täuscher</b><span>Descartes’ böser Geist als Bild für KI, die überzeugend klingt und trotzdem falschliegt.</span></li>
+        <li><b>Teil 3: Was bleibt sicher?</b><span>Descartes sucht einen sicheren Punkt. Wie prüfst du selbst, was wahr ist?</span></li>
       </ol>
       <div class="go">
         <label class="nml" for="startname">Dein Name für den Führerschein</label>
         <input id="startname" maxlength="28" placeholder="Vorname Nachname" autocomplete="off">
         <button class="btn btn-main" id="go" type="button">Prüfung starten</button>
-        <p>Dauert etwa 7 Minuten. Dein Name steht nur auf deinem Führerschein und wird nirgends gespeichert.</p>
+        <p>Dein Name steht nur auf deinem Führerschein und wird nirgends gespeichert. Du brauchst ihn nicht, wenn du lieber anonym bleibst.</p><!-- v2-UI: Dauer steht jetzt im Lede (dynamisch); Hinweis, dass der Name freiwillig ist (Prüfung: Name nicht Pflicht, go-Button hängt nicht daran) -->
       </div>
     </div>
   </div>
   <style>
-  .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px;font-size:15px;color:var(--mute)}
+  /* v2-UI: "Unsere Einschätzung" ist in die Lösungen gewandert, .info hat wieder 2 Blöcke (zwei Spalten, auf dem Handy eine); lange URLs im Quellen-Kasten dürfen umbrechen */
+  .info{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px 44px;font-size:15px;color:var(--mute)}
+  .info li{margin:0 0 4px;overflow-wrap:anywhere}
+  .info summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:600} /* v2-UI: Tippziel mindestens 44 px */
   .info h3{font-size:19px;color:var(--ink);margin-bottom:4px}
   .info p,.info ul{margin:0}.info ul{padding-left:18px}
   @media(max-width:600px){.info{grid-template-columns:minmax(0,1fr)}}
   </style>
   <div class="band">
     <div class="wrap wide info">
-      <div><h3>Datenschutz</h3><p id="privacy">Deine Antworten bleiben auf deinem Gerät und werden nirgends gespeichert.</p></div>
-      <div><h3>Quellen</h3><ul><li>René Descartes: Meditationen über die Grundlagen der Philosophie (1641), 1. und 2. Meditation</li><li>Platon: Politeia, Buch VII (Höhlengleichnis)</li></ul></div>
+      <div><h3>Datenschutz</h3><p id="privacy">Deine Antworten bleiben auf deinem Gerät und werden nirgends gespeichert.</p><p style="margin-top:8px">Die Schriften liegen auf der Seite selbst. Es wird nichts von Google oder anderen Anbietern nachgeladen.</p><!-- v2-UI: Schriften lokal, deshalb kein Fremdanbieter mehr --></div>
+      <div><h3>Quellen</h3><ul><li>René Descartes: Meditationen über die Grundlagen der Philosophie (1641), 1. bis 3. Meditation</li><li>Platon: Politeia, Buch VII (Höhlengleichnis)</li><li>John Locke: Versuch über den menschlichen Verstand (1689, Titelblatt 1690), Buch I und II</li></ul><!-- v2-ORCH: Platzhalter „Ausgabe und Übersetzung“ entfernt, Gruppe hat dazu nichts angegeben. Titel, Jahr und Stelle der Werke stehen oben. -->
+        <details style="margin-top:8px"><summary>Quellen und KI-Nutzung</summary><!-- v2-PHIL: Pflicht 6, Quellen und KI-Nutzung müssen auf der Seite stehen, nicht nur in doku/QUELLEN.md. Gruppe ergänzt die Lücken. -->
+          <ul>
+            <li>Bilder 1 und 3: mit KI erzeugt (ChatGPT und Gemini)</li>
+            <li>Bilder 2 und 4: echte Fotos</li><!-- v2-ORCH: Platzhalter entfernt. Herkunft und Rechte der Fotos 2 und 4 sind weiter offen, siehe AENDERUNGEN.md. -->
+            <li>Werkzeuge in den Tipps: Google Lens, TinEye</li>
+            <li>KI-Nutzung: Claude für die Website und Entwürfe, ChatGPT und Gemini für die Bilder</li>
+            <li>Sachquelle Deepfakes: BSI, „Deep Fakes – Threats and Countermeasures“, https://bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html, abgerufen am 16.12.2026</li>
+            <li>Halluzinationen: Deutscher Bundestag, Wissenschaftliche Dienste, „Bias und Halluzinationen von KI-Systemen“ (WD 5 - 3000 - 082/25, 2025), Kapitel 4</li>
+            <li>Stimmklon-Anrufe, Codewort und Rückruf: Wirtschaftskammern Österreich, „KI-gestützte Betrugsversuche erkennen“ (16.10.2026), https://www.wko.at/it-sicherheit/ki-gestuetzte-betrugsversuche-erkennen, abgerufen am 16.12.2026</li>
+            <li>Der Tipp, SMS-Codes nie weiterzugeben, und die Hinweise zu Bot-Kommentaren, Selfie-Filtern und Chatbots sind allgemeine Prüftipps ohne eigene Quelle.</li><!-- v2-ORCH: Quellen per Websuche ergänzt (nur geprüfte Inhalte: Definition Halluzination; Stimmklon, Codewort, Rückruf). Alles andere ehrlich als ohne Quelle benannt. -->
+          </ul>
+        </details></div><!-- v2-PHIL: 3. Meditation ergänzt (Kriterium „klar und deutlich“), Locke aus der Präsentation, Ausgaben offen -->
+      <!-- v2-PHIL: Kasten „Unsere Einschätzung“ steht jetzt am Ende der Lösungen (#einschaetzung) -->
     </div>
   </div>
 </section>
@@ -145,7 +179,7 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
 <section id="quiz" hidden>
   <div class="band qtop">
     <div class="wrap">
-      <div class="qmeta"><span id="qpart"></span><span id="qcount"></span></div>
+      <div class="qmeta"><span id="qpart"></span><span id="qcount" aria-live="polite"></span></div><!-- v2-UI: aria-live, damit "Frage 3 von 16" angesagt wird -->
       <div class="road" aria-hidden="true"><div class="car" id="car"></div></div>
     </div>
   </div>
@@ -154,7 +188,8 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
       <p class="note" id="qnote"></p>
       <h2 id="qtext"></h2>
       <figure class="media" id="qmedia" hidden></figure>
-      <div id="qopts"></div>
+      <div id="qopts" role="group" aria-labelledby="qtext"></div><!-- v2-UI: Antworten als benannte Gruppe für Screenreader -->
+      <p class="nexthint" id="nexthint" aria-live="polite"></p><!-- v2-UI: sagt, warum "Weiter" gesperrt ist -->
       <div class="nav">
         <button class="btn btn-line" id="back" type="button">Zurück</button>
         <button class="btn btn-main" id="next" type="button">Weiter</button>
@@ -190,7 +225,7 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
 .rtop .pts em{font-style:normal;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;padding:0 8px;white-space:nowrap}
 .cave h2{font-size:22px;margin:26px 0 10px}
 .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.st{border-radius:10px;padding:10px 12px;min-height:76px;opacity:.45;border:3px solid transparent}
+.st{border-radius:10px;padding:10px 12px;min-height:76px;opacity:.6;border:3px solid transparent} /* v2-UI: .45 war im Dunkelmodus kaum lesbar, .6 bleibt klar von der aktiven Stufe unterscheidbar */
 .st small{display:block;font-size:13px;opacity:.85}
 .st b{display:block;font:700 18px/1.15 "Barlow Semi Condensed",sans-serif;overflow-wrap:anywhere}
 @media(max-width:440px){.st{padding:8px 9px}.st b{font-size:16px}}
@@ -199,6 +234,7 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
 .st.Z{background:#ffd666;color:#2a2206}
 .st.on{opacity:1;border-color:#fff}
 .cavetxt{margin:12px 0 0;font-size:16.5px;max-width:42em}
+.cavetxt.cavenote{margin:0 0 10px;font-size:15px;opacity:.9} /* v2-UI: Inline-Stil von PHIL in CSS verschoben */
 .res h2{font-size:28px}
 .fb{font-size:18px;line-height:1.6;margin:14px 0 6px;padding:18px 20px;background:var(--panel);border-radius:12px}
 .fb .s{border-radius:6px}
@@ -223,7 +259,8 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
       <h1 id="rlevel"></h1>
       <p class="pts"><b id="rpts"></b><span>von <span class="maxn">24</span> Punkten</span><em id="rclass"></em></p>
       <div class="cave">
-        <h2>Wo stehst du in Platons Höhle?</h2>
+        <h2>Wo stehst du in Platons Höhle?</h2><!-- v2-PHIL: Übertragung kenntlich machen -->
+        <p class="cavetxt cavenote">Ein Bild: Platon meinte damit den Weg zur Erkenntnis. Wir übertragen es auf KI-Fakes, die wie Schatten wirken. Dass mehr Zweifel eine höhere Stufe bedeutet, ist unsere Deutung. Bei Platon führt Bildung nach oben.</p>
         <div class="stages" id="stages"></div>
         <p class="cavetxt" id="cavetxt"></p>
       </div>
@@ -232,7 +269,7 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
   <div class="band res">
     <div class="wrap">
       <h2>Dein persönliches Feedback</h2>
-      <p class="hint" id="pickhint" hidden>Tippe auf den Satz, der nicht stimmt. Du hast einen Versuch.</p>
+      <div aria-live="polite"><p class="hint" id="pickhint" hidden>Tippe auf den Satz, der nicht stimmt. Du hast einen Versuch.</p></div><!-- v2-UI: aria-live, damit der Hinweis angesagt wird, sobald er erscheint -->
       <p class="fb" id="fb"></p>
       <p class="src" id="fbsrc"></p>
       <div class="check" id="check">
@@ -242,7 +279,7 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
           <button class="btn btn-sel" id="no" type="button">Nein, da stimmt was nicht</button>
         </div>
       </div>
-      <div class="reveal" id="reveal" hidden><h3 id="rvh"></h3><div id="rvb"></div></div>
+      <div aria-live="polite"><div class="reveal" id="reveal" hidden><h3 id="rvh"></h3><div id="rvb"></div></div></div><!-- v2-UI: aria-live, damit die Auflösung angesagt wird -->
     </div>
   </div>
 
@@ -270,32 +307,82 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
   .licrow p{margin:0 0 14px;color:var(--mute);font-size:15px}
   .licrow .btn-line{color:var(--ink)}
   @media(max-width:760px){.licrow{grid-template-columns:minmax(0,1fr)}}
+  /* v2-UI ERWEITERUNG: Buttons zum Sichern und Teilen */
+  .acts{margin:0 0 10px}
+  .acts .btn{flex:1 1 auto}
+  #copyfield{display:block;width:100%;min-height:44px;margin-top:6px;font:16px Barlow,sans-serif;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  /* v2-UI ERWEITERUNG: Druckansicht zeigt nur die Karte (Hell, in Farbe, mittig). Alles andere ist beim Drucken ausgeblendet */
+  @page{margin:18mm}
+  @media print{
+    :root{color-scheme:light}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff}
+    #start,#quiz,#wait,.foot,#result>.band:not(.lic),.lic h2,.licrow>div:last-child{display:none!important}
+    .lic{background:none;padding:0}
+    .licrow{display:block}
+    .lic .card{width:540px;max-width:100%;margin:0 auto;box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+    .card input{border-bottom-color:transparent}
+    .card input::placeholder{color:transparent}
+  }
   </style>
   <div class="band sol" id="sol" hidden>
     <div class="wrap">
       <h2>Lösungen und Erklärungen</h2>
       <p class="sub">So hättest du die Täuschungen durchschauen können.</p>
       <ol id="sollist"></ol>
+      <!-- v2-PHIL ERWEITERUNG: „Die Philosophie dahinter“ und Locke-Kasten, erscheinen erst mit den Lösungen (nach der Auflösung, verraten den Fehler nicht vorher). Stärkt Pflicht 3 (Anwendung) und 4 (Gruppenkritik). Nutzt die vorhandene Klasse .tips. -->
+      <div class="tips" id="philo" style="margin-top:20px"><!-- v2-PHIL ERWEITERUNG: überarbeitet nach Fachprüfung KRITIK (Verstand wird auch vom bösen Geist angezweifelt, Grenze der Platon-Analogie, Schrittfolge am Deepfake-Beispiel) -->
+        <h3>Die Philosophie dahinter</h3>
+        <p style="font-weight:400"><b>Descartes</b> (1596–1650) will etwas finden, das wirklich sicher ist. Dafür zweifelt er mit Methode: erst an den Sinnen, die täuschen können. Dann stellt er sich einen bösen Geist vor, der ihn sogar beim Rechnen täuschen könnte (1. Meditation, so heißen die sechs Kapitel seines Hauptwerks). Sicher bleibt: Wer getäuscht wird, muss es geben (2. Meditation: „ich bin, ich existiere“). Er nimmt nur an, was er klar und deutlich erkennt, sonst hält er sein Urteil zurück (3. Meditation). Der Zweifel ist bei ihm Methode, nicht Ziel.</p>
+        <p style="font-weight:400;margin-top:10px"><b>Platon</b> erzählt von Menschen, die von klein auf gefesselt in einer Höhle sitzen. Hinter ihnen tragen Leute Gegenstände an einem Feuer vorbei, die Gefesselten sehen nur die Schatten an der Wand und halten sie für die Wirklichkeit. Wer befreit wird, ist erst geblendet, steigt mühsam nach oben, sieht draußen die Dinge selbst und am Ende die Sonne (Politeia, Buch VII). Platon meint den Weg von der Sinnenwelt zur Erkenntnis der Ideen, der unveränderlichen Urbilder. Für ihn sind alle Dinge, die wir sehen, nur Schatten, auch echte Fotos. Sein Gegensatz heißt also nicht echt gegen gefälscht. Tragfähig für uns ist nur die Frage: Wer kontrolliert, was wir sehen?</p>
+        <p style="font-weight:600;margin-top:10px">Was das mit KI zu tun hat, am Beispiel eines Deepfakes (ein mit KI gefälschtes Video):</p>
+        <ul>
+          <li><b>Sinne täuschen:</b> Das Video wirkt echt, auch wenn es das nicht ist (Descartes, 1. Meditation).</li>
+          <li><b>Der Täuscher:</b> Wer hat es gemacht und wozu? Wer wirft diesen Schatten an die Wand?</li>
+          <li><b>Was bleibt sicher?</b> Prüfe Herkunft und mehrere Quellen. Ist die Sache nicht klar und deutlich, halte dein Urteil zurück.</li>
+        </ul>
+        <p style="font-weight:400">Das ist unsere Übertragung. Descartes und Platon kannten keine KI.</p>
+      </div>
+      <div class="tips" id="locke" style="margin-top:12px"><!-- v2-PHIL ERWEITERUNG: nach Fachprüfung KRITIK (Locke: keine angeborenen Ideen, Erfahrung = Sinne + Nachdenken; Gegenposition, nicht Gegenspieler) -->
+        <h3>Eine Gegenposition: John Locke</h3>
+        <p style="font-weight:400">Für Locke gibt es keine angeborenen Ideen. Wissen kommt aus Erfahrung: aus den Sinnen und aus dem Nachdenken über das Erfahrene (Versuch über den menschlichen Verstand, Buch I und II). Descartes setzt dagegen stärker auf den Verstand. <b>Was das fürs Prüfen heißt:</b> Gegen gute Fakes reicht Nachdenken allein nicht, du brauchst auch Erfahrung und Quellen. Das ist unsere Folgerung, nicht Lockes eigene Aussage.</p>
+      </div>
+      <div class="tips" id="einschaetzung" style="margin-top:12px"><!-- v2-PHIL: aus dem Präsentationsskript der Gruppe übernommen, Gruppe bitte prüfen. Von der Startseite hierher verschoben (verriet vor dem Test, dass das Feedback Textbausteine sind). Die „weil“-Teile und Beispiele stammen von Agent KRITIK bzw. aus dem Seitencode, nicht aus dem Skript: Gruppe bitte prüfen. -->
+        <h3>Unsere Einschätzung</h3>
+        <p style="font-weight:400"><b>Descartes:</b> Nachdenken allein reicht nicht, um ein Fake-Video zu erkennen, weil man dem Video nicht ansieht, wer es gemacht hat. Man braucht auch Erfahrung und Quellen, hier kommt Locke ins Spiel. Beim Fehler in deinem Feedback war es genauso: Finden konnte man ihn nur, wenn man die Zahl oben mit der im Text vergleicht, also durch Erfahrung und Nachrechnen, nicht nur durch Nachdenken.<!-- v2-ORCH: gilt jetzt für alle drei Wege, nicht nur für „gefunden“ (Fund KRITIK) --></p>
+        <p style="font-weight:400;margin-top:10px"><b>Platon:</b> Das Bild von den Schatten passt, wenn es darum geht, wer kontrolliert, was wir sehen. Aber Platon geht davon aus, dass es die eine Wahrheit gibt. Heute steht oft Meinung gegen Meinung, und dann hilft das Bild nur halb. Dass mehr Zweifel eine höhere Stufe bedeutet, ist außerdem nur unsere Deutung.</p>
+        <p style="font-weight:400;margin-top:10px"><b>Unser Test:</b> Er misst nur, was du sagst, nicht was du tust. Bei der Frage, wie oft du KI-Antworten prüfst, ist es reine Selbsteinschätzung, und „Nie“ gibt null Punkte, obwohl das ehrlich sein kann. Bei den anderen Fragen kann man raten. Das Feedback besteht aus Textbausteinen, wenn keine KI angebunden ist.</p>
+        <p style="font-weight:400;margin-top:10px"><b>Was ist wahr?</b> Wahr ist für uns nicht, was echt aussieht oder sicher klingt, sondern was wir prüfen konnten: erst zweifeln (Descartes), dann mit Erfahrung und mehreren unabhängigen Quellen vergleichen (Locke). Die eine Wahrheit, die Platon voraussetzt, gibt es im Alltag selten. Prüfbar ist vieles trotzdem.<!-- v2-ORCH: Antwort der Gruppe, Entwurf von Claude aus der Gruppenkritik, von der Gruppe zur Übernahme gewählt --></p>
+      </div>
     </div>
   </div>
   <div class="band lic" id="lic" hidden>
     <div class="wrap wide">
       <h2>Dein Führerschein</h2>
       <div class="licrow">
-        <div class="card" aria-label="Dein KI-Führerschein">
+        <div class="card" role="group" aria-label="Dein KI-Führerschein"><!-- v2-UI: role=group für das aria-label -->
           <div class="hd"><b>KI-Führerschein</b><span>Republik der Zweifler</span></div>
           <div class="ph scn" id="scene"></div>
           <dl>
-            <dt>1.</dt><dd><input id="nm" maxlength="28" placeholder="Dein Name" aria-label="Name für die Karte"></dd>
-            <dt>4a.</dt><dd class="today"></dd>
-            <dt>9.</dt><dd class="klrow"><span class="kl" id="ckl"></span><span id="clv"></span></dd>
-            <dt>5.</dt><dd id="cpts"></dd>
+            <dt>1.<span class="sr"> Name</span></dt><dd><input id="nm" maxlength="28" placeholder="Dein Name" aria-label="Name für die Karte"></dd>
+            <dt>4a.<span class="sr"> Ausstellungsdatum</span></dt><dd class="today"></dd>
+            <dt>9.<span class="sr"> Klasse</span></dt><dd class="klrow"><span class="kl" id="ckl"></span><span id="clv"></span></dd>
+            <dt>5.<span class="sr"> Punkte</span></dt><dd id="cpts"></dd>
           </dl>
           <div class="ft"><span id="cchk"></span><span class="stamp" id="cdip" hidden>Descartes-Diplom</span></div>
         </div>
         <div>
           <p>Das Bild zeigt, wo du in Platons Höhle stehst. Deinen Namen kannst du auf der Karte noch ändern. Er bleibt auf deinem Gerät und wird nirgends gespeichert.</p>
-          <button class="btn btn-line" id="again" type="button">Noch mal von vorn</button>
+          <p class="legend">Nummern wie beim EU-Führerschein: 1 Name, 4a Ausstellungsdatum, 9 Klasse, 5 bei uns deine Punkte.</p><!-- v2-UI: Legende für die Feldnummern -->
+          <!-- v2-UI ERWEITERUNG: Führerschein sichern (Druckansicht nur mit Karte) und Link teilen. Stärkt Pflicht 5 (Erkenntnisgewinn für andere): die Klasse kann den Test weitergeben -->
+          <div class="row acts">
+            <button class="btn btn-main" id="savelic" type="button">Führerschein speichern</button>
+            <button class="btn btn-line" id="sharelink" type="button">Link teilen</button>
+            <button class="btn btn-line" id="again" type="button">Noch mal von vorn</button>
+          </div>
+          <p class="legend" id="actmsg" role="status" aria-live="polite"></p>
+          <p class="legend" id="copyrow" hidden>Kopiere den Link von Hand: <input id="copyfield" readonly aria-label="Link zum Kopieren"></p>
+          <p class="legend">Speichern: Im Druckdialog „Als PDF speichern“ wählen. Auf dem Handy findest du das im Teilen- oder Drucken-Menü.</p>
         </div>
       </div>
     </div>
@@ -306,7 +393,7 @@ textarea{width:100%;font:16px/1.5 Barlow,sans-serif;padding:12px 14px;border:2px
 .foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:18px}
 .foot p{margin:0}
 </style>
-<footer class="band foot"><div class="wrap wide"><p>KI-Führerschein, ein Philosophie-Projekt zu Descartes und Platon.</p></div></footer>
+<footer class="band foot"><div class="wrap wide"><p>KI-Führerschein, ein Philosophie-Projekt zu Descartes und Platon. Die Übertragung auf KI ist unsere eigene Deutung, denn beide kannten keine KI. Für Website und Entwürfe haben wir Claude benutzt, für die Bilder ChatGPT und Gemini.</p><!-- v2-PHIL: Übertragung kenntlich gemacht, KI-Nutzung (Pflicht 6) --></div></footer>
 
 <script>
 {
@@ -318,7 +405,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 const PARTS=[
   {n:'Teil 1: Sinnestäuschung',note:'Descartes, 1. Meditation: Die Sinne täuschen uns manchmal. Klug ist, wer dem nicht blind traut, was ihn schon einmal getäuscht hat.'},
-  {n:'Teil 2: Der Täuscher',note:'Descartes stellt sich einen bösen Geist vor, der ihn in allem täuscht. Heute kann dieser Täuscher eine KI sein.'},
+  {n:'Teil 2: Der Täuscher',note:'Descartes stellt sich einen bösen Geist vor, der ihn in allem täuscht. Übertragen auf heute: Dieser Täuscher kann eine KI sein (Descartes kannte keine KI).' /* v2-FRAGEN: Fachfund PHIL: Übertragung kenntlich machen */},
   {n:'Teil 3: Was bleibt sicher?',note:'Descartes, 2. Meditation: Selbst wenn mich jemand täuscht, bin ich es, der zweifelt und denkt. Darauf kann ich bauen.'}
 ];
 const IMG=[{t:'Echt',v:'echt'},{t:'KI-generiert',v:'ki'},{t:'Kann ich nicht sicher sagen',v:'?'}];
@@ -328,56 +415,78 @@ const Q=[
   {part:0,kind:'img',n:2,truth:'echt',text:'Bild 2: Echt oder KI-generiert?'},
   {part:0,kind:'img',n:3,truth:'ki',text:'Bild 3: Echt oder KI-generiert?'},
   {part:0,kind:'img',n:4,truth:'echt',text:'Bild 4: Echt oder KI-generiert?'},
-  {part:0,kind:'mc',text:'In eurem Klassenchat landet ein Video: Ein bekannter Politiker sagt etwas Unglaubliches. Es wurde schon tausendfach geteilt. Was machst du?',opts:[
-    {t:'Ich leite es weiter. Wenn es so viele teilen, wird es stimmen.',p:0},
-    {t:'Ich glaube es, leite es aber nicht weiter.',p:1},
-    {t:'Ich schaue erst, ob seriöse Nachrichtenseiten darüber berichten.',p:2}],
-   ex:'Wie oft etwas geteilt wurde, sagt nichts darüber, ob es stimmt, und Deepfake-Videos lassen sich heute leicht herstellen. Descartes würde sagen: Halte dein Urteil zurück, bis du es geprüft hast.'},
-  {part:1,kind:'mc',id:'quellen',text:'Du fragst eine KI nach Quellen für dein Referat. Sie nennt ein Buch mit Autor, Titel und Seitenzahl. Was stimmt?',opts:[
-    {t:'So genaue Angaben kann sie nicht erfinden, das Buch gibt es.',p:0},
-    {t:'KIs können Quellen erfinden, die echt aussehen. Ich suche das Buch selbst.',p:2},
-    {t:'KIs kennen alle Bücher der Welt, also stimmt es.',p:0}],
-   ex:'KI-Sprachmodelle erfinden manchmal Quellen, die völlig echt aussehen. Man nennt das Halluzinieren. Genaue Angaben machen eine Quelle nicht wahr, erst das Nachschlagen zeigt es.'},
+  /* v2-FRAGEN: Alltagsbezug (WhatsApp/TikTok), keine Politiker, Optionen gleich lang, richtige Antwort jetzt in der Mitte, Deepfake erklärt, Tipp statt Theorie-Bezug */
+  {part:0,kind:'mc',text:'In eurer Klassen-WhatsApp-Gruppe landet ein TikTok-Video: Eine bekannte Person sagt darin etwas Unglaubliches. Es wurde schon tausendfach geteilt, und mehrere schreiben „krass, voll wahr“. Was machst du?',opts:[
+    {t:'Ich leite es weiter. So viele Leute teilen es, da ist bestimmt etwas dran.',p:0},
+    {t:'Ich suche, ob seriöse Nachrichtenseiten über das Video berichten.',p:2},
+    {t:'Ich glaube es, leite es aber nicht weiter, bis ich mehr weiß.',p:1}],
+   ex:'Wie oft etwas geteilt wird, sagt nichts darüber, ob es stimmt, und Deepfakes (mit KI gefälschte Videos) können täuschend echt wirken. Prüfe, ob seriöse Medien berichten und wo das Video zuerst aufgetaucht ist. Im Zweifel leitest du es nicht weiter.'},
+  /* v2-FRAGEN ERWEITERUNG: Phänomen KI-Filter und bearbeitete Selfies (Teil 1, Sinnestäuschung): bekannt aus dem Alltag Jugendlicher, stärkt Pflicht 2 und 5 */
+  {part:0,kind:'mc',text:'Jemand aus deinem Feed postet ein Selfie mit makelloser Haut und riesigen Augen. In der Beschreibung steht „ohne Filter“. Was machst du daraus?',opts:[
+    {t:'Ich glaube es, denn wer „ohne Filter“ dazuschreibt, will bestimmt nicht schwindeln.',p:0},
+    {t:'Ich bleibe vorsichtig, vergleiche mich aber trotzdem mit dem Bild, es wirkt so echt.',p:1},
+    {t:'Filter und KI-Apps verändern Gesichter unauffällig, deshalb vergleiche ich mich nicht.',p:2}],
+   ex:'Filter und KI-Apps können Haut, Augen und Gesichtsform in Sekunden verändern, oft so fein, dass man es nicht sieht. Die Angabe „ohne Filter“ kann man nicht überprüfen, und beim Vergleich misst du dich an einem bearbeiteten Bild statt an einem echten Gesicht. Auch hier gilt: Was die Augen sehen, muss nicht stimmen.'},
+  /* v2-FRAGEN: Optionen gleich lang und plausibel, richtige Antwort nach vorn, Halluzinieren verständlich erklärt */
+  {part:1,kind:'mc',id:'quellen',text:'Du fragst eine KI nach Quellen für dein Referat. Sie nennt dir ein Buch mit Autor, Titel und Seitenzahl. Was stimmt?',opts:[
+    {t:'Das Buch kann erfunden sein, auch wenn es echt wirkt. Ich suche es selbst.',p:2},
+    {t:'So genaue Angaben erfindet eine KI nicht, deshalb gibt es das Buch bestimmt.',p:0},
+    {t:'Die KI wurde mit vielen Büchern trainiert, also ist die Angabe bestimmt richtig.',p:0}],
+   ex:'KIs erfinden manchmal Quellen, die völlig echt aussehen. Das nennt man Halluzinieren: Die KI setzt Wörter zusammen, die passend klingen, und „weiß“ nicht, dass es das Buch gar nicht gibt. Genaue Angaben machen eine Quelle nicht wahr, erst das Nachschlagen, zum Beispiel im Katalog einer Bibliothek, zeigt es.'},
+  /* v2-FRAGEN: Optionen gleich lang und gleicher Ton, richtige Antwort jetzt am Ende (war Mitte) */
   {part:1,kind:'mc',id:'sicher',text:'Warum klingt eine KI oft sicher, auch wenn sie falschliegt?',opts:[
-    {t:'Weil sie jede Antwort vorher im Internet überprüft.',p:0},
-    {t:'Weil sie Text erzeugt, der passend klingt. Ob er wahr ist, weiß sie nicht sicher.',p:2},
-    {t:'Weil sie nur antwortet, wenn sie sich wirklich sicher ist.',p:0}],
-   ex:'Ein Sprachmodell berechnet, welche Wörter gut zueinander passen. Ob die Aussage stimmt, prüft es dabei nicht automatisch. Wie Descartes’ böser Geist kann es überzeugend klingen und trotzdem täuschen.'},
-  {part:1,kind:'mc',text:'Unter einem Post stehen hunderte begeisterte Kommentare, viele klingen fast gleich. Was könnte dahinterstecken?',opts:[
-    {t:'Der Post ist einfach sehr beliebt.',p:0},
-    {t:'Vielleicht Bots oder KI-generierte Kommentare, die Stimmung machen sollen.',p:2},
-    {t:'Kommentare kann man nicht fälschen, da schreiben echte Menschen.',p:0}],
-   ex:'Mit KI lassen sich in Sekunden hunderte Kommentare erzeugen. Viele gleich klingende Kommentare können ein Zeichen für Bots sein, die eine Stimmung nur vortäuschen. Wie in Platons Höhle sieht man dann Schatten, die jemand anderes an die Wand wirft.'},
-  {part:1,kind:'mc',text:'Du bekommst eine Sprachnachricht. Die Stimme klingt genau wie deine Mutter: Sie braucht sofort den Code, den du gerade per SMS bekommen hast. Was machst du?',opts:[
-    {t:'Ich schicke den Code. Es ist ja eindeutig ihre Stimme.',p:0},
-    {t:'Ich schreibe zurück: „Bist du das wirklich?“',p:1},
-    {t:'Ich rufe sie direkt unter ihrer bekannten Nummer an.',p:2}],
-   ex:'KI kann Stimmen heute täuschend echt nachmachen, und Betrüger nutzen das. Eine Rückfrage per Nachricht kann der Betrüger selbst beantworten. Sicher ist nur ein Anruf unter einer Nummer, die du selbst kennst.'},
-  {part:1,kind:'open',text:'Descartes’ böser Geist täuscht in allem. Welche Täuschung durch KI hältst du heute für am gefährlichsten, und warum?',ph:'Zum Beispiel: gefälschte Videos, weil …',
-   ex:'Descartes’ böser Geist ist ein Gedankenexperiment: Was, wenn alles, was ich wahrnehme, gefälscht ist? Heute ist das keine reine Theorie mehr. Umso wichtiger ist die Frage, worauf man sich trotzdem verlassen kann.'},
-  {part:2,kind:'mc',text:'Wie oft überprüfst du, was dir eine KI antwortet?',opts:[
+    {t:'Weil sie jede Antwort vorher im Internet nachprüft, bevor sie antwortet.',p:0},
+    {t:'Weil sie nur dann antwortet, wenn sie sich ihrer Sache wirklich sicher ist.',p:0},
+    {t:'Weil sie Wörter aneinanderreiht, die gut passen, und nicht von selbst prüft, ob es stimmt.',p:2}],
+   ex:'Ein Sprachmodell berechnet, welche Wörter gut zueinander passen. Ob die Aussage stimmt, prüft es dabei nicht automatisch, deshalb klingt auch ein Fehler selbstsicher. Ähnlich wie Descartes’ böser Geist kann es überzeugend wirken und trotzdem täuschen, nur ohne böse Absicht.' /* v2-FRAGEN: Fachfund PHIL: der böse Geist täuscht absichtlich, ein Sprachmodell nicht */},
+  /* v2-FRAGEN: Alltagsbezug (Feed), Optionen gleich lang und plausibel, richtige Antwort nach vorn, Tipp zu Bot-Profilen ergänzt */
+  {part:1,kind:'mc',text:'Unter einem Post in deinem Feed stehen hunderte begeisterte Kommentare, viele fast mit denselben Worten. Was solltest du daraus schließen?',opts:[
+    {t:'Manche Kommentare könnten von Bots oder KI stammen, die Stimmung machen sollen.',p:2},
+    {t:'Der Post ist bestimmt richtig gut, sonst würden nicht so viele so schreiben.',p:0},
+    {t:'Kommentare sind immer von echten Menschen, die ihre eigene Meinung schreiben.',p:0}],
+   ex:'Mit KI lassen sich sehr schnell sehr viele Kommentare erzeugen, deshalb ist ein Meer fast gleicher Kommentare ein Warnzeichen. Ein Blick auf die Profile hilft: Sind sie ganz neu oder haben sie kaum eigene Beiträge? Ähnlich wie in Platons Höhle sieht man dann nur Schatten, die jemand anderes an die Wand wirft.' /* v2-FRAGEN: Fachfund PHIL: Vergleich, kein Beweis */},
+  /* v2-FRAGEN: Optionen gleich lang, richtige Antwort jetzt in der Mitte, Tipps ergänzt (nie Code weitergeben, Codewort in der Familie) */
+  {part:1,kind:'mc',text:'Du bekommst eine Sprachnachricht. Die Stimme klingt genau wie deine Mutter: Sie braucht sofort den Code, der dir gerade per SMS geschickt wurde. Was machst du?',opts:[
+    {t:'Ich schreibe zurück „Bist du das wirklich?“ und warte auf ihre Antwort.',p:1},
+    {t:'Ich rufe sie unter der Nummer an, die ich von ihr gespeichert habe.',p:2},
+    {t:'Ich schicke den Code, es ist ja eindeutig ihre Stimme und es eilt.',p:0}],
+   ex:'KI kann Stimmen täuschend echt nachmachen, und Betrüger können das ausnutzen. Gib einen SMS-Code nie weiter und ruf unter einer Nummer zurück, die du selbst gespeichert hast, denn eine Rückfrage per Nachricht kann auch der Betrüger beantworten. Hilfreich ist außerdem ein Codewort in der Familie, das nur ihr kennt.'},
+  /* v2-FRAGEN ERWEITERUNG: Phänomen KI-Chatbot als Freund/Ratgeber (Teil 2, Der Täuscher): sehr verbreitet bei Jugendlichen, stärkt Pflicht 2 und 5 */
+  {part:1,kind:'mc',text:'Du erzählst einem KI-Chatbot von einem Streit mit einer Freundin. Er antwortet verständnisvoll und gibt dir immer recht. Was stimmt?',opts:[
+    {t:'Der Chatbot kennt mich gut, sonst könnte er nicht so passend und persönlich antworten.',p:0},
+    {t:'Er erzeugt Sätze, die verständnisvoll klingen. Bei Wichtigem frage ich auch Menschen.',p:2},
+    {t:'Der Chatbot meint es gut, deshalb folge ich seinen Ratschlägen meistens, auch bei Streit.',p:1}],
+   ex:'Ein Chatbot erzeugt Sätze, die zu deinem Text passen, und sie klingen oft freundlich und zustimmend. Das fühlt sich gut an, ist aber kein Wissen über dich oder deine Freundin und kann auch falsch sein. Bei persönlichen Problemen sprich zusätzlich mit Menschen, die dich kennen, zum Beispiel Freunden, Eltern oder der Schulsozialarbeit.'},
+  /* v2-FRAGEN: Erwartung klar ("ein bis zwei Sätze"); Fachfund PHIL: Erklärung "keine reine Theorie" war zu stark, der böse Geist täuscht in ALLEM, KI nicht */
+  {part:1,kind:'open',text:'Descartes’ böser Geist täuscht in allem. Welche Täuschung durch KI hältst du heute für am gefährlichsten, und warum? Ein bis zwei Sätze reichen.' /* v2-FRAGEN: sagt klar, was erwartet wird */,ph:'Zum Beispiel: gefälschte Videos, weil …',
+   ex:'Descartes’ böser Geist ist ein Gedankenexperiment: Was, wenn alles, was ich wahrnehme, gefälscht ist? KI kann nicht alles fälschen, aber vieles. Umso wichtiger ist die Frage, worauf man sich trotzdem verlassen kann.'},
+  /* v2-FRAGEN: konkreter (Referat), Descartes-Bezug entfernt (max. 4 Bezüge), Hinweis, dass hier nur die Selbsteinschätzung zählt */
+  {part:2,kind:'mc',text:'Wie oft prüfst du nach, was dir eine KI antwortet, zum Beispiel Fakten für ein Referat?',opts:[
     {t:'Nie',p:0},{t:'Selten',p:1},{t:'Meistens',p:2},{t:'Immer',p:2}],
-   ex:'Je wichtiger eine Antwort ist, desto mehr lohnt sich das Prüfen, zum Beispiel bei Fakten für ein Referat. Descartes wollte nur das für wahr halten, was er selbst klar und deutlich erkannt hatte.'},
+   ex:'Je wichtiger eine Antwort ist, desto mehr lohnt sich das Prüfen. Bei dieser Frage zählt nur deine eigene Einschätzung: Der Test kann nicht kontrollieren, ob du wirklich nachprüfst.'},
+  /* v2-FRAGEN: Optionen gleich lang, richtige Antwort nach vorn, konkreter Prüf-Tipp */
   {part:2,kind:'mc',text:'Du nutzt eine KI für eine Hausaufgabe. Was machst du mit ihrer Antwort?',opts:[
-    {t:'Ich übernehme sie so, wie sie ist.',p:0},
-    {t:'Ich lese sie und übernehme, was gut klingt.',p:1},
-    {t:'Ich prüfe die Fakten und schreibe in eigenen Worten.',p:2}],
-   ex:'Wer KI-Antworten ungeprüft übernimmt, übernimmt auch ihre Fehler. Was gut klingt, muss nicht stimmen. Mit eigenen Worten zeigst du außerdem, dass du es selbst verstanden hast.'},
-  {part:2,kind:'mc',id:'strategie',text:'Welche Strategie hilft am meisten, um eine Information zu prüfen?',opts:[
-    {t:'Schauen, wie viele Likes und Shares sie hat.',p:0},
-    {t:'Mehrere unabhängige Quellen vergleichen.',p:2},
-    {t:'Die KI fragen, ob sie sich sicher ist.',p:0},
-    {t:'Auf mein Bauchgefühl hören.',p:0}],
-   ex:'Likes zeigen nur, was beliebt ist, nicht was stimmt. Die KI nach ihrer Sicherheit zu fragen hilft wenig, weil sie auch dabei falschliegen kann. Mehrere unabhängige Quellen sind der beste Test.'},
-  {part:2,kind:'open',id:'regel',text:'Descartes suchte nach etwas, das absolut sicher ist. Welche eine Regel nimmst du dir für den Umgang mit KI mit?',ph:'Meine Regel: …',
-   ex:'Descartes fand am Ende einen festen Punkt: Selbst wenn ich getäuscht werde, bin ich es, der zweifelt und denkt. Für den Umgang mit KI heißt das: Dein eigenes Prüfen ist der Punkt, auf den du dich verlassen kannst.'}
+    {t:'Ich prüfe die Fakten und schreibe es in eigenen Worten auf.',p:2},
+    {t:'Ich übernehme sie so, wie sie ist, die KI weiß das schon.',p:0},
+    {t:'Ich lese sie durch und übernehme alles, was plausibel klingt.',p:1}],
+   ex:'Wer KI-Antworten ungeprüft übernimmt, übernimmt auch ihre Fehler, denn was gut klingt, muss nicht stimmen. Prüfe Zahlen, Namen und Daten in einer zweiten Quelle. Wenn du es in eigenen Worten schreibst, merkst du außerdem, ob du es selbst verstanden hast.'},
+  /* v2-FRAGEN: Alltagsbezug (Feed), Optionen gleich lang, richtige Antwort jetzt an dritter Stelle (war zweite), Erklärung präzisiert */
+  {part:2,kind:'mc',id:'strategie',text:'Eine Meldung taucht in deinem Feed auf und du willst wissen, ob sie stimmt. Welche Strategie hilft am meisten?',opts:[
+    {t:'Schauen, wie viele Likes und Shares die Meldung hat.',p:0},
+    {t:'Eine KI fragen, ob sie sich bei ihrer Antwort sicher ist.',p:0},
+    {t:'Die Meldung in mehreren unabhängigen Quellen vergleichen.',p:2},
+    {t:'Auf mein Bauchgefühl hören, ob es sich richtig anfühlt.',p:0}],
+   ex:'Likes und Shares zeigen nur, was beliebt ist, nicht was stimmt. Eine KI nach ihrer Sicherheit zu fragen hilft wenig, weil sie auch dabei falschliegen kann. Am besten vergleichst du mehrere unabhängige Quellen, also Absender, die nicht voneinander abschreiben.'},
+  /* v2-FRAGEN: Fachfund PHIL: Descartes' fester Punkt (2. Meditation) und Gruppenkritik (Prüfen allein reicht nicht, auch Erfahrung und Quellen) in der Erklärung */
+  {part:2,kind:'open',id:'regel',text:'Descartes suchte nach etwas, das absolut sicher ist. Welche eine Regel nimmst du dir für den Umgang mit KI mit? Ein Satz reicht.' /* v2-FRAGEN: sagt klar, was erwartet wird */,ph:'Meine Regel: …',
+   ex:'Descartes fand nach dem radikalen Zweifel einen ersten festen Punkt (2. Meditation): Selbst wenn ich getäuscht werde, muss es mich geben. Ob dein Prüfen verlässlich ist, folgt daraus noch nicht. Übertragen auf KI brauchst du deshalb Prüfregeln, zum Beispiel mehrere unabhängige Quellen, und Erfahrung.' /* v2-FRAGEN: Fachfund KRITIK: fester Punkt sichert nur die Existenz des Zweifelnden, nicht die Verlässlichkeit des Prüfens */}
 ];
 const MAX=Q.reduce((s,q)=>s+(q.kind==='open'?0:2),0);
 /* Stufen, jeweils mit der passenden Station aus Platons Höhlengleichnis */
 const LV=[
-  {min:Math.ceil(MAX*.8),k:'Z',name:'Zweifel-Profi',where:'Draußen',cave:'Der Aufgestiegene',txt:'Du hast die Höhle verlassen und siehst die Dinge im Licht. Du lässt dich nicht von Schatten täuschen, sondern prüfst, bevor du glaubst.'},
-  {min:Math.ceil(MAX*.5),k:'G',name:'Gelegenheitszweifler',where:'Am Ausgang',cave:'Der Befreite',txt:'Du hast dich umgedreht und gemerkt, dass die Schatten an der Wand nicht alles sind. Jetzt geht es darum, den Weg nach draußen ganz zu gehen.'},
-  {min:0,k:'B',name:'Blindvertrauer',where:'In der Höhle',cave:'Der Gefesselte',txt:'Du hältst die Schatten an der Wand noch oft für die Wirklichkeit. Der erste Schritt nach draußen ist, an ihnen zu zweifeln.'}
+  {min:Math.ceil(MAX*.8),k:'Z',name:'Zweifel-Profi',where:'Draußen',cave:'Der Aufgestiegene',txt:'Du bist aus der Höhle heraus und siehst die Dinge selbst, nicht nur ihre Schatten. Du prüfst, bevor du glaubst. Zweifeln ist dabei nur der Weg, nicht das Ziel: Du willst am Ende etwas Sicheres wissen. Vielleicht lachen andere dich aus, wenn du sie warnst. Bei Platon passiert das dem Befreiten auch.'}, /* v2-PHIL: Platon: draußen sieht man die Dinge selbst, Rückkehr = Auslachen (Politeia VII); Descartes: Zweifel ist Methode, nicht Ziel */
+  {min:Math.ceil(MAX*.5),k:'G',name:'Gelegenheitszweifler',where:'Auf dem Weg nach oben',cave:'Der Befreite',txt:'Du hast dich umgedreht und gemerkt, dass die Schatten an der Wand nicht alles sind. Das Licht blendet noch, und der Weg nach oben ist mühsam. Jetzt geht es darum, ihn ganz zu gehen.'}, /* v2-PHIL: Befreiter: umgedreht, geblendet, mühsamer Aufstieg (Politeia VII) */
+  {min:0,k:'B',name:'Blindvertrauer',where:'In der Höhle',cave:'Der Gefesselte',txt:'Du hältst die Schatten an der Wand noch oft für die Wirklichkeit, so wie die Gefesselten bei Platon. Der erste Schritt ist, dich umzudrehen und zu fragen: Wer wirft diese Schatten an die Wand?'} /* v2-PHIL: Gefesselte sehen nur Schatten; Umdrehen als erster Schritt statt „zweifeln“ */
 ];
 const ix=id=>Q.findIndex(q=>q.id===id);
 /* Bild auf dem Führerschein: Szene aus Platons Höhle passend zur Stufe */
@@ -388,7 +497,7 @@ const SCENES={
   G:`${SV}<defs><radialGradient id="gG" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#fff6d6"/><stop offset=".4" stop-color="#f3c56a"/><stop offset="1" stop-color="#5a3d3a"/></radialGradient></defs><rect width="80" height="100" fill="#271c24"/><path d="M19 100L21 44Q40 8 59 44L61 100Z" fill="url(#gG)"/><path d="M0 90Q40 82 80 90V100H0Z" fill="#1a1218"/>${fig(40,72,.95,'#1a1218')}</svg>`,
   Z:`${SV}<defs><linearGradient id="gZ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78c2f0"/><stop offset="1" stop-color="#fde9b6"/></linearGradient></defs><rect width="80" height="100" fill="url(#gZ)"/><circle cx="56" cy="24" r="17" fill="#ffd23f" opacity=".3"/><circle cx="56" cy="24" r="11" fill="#ffd23f"/><path d="M0 76Q32 60 80 72V100H0Z" fill="#5daa5b"/><path d="M0 88Q40 79 80 90V100H0Z" fill="#3e8746"/>${fig(30,49,.95,'#1e3a29')}</svg>`
 };
-const TIPS='<h3>So prüfst du, woher ein Bild kommt</h3><ul><li>Wer hat es zuerst gepostet: ein seriöser Absender oder ein unbekannter Account?</li><li>Mach eine Bilder-Rückwärtssuche, zum Beispiel mit Google Lens oder TinEye. Wo taucht das Bild sonst noch auf?</li><li>Berichten seriöse Medien über das, was das Bild zeigt?</li><li>Steht irgendwo ein Hinweis wie „KI-generiert“ oder „Made with AI“?</li></ul><p>Die Sinne können täuschen, der Verstand kann prüfen. Genau das ist Descartes’ Punkt.</p>';
+const TIPS='<h3>So prüfst du, woher ein Bild kommt</h3><ul><li>Wer hat es zuerst gepostet: ein seriöser Absender oder ein unbekannter Account?</li><li>Mach eine Bilder-Rückwärtssuche, zum Beispiel mit Google Lens oder TinEye. Wo taucht das Bild sonst noch auf?</li><li>Berichten seriöse Medien über das, was das Bild zeigt?</li><li>Steht irgendwo ein Hinweis wie „KI-generiert“ oder „Made with AI“?</li></ul><p>Die Sinne können täuschen, deshalb sucht Descartes mit dem Verstand nach etwas, das sicher ist. Gegen gute Fakes reicht Nachdenken allein aber nicht. Du brauchst auch Erfahrung und Quellen. Das betont John Locke: Für ihn kommt unser Wissen aus Erfahrung.</p>'; /* v2-PHIL: Gruppenkritik (Descartes allein reicht nicht, Locke ergänzt) statt „genau Descartes’ Punkt“ */ /* v2-ORCH: „setzt auf den Verstand“ zu „sucht mit dem Verstand nach etwas Sicherem“, weil der böse Geist auch den Verstand anzweifelt (Fund KRITIK) */
 
 let cur=0,ans=Array(Q.length).fill(null),trap=null,sents=[],src='',scr='start',done=false;
 const samp=(window.claude&&typeof window.claude.use==='function')?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
@@ -400,6 +509,9 @@ samp.then(s=>{
 const d=new Date();
 document.querySelectorAll('.today').forEach(e=>e.textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear());
 document.querySelectorAll('.maxn').forEach(e=>e.textContent=MAX);
+/* v2-UI: Anzahl Fragen und Dauer im Text aus Q.length berechnen (ca. 30 Sekunden pro Frage), damit die Texte bei neuen Fragen stimmen */
+document.querySelectorAll('.qn').forEach(e=>e.textContent=Q.length);
+document.querySelectorAll('.mins').forEach(e=>e.textContent=Math.round(Q.length/2));
 
 /* Bilder laden: probiert bild1.jpg, bild1.png usw., sonst Platzhalter */
 const EXT=['jpg','png','jpeg','webp','JPG','PNG','JPEG'],found={},waiting={};
@@ -414,11 +526,16 @@ function loadImg(n,cb){
 }
 Q.forEach(q=>{if(q.kind==='img')loadImg(q.n,()=>{})});
 
-function show(n){scr=n;['start','quiz','wait','result'].forEach(s=>{$(s).hidden=s!==n});window.scrollTo(0,0)}
+function show(n){scr=n;['start','quiz','wait','result'].forEach(s=>{$(s).hidden=s!==n});window.scrollTo(0,0)
+  /* v2-UI: Fokus auf die Überschrift des neuen Bildschirms, damit Tastatur und Screenreader nicht am alten Button hängen bleiben */
+  if(n==='wait'||n==='result'||n==='start'){const h=$(n).querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
 const ph=n=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Platzhalter für Bild ${n}"><defs><pattern id="h${n}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="var(--panel)"/><rect width="5" height="14" fill="var(--line)"/></pattern></defs><rect width="400" height="300" fill="url(#h${n})"/><rect x="85" y="104" width="230" height="92" rx="12" fill="var(--bg)"/><text x="200" y="145" text-anchor="middle" font-size="26" font-weight="600" fill="var(--ink)">Bild ${n}</text><text x="200" y="174" text-anchor="middle" font-size="16" fill="var(--mute)">Platzhalter für euer Bild</text></svg>`;
 
 function ok(i){const a=ans[i];return Q[i].kind==='open'?typeof a==='string'&&a.trim().length>=2:Number.isInteger(a)}
-function upd(){$('next').disabled=!ok(cur)}
+function upd(){$('next').disabled=!ok(cur);
+  /* v2-UI: Hinweis, warum "Weiter" noch gesperrt ist (gesperrte Buttons sagen das selbst nicht) */
+  const h=$('nexthint');h.hidden=ok(cur);h.textContent=Q[cur].kind==='open'?'Schreib ein paar Wörter, dann kannst du weiter.':'Wähle eine Antwort, dann kannst du weiter.'}
+function focusQ(){const h=$('qtext');h.tabIndex=-1;h.focus({preventScroll:true})} /* v2-UI: Fokus auf die neue Frage */
 function showQ(){
   const q=Q[cur],p=PARTS[q.part],f=cur/(Q.length-1);
   $('qpart').textContent=p.n;$('qcount').textContent=`Frage ${cur+1} von ${Q.length}`;
@@ -426,8 +543,8 @@ function showQ(){
   $('car').style.left=`calc(${f*100}% - ${f*30}px)`;
   const m=$('qmedia');
   if(q.kind==='img'){
-    m.hidden=false;m.innerHTML=found[q.n]?`<img src="${esc(found[q.n])}" alt="Bild ${q.n}">`:ph(q.n);
-    loadImg(q.n,s=>{if(s&&Q[cur]===q)m.innerHTML=`<img src="${esc(s)}" alt="Bild ${q.n}">`});
+    m.hidden=false;m.innerHTML=found[q.n]?`<img src="${esc(found[q.n])}" alt="Bild ${q.n} von 4: Bild, das du auf echt oder KI-generiert einschätzen sollst">`:ph(q.n);
+    loadImg(q.n,s=>{if(s&&Q[cur]===q)m.innerHTML=`<img src="${esc(s)}" alt="Bild ${q.n} von 4: Bild, das du auf echt oder KI-generiert einschätzen sollst">`});
   }else{m.hidden=true;m.innerHTML=''}
   const o=$('qopts');
   if(q.kind==='open'){
@@ -440,9 +557,9 @@ function showQ(){
   $('back').disabled=cur===0;$('next').textContent=cur===Q.length-1?'Auswerten':'Weiter';upd();
 }
 $('qopts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[cur]=+b.dataset.i;document.querySelectorAll('#qopts .opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));upd()});
-$('next').addEventListener('click',()=>{if(!ok(cur))return;if(cur<Q.length-1){cur++;showQ();window.scrollTo(0,0)}else evaluate()});
-$('back').addEventListener('click',()=>{if(cur>0){cur--;showQ()}});
-$('go').addEventListener('click',()=>{cur=0;ans=Array(Q.length).fill(null);show('quiz');showQ()});
+$('next').addEventListener('click',()=>{if(!ok(cur))return;if(cur<Q.length-1){cur++;showQ();window.scrollTo(0,0);focusQ()}else evaluate()});
+$('back').addEventListener('click',()=>{if(cur>0){cur--;showQ();window.scrollTo(0,0);focusQ()}});
+$('go').addEventListener('click',()=>{cur=0;ans=Array(Q.length).fill(null);show('quiz');showQ();focusQ()});
 $('startname').addEventListener('input',()=>{$('sname').textContent=$('startname').value.trim()||'Dein Name'});
 $('startname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
 
@@ -463,7 +580,8 @@ function prompt(t,l){
     if(q.kind==='img')return `- Bild ${q.n} (in Wahrheit ${q.truth==='ki'?'KI-generiert':'echt'}): Antwort „${ansText(i)}“ (${pts(i)} von 2 Punkten)`;
     return `- ${q.text} Antwort: „${ansText(i)}“ (${pts(i)} von 2 Punkten)`;
   }).filter(Boolean);
-  const open=Q.map((q,i)=>q.kind==='open'?`- ${q.text} Antwort: „${ansText(i).slice(0,400)}“`:null).filter(Boolean);
+  /* v2-TEST: Zeilenumbrüche in Nutzertext entfernen, damit niemand falsche Zeilen („Stufe: …“) in den Prompt schmuggeln kann */
+  const open=Q.map((q,i)=>q.kind==='open'?`- ${q.text} Antwort: „${ansText(i).replace(/\s+/g,' ').slice(0,400)}“`:null).filter(Boolean);
   return `Du wertest einen „KI-Führerschein“ aus, ein Schulprojekt im Fach Philosophie zu Descartes’ methodischem Zweifel. Schreibe ein persönliches Feedback an die jugendliche Person, die den Test gemacht hat.
 
 Regeln:
@@ -488,10 +606,11 @@ function fallback(l){
   const s=[];
   s.push({Z:'Du gehst mit KI-Inhalten richtig kritisch um, Descartes hätte seine Freude an dir.',G:'Du zweifelst schon oft an dem, was du siehst und liest, aber noch nicht immer.',B:'Im Moment glaubst du KI-Inhalten noch ziemlich schnell, und genau das nutzen Täuschungen aus.'}[l.k]);
   const im=Q.map((q,i)=>q.kind==='img'?i:-1).filter(i=>i>=0),right=im.filter(i=>pts(i)===2).length,uns=im.filter(i=>IMG[ans[i]].v==='?').length;
-  s.push(right===im.length?'Alle Bilder hast du richtig eingeschätzt, deine Augen sind gut trainiert.':uns>0?`Bei ${uns===1?'einem Bild':uns+' Bildern'} hast du zugegeben, dass du es nicht sicher weißt, und das ist ehrlicher Zweifel im Sinne von Descartes.`:`Bei den Bildern lagst du ${right} von ${im.length} Mal richtig, denn KI-Bilder sind oft kaum noch von echten zu unterscheiden.`);
+  s.push(right===im.length?'Alle Bilder hast du richtig eingeschätzt, deine Augen sind gut trainiert.':uns>0?`Bei ${uns===1?'einem Bild':uns+' Bildern'} hast du zugegeben, dass du ${uns===1?'es':'sie'} nicht sicher weißt, und das ist ehrlicher Zweifel im Sinne von Descartes.`:`${right===0?'Kein einziges Bild hast du richtig eingeschätzt':`Bei den Bildern lagst du ${right} von ${im.length} Mal richtig`}, denn KI-Bilder sind oft kaum noch von echten zu unterscheiden.`);/* v2-TEST: „es/sie“ passend zur Zahl, „0 von 4 Mal“ ersetzt */
   s.push(pts(ix('quellen'))===2&&pts(ix('sicher'))===2?'Du weißt, dass eine KI sicher klingen und trotzdem Quellen erfinden kann.':'Merk dir: Eine KI kann Quellen erfinden, die völlig echt aussehen, und klingt dabei trotzdem sicher.');
-  const rule=ansText(ix('regel'));
-  s.push(`Deine Regel „${rule.length>70?rule.slice(0,67).trim()+' …':rule}“ ist ein guter Anfang, wenn du sie auch wirklich anwendest.`);
+  /* v2-TEST: Zeilenumbrüche glätten, Emojis beim Kürzen nicht zerreißen, leere oder sehr kurze Regel nicht blind loben */
+  const rule=ansText(ix('regel')).replace(/\s+/g,' ').trim(),rc=Array.from(rule);
+  s.push(rc.length===0?'Du hast keine eigene Regel aufgeschrieben. Überleg dir eine, die du morgen wirklich anwenden kannst.':rc.length<10?`Deine Regel „${rule}“ ist noch sehr knapp. Überleg, was du damit ganz konkret tun würdest.`:`Deine Regel „${rc.length>70?rc.slice(0,67).join('').trim()+' …':rule}“ ist ein guter Anfang, wenn du sie auch wirklich anwendest.`);
   s.push(pts(ix('strategie'))===2?'Tipp: Vergleiche weiter mehrere Quellen, besonders dann, wenn dich eine Nachricht aufregt.':'Tipp: Bevor du etwas glaubst, such eine zweite, unabhängige Quelle, so wie Descartes erst prüfte, bevor er etwas für wahr hielt.');
   return s;
 }
@@ -545,20 +664,45 @@ $('fb').addEventListener('click',e=>{const s=e.target.closest('.s');if(!s||!$('f
 $('fb').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('s')&&$('fb').classList.contains('pick')){e.preventDefault();e.target.click()}});
 
 function correctText(i){const q=Q[i];if(q.kind==='img')return q.truth==='ki'?'KI-generiert':'Echt';return q.opts.filter(o=>o.p===2).map(o=>o.t).join(' oder ')}
-function explain(i){const q=Q[i];if(q.kind!=='img')return q.ex;return q.truth==='ki'?`Bild ${q.n} wurde mit KI erzeugt. Gute KI-Bilder haben heute oft keine sichtbaren Fehler mehr, die Augen allein reichen also nicht.`:`Bild ${q.n} ist ein echtes Foto. Auch echte Bilder können verdächtig wirken. Sicherheit gibt erst die Herkunft, nicht der Eindruck.`}
+function explain(i){const q=Q[i];if(q.kind!=='img')return q.ex;return q.truth==='ki'?`Bild ${q.n} wurde mit KI erzeugt. Gute KI-Bilder haben heute oft keine sichtbaren Fehler mehr, die Augen allein reichen also nicht. Frag dich deshalb auch, woher das Bild kommt.`/* v2-FRAGEN: Erklärung endet mit einem Prüf-Tipp */:`Bild ${q.n} ist ein echtes Foto. Auch echte Bilder können verdächtig wirken. Sicherheit gibt erst die Herkunft, nicht der Eindruck.`}
+/* v2-TEST ERWEITERUNG: Auswertung nach Teilen (Punkte pro Teil + Übungstipp). Erst nach der Auflösung sichtbar, weil renderSol() erst in reveal() läuft. Stärkt Pflicht 5 (Erkenntnisgewinn: man sieht, was man üben sollte). Texte ohne Zitate/Zahlen aus Quellen, PHIL prüft den Descartes-Bezug. */
+const PARTHINT=[
+  {hi:'Stark: Bei Bildern und Videos lässt du dich nicht so leicht täuschen.',mid:'Übe: Schau bei einem Bild oder Video nicht nur auf den Eindruck, sondern auf die Herkunft. Descartes zeigt, warum: Die Sinne können täuschen.',lo:'Hier lohnt sich Üben: Such bei Bildern und Videos nach der Herkunft, zum Beispiel mit einer Rückwärtssuche. Descartes zeigt, warum: Die Sinne können täuschen.'}, /* v2-PHIL: Descartes-Bezug Teil 1 (1. Meditation, Sinnestäuschung) */
+  {hi:'Stark: Du weißt, dass eine KI überzeugend klingen und trotzdem täuschen kann.',mid:'Übe: Eine KI kann Quellen erfinden und sicher klingen. Prüf Aussagen auf einem zweiten Weg. Descartes’ böser Geist ist ein Bild für einen Täuscher, der überzeugend wirkt.',lo:'Hier lohnt sich Üben: Glaub nicht, was nur überzeugend klingt, und prüf Quellen, Stimmen und Kommentare auf einem zweiten Weg. Descartes’ böser Geist ist ein Bild für einen Täuscher, der überzeugend wirkt.'}, /* v2-PHIL: Descartes-Bezug Teil 2 (1. Meditation, böser Geist; Übertragung auf KI) */
+  {hi:'Stark: Du prüfst, bevor du glaubst.',mid:'Übe: Vergleiche mehrere unabhängige Quellen, bevor du etwas übernimmst. Descartes wollte nur glauben, was er klar und deutlich erkannt hat.',lo:'Hier lohnt sich Üben: Mach das Prüfen zur festen Gewohnheit und vergleiche mehrere unabhängige Quellen. Descartes wollte nur glauben, was er klar und deutlich erkannt hat.'} /* v2-PHIL: Descartes-Bezug Teil 3 (Regel aus Discours 2. Teil / 3. Meditation) */
+];
+function renderParts(el){
+  const old=document.getElementById('partsum');if(old)old.remove();
+  const box=el('div','tips');box.id='partsum';box.style.marginBottom='20px';
+  box.append(el('h3','','Dein Ergebnis nach Teilen'));
+  const ul=el('ul');
+  PARTS.forEach((p,pi)=>{
+    let got=0,mx=0;
+    Q.forEach((q,i)=>{if(q.part===pi&&q.kind!=='open'){mx+=2;got+=pts(i)??0}});
+    if(!mx)return;
+    const r=got/mx,h=PARTHINT[pi]||PARTHINT[PARTHINT.length-1];
+    /* v2-ORCH: kein Doppelzeichen „?:“ bei „Was bleibt sicher?“ */
+    ul.append(el('li','',`${p.n}${/[?!]$/.test(p.n)?' ':': '}${got} von ${mx} Punkten. ${r>=.8?h.hi:r>=.5?h.mid:h.lo}`));
+  });
+  box.append(ul,el('p','','Die offenen Fragen geben keine Punkte, du kannst sie in den Lösungen noch mal lesen.'));
+  $('sollist').before(box);
+}
 function renderSol(){
   const L=$('sollist'),lastImg=Q.reduce((m,q,i)=>q.kind==='img'?i:m,-1),el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-  L.replaceChildren();
+  L.replaceChildren();renderParts(el);/* v2-TEST ERWEITERUNG: Teile-Auswertung vor den Einzellösungen */
   Q.forEach((q,i)=>{
     const p=pts(i),open=q.kind==='open',li=el('li','si '+(open?'o':p===2?'r':p===1?'t':'f'));
-    li.append(el('h3','',`${i+1}. ${q.text}`),el('span','v',open?'offene Frage':p===2?'richtig':p===1?'teilweise':'falsch'));
+    li.append(el('h3','',`${i+1}. ${q.text}`),el('span','v',open?'offene Frage':p===2?'richtig':p===1?(q.kind==='img'?'unsicher':'teilweise'):'falsch'));/* v2-TEST: bei „Kann ich nicht sicher sagen“ passt „unsicher“ besser als „teilweise“ */
     if(q.kind==='img'&&found[q.n]){const im=el('img');im.src=found[q.n];im.alt=`Bild ${q.n}`;li.append(im)}
-    li.append(el('p','a','Deine Antwort: '+(ansText(i)||'keine')));
+    li.append(el('p','a','Deine Antwort: '+(ansText(i)||'keine')+(open?'':` (${p} ${p===1?'Punkt':'Punkte'})`)));/* v2-TEST: Punkte je Frage zeigen, damit man die Summe selbst nachrechnen kann */
     if(!open&&p<2)li.append(el('p','a','Richtig: '+correctText(i)));
     li.append(el('p','',explain(i)));
     L.append(li);
     if(i===lastImg){const t=el('li','tips');t.innerHTML=TIPS;L.append(t)}
   });
+  /* v2-TEST: Nachrechnen wie bei Descartes: die Summe der Einzelpunkte soll mit der großen Zahl oben übereinstimmen */
+  const sum=total(),sl=el('li','tips');L.append(sl);
+  sl.append(el('p','',`Nachgerechnet: Zusammen sind das ${sum} von ${MAX} Punkten. So viele stehen auch groß oben auf der Seite. Wer nachrechnet, merkt Fehler in einer Auswertung sofort.`));
 }
 
 function reveal(kind,picked){
@@ -570,9 +714,9 @@ function reveal(kind,picked){
   const t0=total(),real=`Du hast ${t0} ${t0===1?'Punkt':'Punkte'}, nicht ${trap.fake}.`;
   const H={found:'Gefunden! Du hast den Fehler entdeckt.',ja:'Erwischt. In deinem Feedback war ein Fehler.',wrong:'Gut gezweifelt, aber das war der falsche Satz.'};
   const P={
-    found:[`Richtig: ${real}`,'Du hast nicht einfach geglaubt, was über dich geschrieben stand, sondern es mit dem verglichen, was du selbst sehen konntest.','Genau das meint Descartes: Halte nur für wahr, was du selbst klar und deutlich geprüft hast. Dafür bekommst du das Descartes-Diplom.'],
-    ja:[`Der markierte Satz stimmt nicht. ${real} Das stand sogar groß oben auf dieser Seite.`,'Wie die Gefangenen in Platons Höhle hast du den Schatten für die Wirklichkeit gehalten: Das Feedback klang persönlich, also wirkte es wahr.','Genau so täuscht KI. Sie klingt überzeugend, ob sie recht hat oder nicht.'],
-    wrong:[`Der Satz, den du angetippt hast, stimmt. Der Fehler steckte im markierten Satz: ${real}`,'Zweifeln ist der erste Schritt, prüfen der zweite. Ein Blick nach oben auf deine Punktzahl hätte gereicht.']
+    found:[`Richtig: ${real} Diesen Fehler haben wir absichtlich eingebaut.`,'Du hast nicht einfach geglaubt, was über dich geschrieben stand, sondern es mit der Zahl verglichen, die du selbst sehen konntest. Das ist Erfahrung und Nachrechnen, nicht nur Nachdenken.','Das passt zu Descartes’ Regel: Nimm nichts als wahr an, was du nicht selbst klar und deutlich erkannt hast. Er zweifelt nicht zum Spaß, sondern um etwas Sicheres zu finden. Dafür bekommst du das Descartes-Diplom.'], /* v2-PHIL: Regel nach Discours 2. Teil / 3. Meditation, Zweifel als Methode */
+    ja:[`Der markierte Satz stimmt nicht. ${real} Diesen Fehler haben wir absichtlich eingebaut. Die richtige Zahl stand groß oben auf der Seite, das übersieht man leicht.`, /* v2-PHIL: weniger vorwurfsvoll (Vorschlag TEST) */'Wie die Gefesselten in Platons Höhle hast du den Schatten für die Wirklichkeit gehalten: Das Feedback klang persönlich, also wirkte es wahr.','So kann auch eine echte KI täuschen. Sie klingt überzeugend, ob sie recht hat oder nicht.','Descartes stellt sich in der 1. Meditation einen mächtigen Täuscher vor, den bösen Geist. Sein Gedanke: Was überzeugend wirkt, kann trotzdem falsch sein. Deshalb prüft man erst und glaubt dann.'], /* v2-PHIL: Platon-Begriff „Gefesselte“, Descartes ergänzt, nicht behaupten, dass die Vorlage echte KI sei */
+    wrong:[`Der Satz, den du angetippt hast, ist nicht der eingebaute Fehler. Der Fehler steckte im markierten Satz: ${real} Diesen Fehler haben wir absichtlich eingebaut.`,'Zweifeln ist der erste Schritt, prüfen der zweite. Ein Blick nach oben auf deine Punktzahl hätte gereicht.','Descartes zweifelt mit Methode: Er prüft gezielt, um etwas Sicheres zu finden. Er zweifelt nicht einfach an allem.'] /* v2-PHIL: Zweifel als Methode, Descartes ist kein Skeptiker */
   };
   if(src==='ki')P[kind].push('Übrigens: Auch die anderen Sätze hat eine KI geschrieben. Ob die alle stimmen, prüfst du am besten selbst.');
   $('rvh').textContent=H[kind];
@@ -586,6 +730,22 @@ function reveal(kind,picked){
   $('reveal').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('again').addEventListener('click',()=>{cur=0;ans=Array(Q.length).fill(null);trap=null;show('start')});
+
+/* v2-UI ERWEITERUNG: Führerschein speichern = Druckansicht nur mit der Karte (siehe @media print), ohne Bibliothek */
+$('savelic').addEventListener('click',()=>{
+  $('nm').blur();$('actmsg').textContent='Wähle im Druckdialog „Als PDF speichern“.';
+  window.print();
+});
+/* v2-UI ERWEITERUNG: Link teilen. Geteilt wird nur die Adresse der Seite, nie Name oder Punkte */
+$('sharelink').addEventListener('click',async()=>{
+  const url=location.href.split(/[?#]/)[0],msg=$('actmsg');
+  if(navigator.share){
+    try{await navigator.share({title:'KI-Führerschein',text:'Wie gut erkennst du KI-Fälschungen? Mach den KI-Führerschein.',url});msg.textContent='Danke fürs Teilen.';return}
+    catch(err){if(err&&err.name==='AbortError'){msg.textContent='Teilen abgebrochen.';return}}
+  }
+  try{await navigator.clipboard.writeText(url);msg.textContent='Link kopiert. Du kannst ihn jetzt einfügen.'}
+  catch(err){const r=$('copyrow'),f=$('copyfield');r.hidden=false;f.value=url;f.focus();f.select();msg.textContent='Kopieren ging nicht automatisch. Der Link ist markiert, kopiere ihn von Hand.'}
+});
 
 window.claude?.hot?.snapshot?.(()=>({cur,ans,scr}));
 const boot=data=>{

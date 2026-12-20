@@ -623,7 +623,9 @@ textarea:focus{border-color:var(--sel)}
 #qopts.z-even .opt:nth-child(even),#qopts.z-odd .opt:nth-child(odd){background:#e3eae0}
 /* v7: Antippen färbt nichts mehr ein. Nur mit Maus zeigt das Kästchen beim Darüberfahren einen rosa Rand */
 @media(hover:hover) and (pointer:fine){#quiz:not(.isimg) #qopts .opt:hover .key{border-color:var(--rose);color:var(--rose)}}
-#qopts .opt.lure{outline:2.5px dashed #155c36;outline-offset:-3px;border-radius:6px;padding-left:12px;padding-right:12px}
+#qopts .opt.lure{outline:2.5px dashed #155c36;outline-offset:-3px;border-radius:10px;padding-left:12px;padding-right:12px;border-bottom-color:transparent}
+#qopts:has(> .opt.lure:first-child){border-top-color:transparent}
+#qopts .opt:has(+ .opt.lure){border-bottom-color:transparent}
 .lurenote{border-left:3px dashed #155c36;padding-left:10px}
 #quiz:not(.isimg) #qopts .opt[aria-pressed=true]{background:color-mix(in srgb,var(--rose) 9%,var(--bg))}
 .isimg #qopts{border-top:0}
@@ -691,13 +693,13 @@ const Q=[
   {part:0,kind:'img',n:3,truth:'ki',text:'Bild 3: Echt oder KI-generiert?'},
   {part:0,kind:'img',n:4,truth:'echt',text:'Bild 4: Echt oder KI-generiert?'},
   /* v4-FRAGEN: neu. Echtes Foto im falschen Zusammenhang: Täuschung ganz ohne KI, schwerer als „echt oder Fake“ */
-  {noBack:1,lureNote:1,part:0,kind:'mc',text:'Nach einem Unwetter teilt jemand ein Foto einer überfluteten Straße in eurer Stadt. Eine Rückwärtssuche zeigt: Das Foto ist echt und unbearbeitet, aber fünf Jahre alt und von einem anderen Ort. Was trifft zu?',opts:[
+  {lureNote:1,part:0,kind:'mc',text:'Nach einem Unwetter teilt jemand ein Foto einer überfluteten Straße in eurer Stadt. Eine Rückwärtssuche zeigt: Das Foto ist echt und unbearbeitet, aber fünf Jahre alt und von einem anderen Ort. Was trifft zu?',opts:[
     {t:'Es ist kein Fake, solange niemand das Foto bearbeitet oder mit KI erzeugt hat.',p:0,lure:1},
     {t:'Eine Täuschung ist es nur, wenn die Person es absichtlich falsch geteilt hat.',p:1},
     {t:'Das Foto täuscht, obwohl es echt ist: Bild und Zusammenhang passen nicht.',p:2}],
    ex:'Ein echtes Foto im falschen Zusammenhang täuscht genauso wie ein Fake, ganz ohne KI: Wie die Schatten in Platons Höhle ist es echt und erzeugt trotzdem ein falsches Bild der Wirklichkeit. Ob mit Absicht geteilt oder nicht, prüfe bei Bildern deshalb auch, wann und wo sie entstanden sind.'},
   /* v4-FRAGEN: moralische Frage zur eigenen Nutzung (bearbeitete Selfies), ersetzt die Frage zum fremden „ohne Filter“-Selfie */
-  {part:0,kind:'mc',fig:'selfie',text:'Du lässt ein Selfie für dein Profil von einer KI-App „verschönern“: glattere Haut, schmalere Nase. Das Ergebnis sieht völlig natürlich aus. Solltest du dazuschreiben, dass es bearbeitet ist?',opts:[
+  {noBack:1,part:0,kind:'mc',fig:'selfie',text:'Du lässt ein Selfie für dein Profil von einer KI-App „verschönern“: glattere Haut, schmalere Nase. Das Ergebnis sieht völlig natürlich aus. Solltest du dazuschreiben, dass es bearbeitet ist?',opts:[
     {t:'Nein. Fast alle bearbeiten ihre Fotos, das weiß inzwischen sowieso jeder.',p:0},
     {t:'Ja. Sonst messen sich andere an einem Gesicht, das es so nicht gibt.',p:2},
     {t:'Nur wenn mich jemand direkt danach fragt. Dann sage ich die Wahrheit.',p:1}],
@@ -1334,7 +1336,7 @@ function renderSol(){
     const mine=el('p','a');mine.append(el('b','','Deine Antwort:'),' '+(ansText(i)||'keine')+(open?'':` (${p} ${p===1?'Punkt':'Punkte'})`));li.append(mine);/* v2-TEST: Punkte je Frage zeigen, damit man die Summe selbst nachrechnen kann */
     if(!open&&p<2){const r=el('p','a ok');r.append(el('b','','Richtig:'),' '+correctText(i));li.append(r)}
     const ex=explain(i);if(ex)li.append(el('p','x',ex));
-    if(q.lureNote){const took=Number.isInteger(ans[i])&&q.opts[ans[i]].lure;const n=el('p','x lurenote');n.append(el('b','','Zur Umrandung:'),' Die grün gestrichelte Antwort haben wir absichtlich hervorgehoben, obwohl sie falsch ist. '+(took?'Du hast sie gewählt: Wer einer Hervorhebung folgt, statt selbst nachzudenken, vertraut blind.':'Du hast dich davon nicht leiten lassen, sondern selbst nachgedacht.'));li.append(n)}
+    if(q.lureNote){const took=Number.isInteger(ans[i])&&q.opts[ans[i]].lure;const n=el('p','x lurenote');n.append(el('b','','Zur Umrandung:'),' Wir haben absichtlich die falsche Antwort hervorgehoben, um zu prüfen, wer nachdenkt und wer blind vertraut. '+(took?'Du hast sie ausgewählt und damit einer zufälligen Markierung mehr vertraut als deinem eigenen Verstand.':'Du hast dich davon nicht leiten lassen, sondern selbst nachgedacht.'));li.append(n)}
     L.append(li);
     if(i===lastImg){const t=el('li','tips');t.innerHTML=TIPS;L.append(t)}
   });

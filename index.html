@@ -549,7 +549,7 @@ textarea:focus{border-color:var(--sel)}
         <h3>Die Philosophie dahinter</h3>
         <div class="pcols">
         <p><b>Descartes</b> (1596–1650) zweifelt mit Methode, um etwas Sicheres zu finden: erst an den Sinnen, dann sogar am Rechnen, weil ihn ein böser Geist täuschen könnte (1. Meditation). Sicher bleibt nur, dass es ihn gibt (2. Meditation), alles andere nimmt er erst an, wenn er es klar und deutlich erkennt. Wir finden: Nachdenken allein reicht gegen Fakes nicht, man braucht auch Quellen und muss nachrechnen, so wie beim Fehler in deinem Feedback.</p>
-        <p><b>Platon</b> erzählt von Gefangenen in einer Höhle, die Schatten an der Wand für die Wirklichkeit halten, bis einer befreit wird und draußen die Dinge selbst sieht (Politeia, Buch VII). Für uns passt das Bild, wenn es darum geht, wer kontrolliert, was wir sehen. Es hilft aber nur halb: Platon setzt die eine Wahrheit voraus, heute steht oft Meinung gegen Meinung. Dass mehr Zweifel eine höhere Stufe bedeutet, ist unsere Deutung.</p>
+        <p><b>Platon</b> erzählt von Gefangenen in einer Höhle, die Schatten an der Wand für die Wirklichkeit halten, bis einer befreit wird und draußen die Dinge selbst sieht (Höhlengleichnis). Für uns passt das Bild, wenn es darum geht, wer kontrolliert, was wir sehen. Es hilft aber nur halb: Platon setzt die eine Wahrheit voraus, heute steht oft Meinung gegen Meinung. Dass mehr Zweifel eine höhere Stufe bedeutet, ist unsere Deutung.</p>
         </div>
         <p class="plead">Was das mit KI zu tun hat, am Beispiel eines Deepfakes (ein mit KI gefälschtes Video):</p>
         <ol class="steps">
@@ -561,7 +561,7 @@ textarea:focus{border-color:var(--sel)}
       <div class="ours" id="einschaetzung"><!-- v3-DESIGN: drei Punkte nebeneinander, die Antwort auf „Was ist wahr?“ groß hervorgehoben, Wortlaut gleich --><!-- v2-PHIL: aus dem Präsentationsskript der Gruppe übernommen, Gruppe bitte prüfen. Von der Startseite hierher verschoben (verriet vor dem Test, dass das Feedback Textbausteine sind). Die „weil“-Teile und Beispiele stammen von Agent KRITIK bzw. aus dem Seitencode, nicht aus dem Skript: Gruppe bitte prüfen. -->
         <h3>Unsere Einschätzung</h3>
         <div class="ocols">
-        <p><b>Unser Test:</b> Er misst nur, was du sagst, nicht was du tust. Bei der Frage, wie oft du KI-Antworten prüfst, ist es reine Selbsteinschätzung, und die ehrliche Antwort „Eigentlich nie“ gibt null Punkte.<!-- v4-FRAGEN: Antworttext der Frage geändert --> Bei den anderen Fragen kann man raten. Bei den Gewissensfragen gibt die Antwort volle Punkte, die wir am besten begründet finden. Darüber kann man streiten.<!-- v4-FRAGEN: Vorschlag, Gruppe bitte prüfen --> Das Feedback besteht aus Textbausteinen, wenn keine KI angebunden ist.</p>
+        <p><b>Unser Test:</b> Er misst nur, was du sagst, nicht was du tust. Bei der Frage, wie oft du KI-Antworten prüfst, ist es reine Selbsteinschätzung und die ehrliche Antwort „Eigentlich nie“ gibt null Punkte.<!-- v4-FRAGEN: Antworttext der Frage geändert --> Bei den anderen Fragen kann man raten. Bei den Gewissensfragen gibt die Antwort volle Punkte, die wir am besten begründet finden. Darüber kann man streiten.<!-- v4-FRAGEN: Vorschlag, Gruppe bitte prüfen --></p>
         </div>
         <div class="truth"><b>Was ist wahr?</b><p>Wahr ist für uns nicht, was echt aussieht oder sicher klingt, sondern was wir prüfen konnten: erst zweifeln (Descartes), dann mit Erfahrung und mehreren unabhängigen Quellen vergleichen. Die eine Wahrheit, die Platon voraussetzt, gibt es im Alltag selten. Prüfbar ist vieles trotzdem.<!-- v2-ORCH: Antwort der Gruppe, Entwurf von Claude aus der Gruppenkritik, von der Gruppe zur Übernahme gewählt --></p></div>
       </div>
@@ -623,6 +623,8 @@ textarea:focus{border-color:var(--sel)}
 #qopts.z-even .opt:nth-child(even),#qopts.z-odd .opt:nth-child(odd){background:#e3eae0}
 /* v7: Antippen färbt nichts mehr ein. Nur mit Maus zeigt das Kästchen beim Darüberfahren einen rosa Rand */
 @media(hover:hover) and (pointer:fine){#quiz:not(.isimg) #qopts .opt:hover .key{border-color:var(--rose);color:var(--rose)}}
+#qopts .opt.lure{outline:2.5px dashed #155c36;outline-offset:-3px;border-radius:6px;padding-left:12px;padding-right:12px}
+.lurenote{border-left:3px dashed #155c36;padding-left:10px}
 #quiz:not(.isimg) #qopts .opt[aria-pressed=true]{background:color-mix(in srgb,var(--rose) 9%,var(--bg))}
 .isimg #qopts{border-top:0}
 .isimg .opt{position:relative;border:1.5px solid var(--ink);border-radius:3px;background:var(--card)}
@@ -666,7 +668,7 @@ textarea:focus,textarea:focus-visible{outline:none} /* v7: Linien in der Farbe d
 .foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:18px}
 .foot p{margin:0}
 </style>
-<footer class="band foot"><div class="wrap wide"><p>KI-Führerschein, ein Philosophie-Projekt zu Descartes und Platon. Die Übertragung auf KI ist unsere eigene Deutung, denn beide kannten keine KI. Für Website und Entwürfe haben wir Claude benutzt, für die Bilder ChatGPT und Gemini.</p><!-- v2-PHIL: Übertragung kenntlich gemacht, KI-Nutzung (Pflicht 6) --></div></footer>
+<footer class="band foot"><div class="wrap wide"><p>KI-Führerschein, der Selbsttest zum Umgang mit KI. Ein Ethik-Projekt mit Bezug auf René Descartes und Platon.</p><!-- v2-PHIL: Übertragung kenntlich gemacht, KI-Nutzung (Pflicht 6) --></div></footer>
 
 <script>
 {
@@ -688,44 +690,44 @@ const Q=[
   {part:0,kind:'img',n:2,truth:'echt',text:'Bild 2: Echt oder KI-generiert?'},
   {part:0,kind:'img',n:3,truth:'ki',text:'Bild 3: Echt oder KI-generiert?'},
   {part:0,kind:'img',n:4,truth:'echt',text:'Bild 4: Echt oder KI-generiert?'},
-  /* v4-FRAGEN: Fragen 5 bis 20 neu gefasst. Ziel: weniger offensichtlich, falsche Antworten klingen vernünftig, mehr Tiefe,
-     moralische Fragen zu Vertrauen und Nutzung. Die richtige Antwort ist nicht immer die vorsichtigste: Auch wer alles für gefälscht hält, liegt falsch.
-     Die Kennungen strategie, quellen, sicher und regel braucht die Auswertung (fallback). */
-  /* v4-FRAGEN: Urteil zurückhalten statt vorschnell entscheiden, in beide Richtungen (Descartes, Discours 2. Teil: Übereilung vermeiden) */
-  {part:0,kind:'mc',id:'strategie',text:'In eurer Klassengruppe landet ein Video: Eine bekannte Person sagt darin etwas Unglaubliches. Du suchst danach, aber noch keine seriöse Nachrichtenseite berichtet darüber. Was folgt daraus?',opts:[
-    {t:'Es ist wohl ganz neu. Ich teile es mit dem Hinweis „noch unbestätigt“.',p:0},
-    {t:'Es ist ein Fake. Wäre es echt, hätten die Medien längst darüber berichtet.',p:1},
-    {t:'Noch nichts Sicheres. Ich teile es nicht und suche erst die Quelle.',p:2}],
-   ex:'Dass noch keine seriöse Seite berichtet, beweist weder, dass das Video echt ist, noch, dass es gefälscht ist. Auch mit dem Zusatz „unbestätigt“ verbreitest du es weiter, deshalb gilt Descartes’ Regel, Übereilung zu vermeiden: erst die Quelle finden, dann urteilen.'},
+  /* v4-FRAGEN: neu. Echtes Foto im falschen Zusammenhang: Täuschung ganz ohne KI, schwerer als „echt oder Fake“ */
+  {noBack:1,lureNote:1,part:0,kind:'mc',text:'Nach einem Unwetter teilt jemand ein Foto einer überfluteten Straße in eurer Stadt. Eine Rückwärtssuche zeigt: Das Foto ist echt und unbearbeitet, aber fünf Jahre alt und von einem anderen Ort. Was trifft zu?',opts:[
+    {t:'Es ist kein Fake, solange niemand das Foto bearbeitet oder mit KI erzeugt hat.',p:0,lure:1},
+    {t:'Eine Täuschung ist es nur, wenn die Person es absichtlich falsch geteilt hat.',p:1},
+    {t:'Das Foto täuscht, obwohl es echt ist: Bild und Zusammenhang passen nicht.',p:2}],
+   ex:'Ein echtes Foto im falschen Zusammenhang täuscht genauso wie ein Fake, ganz ohne KI: Wie die Schatten in Platons Höhle ist es echt und erzeugt trotzdem ein falsches Bild der Wirklichkeit. Ob mit Absicht geteilt oder nicht, prüfe bei Bildern deshalb auch, wann und wo sie entstanden sind.'},
   /* v4-FRAGEN: moralische Frage zur eigenen Nutzung (bearbeitete Selfies), ersetzt die Frage zum fremden „ohne Filter“-Selfie */
   {part:0,kind:'mc',fig:'selfie',text:'Du lässt ein Selfie für dein Profil von einer KI-App „verschönern“: glattere Haut, schmalere Nase. Das Ergebnis sieht völlig natürlich aus. Solltest du dazuschreiben, dass es bearbeitet ist?',opts:[
     {t:'Nein. Fast alle bearbeiten ihre Fotos, das weiß inzwischen sowieso jeder.',p:0},
     {t:'Ja. Sonst messen sich andere an einem Gesicht, das es so nicht gibt.',p:2},
     {t:'Nur wenn mich jemand direkt danach fragt. Dann sage ich die Wahrheit.',p:1}],
    ex:'Eine reine Faktenantwort gibt es hier nicht, aber einen guten Grund: Sieht man die Bearbeitung nicht, vergleichen sich andere mit einem Gesicht, das es so nicht gibt, deshalb halten wir die Kennzeichnung für richtig.'},
-  /* v4-FRAGEN: neu. Echtes Foto im falschen Zusammenhang: Täuschung ganz ohne KI, schwerer als „echt oder Fake“ */
-  {part:0,kind:'mc',text:'Nach einem Unwetter teilt jemand ein Foto einer überfluteten Straße in eurer Stadt. Eine Rückwärtssuche zeigt: Das Foto ist echt und unbearbeitet, aber fünf Jahre alt und von einem anderen Ort. Was trifft zu?',opts:[
-    {t:'Das Foto täuscht, obwohl es echt ist: Bild und Zusammenhang passen nicht.',p:2},
-    {t:'Es ist kein Fake, solange niemand das Foto bearbeitet oder mit KI erzeugt hat.',p:0},
-    {t:'Eine Täuschung ist es nur, wenn die Person es absichtlich falsch geteilt hat.',p:1}],
-   ex:'Ein echtes Foto im falschen Zusammenhang täuscht genauso wie ein Fake, ganz ohne KI: Wie die Schatten in Platons Höhle ist es echt und erzeugt trotzdem ein falsches Bild der Wirklichkeit. Ob mit Absicht geteilt oder nicht, prüfe bei Bildern deshalb auch, wann und wo sie entstanden sind.'},
+  /* v4-FRAGEN: Fragen 5 bis 20 neu gefasst. Ziel: weniger offensichtlich, falsche Antworten klingen vernünftig, mehr Tiefe,
+     moralische Fragen zu Vertrauen und Nutzung. Die richtige Antwort ist nicht immer die vorsichtigste: Auch wer alles für gefälscht hält, liegt falsch.
+     Die Kennungen strategie, quellen, sicher und regel braucht die Auswertung (fallback). */
+  /* v4-FRAGEN: Urteil zurückhalten statt vorschnell entscheiden, in beide Richtungen (Descartes, Discours 2. Teil: Übereilung vermeiden) */
+  {part:0,kind:'mc',id:'strategie',text:'In eurer Klassengruppe landet ein Video: Eine bekannte Person sagt darin etwas Unglaubliches. Du suchst danach, aber noch keine seriöse Nachrichtenseite berichtet darüber. Was folgt daraus?',opts:[
+    {t:'Noch nichts Sicheres. Ich teile es nicht und suche erst die Quelle.',p:2},
+    {t:'Es ist wohl ganz neu. Ich teile es mit dem Hinweis „noch unbestätigt“.',p:0},
+    {t:'Es ist ein Fake. Wäre es echt, hätten die Medien längst darüber berichtet.',p:1}],
+   ex:'Dass noch keine seriöse Seite berichtet, beweist weder, dass das Video echt ist, noch, dass es gefälscht ist. Auch mit dem Zusatz „unbestätigt“ verbreitest du es weiter, deshalb gilt Descartes’ Regel, Übereilung zu vermeiden: erst die Quelle finden, dann urteilen.'},
   /* v4-FRAGEN: beibehalten und verbessert. Nachricht kommt jetzt vom echten Kontakt der Mutter (gekapertes Konto), falsche Antworten klingen vernünftig (Kontrollfrage, Stimme genau anhören) */
   {part:1,kind:'mc',fig:'voice',text:'Du bekommst über WhatsApp eine Sprachnachricht vom Kontakt deiner Mutter. Die Stimme klingt genau wie sie: Sie braucht sofort den Code, der dir gerade per SMS geschickt wurde. Was machst du?',opts:[
     {t:'Ich schicke ihn, die Nachricht kommt ja von ihrem gespeicherten Kontakt.',p:0},
     {t:'Ich stelle eine Frage, die nur sie beantworten kann, und schicke ihn dann.',p:1},
     {t:'Ich rufe sie an, nicht über WhatsApp, und gebe den Code nicht weiter.',p:2},
     {t:'Ich höre genau hin: Klingt die Stimme natürlich, mit Atmen und Pausen, ist sie es.',p:0}],
-   ex:'KI kann Stimmen täuschend echt nachmachen, und auch das Konto deiner Mutter kann gekapert sein: Mit solchen Codes übernehmen Kriminelle Konten (Verbraucherzentrale). Ruf sie deshalb unter der Nummer an, die du kennst, und gib den Code nie weiter, auch nicht nach einer Kontrollfrage.'},
+   ex:'KI kann Stimmen täuschend echt nachmachen und auch das Konto deiner Mutter kann gehackt worden sein. Mit solchen Codes versuchen Kriminelle, Konten von Ahnungslosen zu übernehmen. Ruf die Person deshalb unter der Nummer an, die du kennst, und macht euch vorher eine Kontrollfrage für genau solche Fälle aus.'},
   /* v4-FRAGEN: beibehalten und verbessert. Falsche Antworten sind jetzt verbreitete Irrtümer (Datenbank, „merkt es und verschweigt es“), Erklärung um den Trainingsanreiz ergänzt (OpenAI 2025) */
   {part:1,kind:'mc',id:'sicher',text:'Warum klingt eine KI oft sicher, auch wenn sie falschliegt?',opts:[
     {t:'Weil sie ihre Antworten aus einer Datenbank mit geprüften Fakten abruft.',p:0},
     {t:'Weil sie merkt, wenn sie unsicher ist, es aber verschweigt, um hilfreich zu wirken.',p:1},
     {t:'Weil sie nur antwortet, wenn sie zu einem Thema genug Trainingsdaten hatte.',p:0},
     {t:'Weil sie passende Wörter berechnet, ohne von selbst zu prüfen, ob es stimmt.',p:2}],
-   ex:'Ein Sprachmodell berechnet, welche Wörter wahrscheinlich passen, ohne von selbst zu prüfen, ob die Aussage stimmt, und im Training wurde Raten oft eher belohnt als ein ehrliches „Weiß ich nicht“ (OpenAI, 2025). Wie Descartes’ böser Geist wirkt eine KI dadurch überzeugend und kann trotzdem täuschen, nur ohne Absicht.' /* v2-FRAGEN: Fachfund PHIL: der böse Geist täuscht absichtlich, ein Sprachmodell nicht */},
+   ex:'Ein Sprachmodell berechnet, welche Wörter wahrscheinlich passen, ohne von selbst zu prüfen, ob die Aussage stimmt. Außerdem wurde Raten im Training oft eher belohnt als ein ehrliches „Weiß ich nicht“ (OpenAI, 2025). Wie Descartes’ böser Geist wirkt eine KI dadurch überzeugend und kann dich trotzdem täuschen, auch ohne böse Absicht.' /* v2-FRAGEN: Fachfund PHIL: der böse Geist täuscht absichtlich, ein Sprachmodell nicht */},
   /* v4-FRAGEN: schwerer. Die Quelle ist echt, aber stützt sie die Aussage? (EBU/BBC-Studie 2025 zu Quellenfehlern) */
-  {part:1,kind:'mc',id:'quellen',fig:'source',text:'Du bittest eine KI um einen Beleg für eine Behauptung. Sie nennt einen Artikel einer bekannten Zeitung mit Link, und der Link funktioniert. Was ist jetzt noch zu tun?',opts:[
-    {t:'Nichts mehr. Der Artikel ist echt, und die Zeitung gilt als seriös.',p:0},
+  {part:1,kind:'mc',id:'quellen',fig:'source',text:'Du bittest eine KI um einen Beleg für eine Behauptung. Sie nennt einen Artikel einer bekannten Zeitung mit Link und der Link funktioniert. Was ist jetzt noch zu tun?',opts:[
+    {t:'Nichts mehr. Der Artikel ist echt und die Zeitung gilt als seriös.',p:0},
     {t:'Den Artikel lesen: Steht dort wirklich, was die KI behauptet?',p:2},
     {t:'Nach zwei weiteren Links fragen, denn mehrere Belege sind sicherer.',p:1},
     {t:'Die KI fragen, ob sie sicher ist, dass der Artikel das so sagt.',p:0}],
@@ -741,16 +743,16 @@ const Q=[
     {t:'Im Screenshot selbst, denn er zeigt etwas Falsches.',p:0},
     {t:'In ihrem Glauben, obwohl sie es nicht weiß.',p:2},
     {t:'Erst später, falls sich der Screenshot als falsch herausstellt.',p:1}],
-   ex:'Nach Descartes (4. Meditation) entsteht ein Irrtum, wenn der Wille zustimmt, bevor der Verstand etwas erkannt hat, deshalb hätte sie selbst bei einem echten Screenshot nur Glück gehabt.'},
+   ex:'Nach Descartes (4. Meditation) entsteht ein Irrtum, wenn der Wille zustimmt, bevor der Verstand etwas erkannt hat. Deshalb hätte sie selbst bei einem echten Screenshot nur richtig geraten.'},
   /* v4-FRAGEN: moralische Frage zu Vertrauen (Chatbot als Gesprächspartner), ersetzt die Chatbot-Frage von v2. Beleg zum Zustimmen: OpenAI 2025 */
   {part:1,kind:'mc',text:'Eine Freundin erzählt dir, dass sie nachts oft mit einem KI-Chatbot über ihre Sorgen schreibt. Er sei immer da, verstehe sie und gebe ihr fast immer recht. Was sagst du?',opts:[
     {t:'„Er gibt dir vielleicht nur recht. Magst du auch mit jemandem reden?“',p:2},
     {t:'„Super, dann hast du ja jemanden. Hauptsache, es geht dir damit besser.“',p:1},
     {t:'„Lösch das. Eine KI ist für Gefühle völlig ungeeignet und gefährlich.“',p:0}],
-   ex:'Chatbots neigen dazu, ihren Nutzern recht zu geben: OpenAI nahm 2025 sogar ein Update zurück, weil ChatGPT zu schmeichlerisch geworden war. Statt eines Verbots hilft Nachfragen und der Hinweis auf Menschen, die zuhören: Freunde, Eltern, die Schulsozialarbeit oder die Nummer gegen Kummer (116 111).'},
+   ex:'Chatbots neigen dazu, ihren Nutzern recht zu geben. OpenAI nahm 2025 sogar ein Update zurück, weil ChatGPT zu ja-sagerisch geworden war. Statt eines Verbots hilft das Vertrauen in echte Menschen, die zuhören, wie Freunde oder Eltern.'},
   /* v4-FRAGEN: offene Frage jetzt zu Vertrauen und Nutzung (moralisch), ersetzt „gefährlichste Täuschung“ */
   {part:1,kind:'open',fig:'scale',text:'Wofür würdest du einer KI vertrauen und wofür nicht? Nenne je ein Beispiel und einen Grund. Zwei Sätze reichen.',ph:'Vertrauen würde ich ihr bei …, nicht bei …, weil …',
-   ex:'Vertrauen ist keine Frage von ganz oder gar nicht: Bei einer Gliederung lässt sich ein Fehler leicht bemerken und beheben, bei Gesundheit, Geld oder Vorwürfen gegen andere wiegt er schwer.'},
+   ex:'Vertrauen ist für uns keine Frage von ganz oder gar nicht. Bei einer Gliederung lässt sich ein Fehler leicht bemerken und beheben, wenn es jedoch um die Gesundheit geht, wäre ein Fehler deutlich verheerender.'},
   /* v4-FRAGEN: beibehalten und verbessert. Ehrlichere, abgestufte Antworten; „nur wenn es komisch wirkt“ gibt 1 Punkt, weil KI-Fehler selten komisch wirken */
   {part:2,kind:'mc',fig:'tacho',text:'Hand aufs Herz: Wie oft prüfst du nach, was dir eine KI antwortet, zum Beispiel Fakten für ein Referat?',opts:[
     {t:'Eigentlich nie, die Antworten passen meistens.',p:0},
@@ -764,7 +766,7 @@ const Q=[
     {t:'Ich frage eine KI und gebe ihre Antwort weiter.',p:0},
     {t:'Ich sage, was mir am wahrscheinlichsten vorkommt.',p:1},
     {t:'Ich sage nichts, man kann ja eh nichts sicher wissen.',p:0}],
-   ex:'„Ich weiß es noch nicht“ ist ehrlich und kein Versagen. Schon Sokrates hielt sich bei Platon für weiser als andere, weil er nicht glaubte, etwas zu wissen, was er nicht wusste.'},
+   ex:'Zu sagen, dass du keine Ahnung hast, ist ehrlich und kein Versagen. In unseren Augen wäre es am besten.'},
   /* v4-FRAGEN: neu, moralisch. KI-Erkennungstools sind selbst KI und können irren (OpenAI 2023) */
   {part:2,kind:'mc',fig:'essay',text:'Ein Online-Tool meldet beim Aufsatz einer Mitschülerin: „97 % KI-generiert“. Sie sagt, sie habe alles selbst geschrieben. Was ist am fairsten?',opts:[
     {t:'97 % ist eindeutig. Wer KI nutzt und es abstreitet, verdient eine schlechte Note.',p:0},
@@ -790,7 +792,7 @@ const Q=[
     {t:'Ja. Deshalb ist es klüger, sich gar keine eigene Meinung mehr zu bilden.',p:0},
     {t:'Nein. Descartes hat nie an Sinneseindrücken oder an Bildern gezweifelt.',p:0},
     {t:'Nein. Er zweifelte, um Sicheres zu finden, und fand einen festen Punkt.',p:2}],
-   ex:'Descartes zweifelt nicht, um alles zu verwerfen, sondern als Methode, und findet in der 2. Meditation einen ersten festen Punkt: Selbst wenn ich getäuscht werde, muss es mich geben. Wer gründlich prüft, kann also vieles gut begründet wissen, auch ohne letzte Gewissheit.'},
+   ex:'Descartes zweifelt nicht, um alles zu verwerfen, sondern als Methode und findet in der 2. Meditation einen ersten festen Punkt: Selbst wenn ich getäuscht werde, muss es mich geben.'},
   /* v2-FRAGEN: Fachfund PHIL: Descartes' fester Punkt (2. Meditation) und Gruppenkritik (Prüfen allein reicht nicht, auch Erfahrung und Quellen) in der Erklärung */
   {part:2,kind:'open',id:'regel',text:'Descartes suchte nach etwas, das absolut sicher ist. Welche eine Regel nimmst du dir für den Umgang mit KI mit? Ein Satz reicht.' /* v2-FRAGEN: sagt klar, was erwartet wird */,ph:'Meine Regel: Bevor ich …' /* v2-FRAGEN: Fachfund KRITIK: fester Punkt sichert nur die Existenz des Zweifelnden, nicht die Verlässlichkeit des Prüfens */}
 
@@ -799,7 +801,7 @@ const MAX=Q.reduce((s,q)=>s+(q.kind==='open'?0:2),0);
 /* Stufen, jeweils mit der passenden Station aus Platons Höhlengleichnis */
 const LV=[
   {min:Math.ceil(MAX*.8),k:'Z',name:'Zweifel-Profi',where:'Draußen',cave:'Der Aufgestiegene',txt:'Du bist aus der Höhle heraus und siehst die Dinge selbst, nicht nur ihre Schatten. Du prüfst, bevor du glaubst. Zweifeln ist dabei nur der Weg, nicht das Ziel: Du willst am Ende etwas Sicheres wissen. Vielleicht lachen andere dich aus, wenn du sie warnst. Bei Platon passiert das dem Befreiten auch.'}, /* v2-PHIL: Platon: draußen sieht man die Dinge selbst, Rückkehr = Auslachen (Politeia VII); Descartes: Zweifel ist Methode, nicht Ziel */
-  {min:Math.ceil(MAX*.5),k:'G',name:'Gelegenheitszweifler',where:'Auf dem Weg nach oben',cave:'Der Befreite',txt:'Du hast dich umgedreht und gemerkt, dass die Schatten an der Wand nicht alles sind. Das Licht blendet noch, und der Weg nach oben ist mühsam. Jetzt geht es darum, ihn ganz zu gehen.'}, /* v2-PHIL: Befreiter: umgedreht, geblendet, mühsamer Aufstieg (Politeia VII) */
+  {min:Math.ceil(MAX*.5),k:'G',name:'Gelegenheitszweifler',where:'Auf dem Weg nach oben',cave:'Der Befreite',txt:'Du hast dich umgedreht und gemerkt, dass die Schatten an der Wand nicht alles sind. Das Licht blendet noch und der Weg nach oben ist mühsam. Jetzt geht es darum, ihn ganz zu gehen.'}, /* v2-PHIL: Befreiter: umgedreht, geblendet, mühsamer Aufstieg (Politeia VII) */
   {min:0,k:'B',name:'Blindvertrauer',where:'In der Höhle',cave:'Der Gefesselte',txt:'Du hältst die Schatten an der Wand noch oft für die Wirklichkeit, so wie die Gefesselten bei Platon. Der erste Schritt ist, dich umzudrehen und zu fragen: Wer wirft diese Schatten an die Wand?'} /* v2-PHIL: Gefesselte sehen nur Schatten; Umdrehen als erster Schritt statt „zweifeln“ */
 ];
 const ix=id=>Q.findIndex(q=>q.id===id);
@@ -1160,6 +1162,7 @@ function showQ(){
     m.hidden=false;m.innerHTML=found[q.n]?`<img src="${esc(found[q.n])}" alt="Bild ${q.n} von 4: Bild, das du auf echt oder KI-generiert einschätzen sollst">`:ph(q.n);
     loadImg(q.n,s=>{if(s&&Q[cur]===q)m.innerHTML=`<img src="${esc(s)}" alt="Bild ${q.n} von 4: Bild, das du auf echt oder KI-generiert einschätzen sollst">`});
   }else{m.hidden=true;m.innerHTML=''}
+  $('back').style.display=q.noBack?'none':'';/* Gruppe: bei der Köder-Frage kein Zurück */
   const o=$('qopts');
   if(q.kind==='open'){
     o.innerHTML=`<label class="olab" for="ta">Deine Antwort</label><textarea id="ta" rows="4" maxlength="400" placeholder="${esc(q.ph)}"></textarea>`;
@@ -1167,7 +1170,7 @@ function showQ(){
   }else{
     const opts=q.kind==='img'?IMG:q.opts;
     /* v3-DESIGN: Buchstaben A, B, C statt Kästchen (nur eine Antwort möglich), bei Bildfragen Symbole */
-    o.innerHTML=opts.map((x,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${ans[cur]===i}">${q.kind==='img'?`<span class="ic">${OIC[i]}</span>${TICK}`:`<span class="key" aria-hidden="true"><b>${'ABCD'[i]}</b>${TICK}</span>`}<span>${esc(x.t)}</span></button>`).join('');
+    o.innerHTML=opts.map((x,i)=>`<button type="button" class="opt${x.lure?' lure':''}" data-i="${i}" aria-pressed="${ans[cur]===i}">${q.kind==='img'?`<span class="ic">${OIC[i]}</span>${TICK}`:`<span class="key" aria-hidden="true"><b>${'ABCD'[i]}</b>${TICK}</span>`}<span>${esc(x.t)}</span></button>`).join('');
   }
   {const four=i=>Q[i].kind==='mc'&&Q[i].opts.length===4,k=Q.slice(0,cur).filter((x,i)=>four(i)).length;o.classList.toggle('z-even',four(cur)&&k%2===0);o.classList.toggle('z-odd',four(cur)&&k%2===1)}
   $('next').textContent=cur===Q.length-1?'Auswerten':'Weiter';upd();showFig(q);
@@ -1223,7 +1226,7 @@ ${open.join('\n')}`;
 
 function fallback(l){
   const s=[];
-  s.push({Z:'Du gehst mit KI-Inhalten richtig kritisch um, Descartes hätte seine Freude an dir.',G:'Du zweifelst schon oft an dem, was du siehst und liest, aber noch nicht immer.',B:'Im Moment glaubst du KI-Inhalten noch ziemlich schnell, und genau das nutzen Täuschungen aus.'}[l.k]);
+  s.push({Z:'Du gehst mit KI-Inhalten richtig kritisch um, Descartes hätte seine Freude an dir.',G:'Du zweifelst schon oft an dem, was du siehst und liest, aber noch nicht immer.',B:'Im Moment glaubst du KI-Inhalten noch ziemlich schnell und genau das nutzen Täuschungen aus.'}[l.k]);
   const im=Q.map((q,i)=>q.kind==='img'?i:-1).filter(i=>i>=0),right=im.filter(i=>pts(i)===2).length,uns=im.filter(i=>IMG[ans[i]].v==='?').length;
   s.push(right===im.length?'Alle Bilder hast du richtig eingeschätzt, deine Augen sind gut trainiert.':uns>0?`Bei ${uns===1?'einem Bild':uns+' Bildern'} hast du zugegeben, dass du ${uns===1?'es':'sie'} nicht sicher weißt, und das ist ehrlicher Zweifel im Sinne von Descartes.`:`${right===0?'Kein einziges Bild hast du richtig eingeschätzt':`Bei den Bildern lagst du ${right} von ${im.length} Mal richtig`}, denn KI-Bilder sind oft kaum noch von echten zu unterscheiden.`);/* v2-TEST: „es/sie“ passend zur Zahl, „0 von 4 Mal“ ersetzt */
   s.push(pts(ix('quellen'))===2&&pts(ix('sicher'))===2?'Du weißt, dass eine KI sicher klingen und Quellen trotzdem falsch wiedergeben kann.':'Merk dir: Eine KI kann Quellen falsch wiedergeben oder ganz erfinden und klingt dabei trotzdem sicher.' /* v4-FRAGEN: Quellen-Frage prüft jetzt, ob ein echter Artikel die Aussage stützt */);
@@ -1331,6 +1334,7 @@ function renderSol(){
     const mine=el('p','a');mine.append(el('b','','Deine Antwort:'),' '+(ansText(i)||'keine')+(open?'':` (${p} ${p===1?'Punkt':'Punkte'})`));li.append(mine);/* v2-TEST: Punkte je Frage zeigen, damit man die Summe selbst nachrechnen kann */
     if(!open&&p<2){const r=el('p','a ok');r.append(el('b','','Richtig:'),' '+correctText(i));li.append(r)}
     const ex=explain(i);if(ex)li.append(el('p','x',ex));
+    if(q.lureNote){const took=Number.isInteger(ans[i])&&q.opts[ans[i]].lure;const n=el('p','x lurenote');n.append(el('b','','Zur Umrandung:'),' Die grün gestrichelte Antwort haben wir absichtlich hervorgehoben, obwohl sie falsch ist. '+(took?'Du hast sie gewählt: Wer einer Hervorhebung folgt, statt selbst nachzudenken, vertraut blind.':'Du hast dich davon nicht leiten lassen, sondern selbst nachgedacht.'));li.append(n)}
     L.append(li);
     if(i===lastImg){const t=el('li','tips');t.innerHTML=TIPS;L.append(t)}
   });
@@ -1346,7 +1350,7 @@ function reveal(kind,picked){
   const t0=total(),real=`Du hast ${t0} ${t0===1?'Punkt':'Punkte'}, nicht ${trap.fake}.`;
   const H={found:'Gefunden! Du hast den Fehler entdeckt.',ja:'Erwischt. In deinem Feedback war ein Fehler.',wrong:'Gut gezweifelt, aber das war der falsche Satz.'};
   const P={
-    found:[`Richtig: ${real} Diesen Fehler haben wir absichtlich eingebaut.`,'Du hast nicht einfach geglaubt, was über dich geschrieben stand, sondern es mit der Zahl verglichen, die du selbst sehen konntest. Das ist Erfahrung und Nachrechnen, nicht nur Nachdenken.','Das passt zu Descartes’ Regel: Nimm nichts als wahr an, was du nicht selbst klar und deutlich erkannt hast. Er zweifelt nicht zum Spaß, sondern um etwas Sicheres zu finden. Dafür bekommst du das Descartes-Diplom.'], /* v2-PHIL: Regel nach Discours 2. Teil / 3. Meditation, Zweifel als Methode */
+    found:[`Richtig: ${real} Diesen Fehler haben wir absichtlich eingebaut.`,'Du hast nicht einfach geglaubt, was über dich geschrieben stand, sondern es mit der Zahl verglichen, die du selbst sehen konntest. Das ist Erfahrung und Nachrechnen, nicht nur Nachdenken.','Das passt zu Descartes’ Regel: Nimm nichts als wahr an, was du nicht selbst klar und deutlich erkannt hast.'], /* v2-PHIL: Regel nach Discours 2. Teil / 3. Meditation, Zweifel als Methode */
     ja:[`Der markierte Satz stimmt nicht. ${real} Diesen Fehler haben wir absichtlich eingebaut. Die richtige Zahl stand groß oben auf der Seite, das übersieht man leicht.`,'Wer nachrechnet, merkt Fehler in einer Auswertung sofort.', /* v2-PHIL: weniger vorwurfsvoll (Vorschlag TEST) */'Wie die Gefesselten in Platons Höhle hast du den Schatten für die Wirklichkeit gehalten: Das Feedback klang persönlich, also wirkte es wahr.','So kann auch eine echte KI täuschen. Sie klingt überzeugend, ob sie recht hat oder nicht.','Descartes stellt sich in der 1. Meditation einen mächtigen Täuscher vor, den bösen Geist. Sein Gedanke: Was überzeugend wirkt, kann trotzdem falsch sein. Deshalb prüft man erst und glaubt dann.'], /* v2-PHIL: Platon-Begriff „Gefesselte“, Descartes ergänzt, nicht behaupten, dass die Vorlage echte KI sei */
     wrong:[`Der Satz, den du angetippt hast, ist nicht der eingebaute Fehler. Der Fehler steckte im markierten Satz: ${real} Diesen Fehler haben wir absichtlich eingebaut.`,'Wer nachrechnet, merkt Fehler in einer Auswertung sofort.','Zweifeln ist der erste Schritt, prüfen der zweite. Ein Blick nach oben auf deine Punktzahl hätte gereicht.','Descartes zweifelt mit Methode: Er prüft gezielt, um etwas Sicheres zu finden. Er zweifelt nicht einfach an allem.'] /* v2-PHIL: Zweifel als Methode, Descartes ist kein Skeptiker */
   };
